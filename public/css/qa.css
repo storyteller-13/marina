@@ -38,6 +38,13 @@
 .qa-item:target {
 	box-shadow: 0 0 0 2px rgba(28, 255, 179, 0.55), 0 0 18px rgba(197, 132, 219, 0.35);
 }
+.qa-facts {
+	margin-bottom: 3rem;
+}
+.qa-facts-list {
+	list-style: none;
+	padding-left: 0;
+}
 .qa-question {
 	display: flex;
 	font-family: 'Orbitron', monospace;

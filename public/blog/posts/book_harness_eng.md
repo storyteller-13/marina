@@ -18,7 +18,7 @@ For anyone new here, harness engineering is directly relevant to the work we're 
 
 <br>
 
-As I read through the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
+As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If these notes look cool to you, it's your ✦moral duty✦ to read the original resources.**
@@ -711,7 +711,7 @@ Plus these features:
 
 ---
 
-### Thank you, Isuru, for sharing all your experience with us! Until next time, my friends!
+### Thank you, Isuru, for sharing all your experience with us! Until next time, my anon friend!
 
 ### ⬛️
 

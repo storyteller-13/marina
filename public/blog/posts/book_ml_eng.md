@@ -18,7 +18,7 @@ This weekend, I had the chance to check out another very good (and delightfully 
 
 <br>
 
-As I read through the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
+As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If these notes look cool to you, it's your ✦moral duty✦ to read the original resources.**
@@ -1271,7 +1271,7 @@ probs = softmax(scaled_logits)
 
 <br>
 
-## Great Podcasts on Inference
+## Great Resources on Inference
 
 <br>
 
@@ -1279,16 +1279,21 @@ probs = softmax(scaled_logits)
 - **[Why Inference Matters 12x More Than Training (YC Paper Club, 2026)](https://www.youtube.com/watch?v=mHNKuH-9OxU)**
 - **[The Strange Economics of LLM Inference-as-a-Service (bycloud, 2026)](https://www.youtube.com/watch?v=xP1kjDOisVw)**
 - **[The Future of Inference Markets (20VC, 2026)](https://www.youtube.com/watch?v=1jDCPEHwQfI)**
+- **[Archon: An Architecture Search Framework for Inference-Time Techniques (Saad-Falcon et al., 2024)](https://arxiv.org/pdf/2409.15254)**
+- **[An Open Field Guide to Inference Engineering (Modelplane, 2026)](https://docs.modelplane.ai/guides/inference-guide)**
 
 <br>
 
-## Open-Source Inference Engines
+<br>
+
+## Open-Source Inference Engines and Tools
 
 <br>
 
 - **[vLLM](https://github.com/vllm-project/vllm)** (A high-throughput, memory-efficient inference and serving engine for LLMs)
 - **[SGLang](https://github.com/sgl-project/sglang)** (A high-performance serving framework for large language models and multimodal models)
 - **[llama.cpp](https://github.com/ggml-org/llama.cpp)** (LLM inference in C/C++)
+- **[NVDIA's Model Optimizer](https://github.com/NVIDIA/Model-Optimizer)** (Unified library of SOTA model optimization techniques like quantization, distillation, pruning, neural architecture search, speculative decoding, etc.)
 - **[DeepInfer](https://github.com/deepseek-ai/DeepInfer)** (A high-performance, large-scale inference framework for DeepSeek models)
 - **[Transformers](https://github.com/huggingface/transformers)** (A framework for state-of-the-art machine learning models in text, vision, audio, and multimodal applications, supporting both inference and training)
 - **[oMLX](https://github.com/jundot/omlx)** (An LLM inference server with continuous batching and SSD caching for Apple Silicon)
@@ -1299,7 +1304,7 @@ probs = softmax(scaled_logits)
 
 ---
 
-### Thank you, Stas, for sharing your experience with us! Until next time, my friends!
+### Thank you, Stas, for sharing your experience with us! Until next time, my anon friend!
 
 ### ⬛️
 
