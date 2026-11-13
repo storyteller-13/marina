@@ -22,7 +22,7 @@ In the third and final post, we will review **[Quantum & Dimensions](https://loc
 
 <br>
 
-As I read through the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
+As I go over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
@@ -159,7 +159,7 @@ As I read through the material, I wrote down a few highlights — with a moderat
 
 * Integrates Douglas Hofstadter’s concept of the “strange loop,” which describes the self-referential nature of consciousness, where the act of modeling others who are, in turn, modeling you back, creates a recursive hierarchy of thought.
 
-* No new fundamental physics are required to account for consciousness and free will, these concepts are nonetheless real, not illusory. This is because everything we consider “real” in our everyday experience—from thermodynamic concepts like pressure and temperature, to subjective states like “pain” or “hunger,” to object categories like “table” and “chair”—is a coarse-grained model, where many microscopic details are filtered or averaged out to enable generalization and prediction. Hence, “reality,” as commonly understood (i.e., to include such things as tables, chairs, and people), is a computational level of description that is necessarily more coarse-grained than fundamental physics.
+* No new fundamental Physics are required to account for consciousness and free will, these concepts are nonetheless real, not illusory. This is because everything we consider “real” in our everyday experience—from thermodynamic concepts like pressure and temperature, to subjective states like “pain” or “hunger,” to object categories like “table” and “chair”—is a coarse-grained model, where many microscopic details are filtered or averaged out to enable generalization and prediction. Hence, “reality,” as commonly understood (i.e., to include such things as tables, chairs, and people), is a computational level of description that is necessarily more coarse-grained than fundamental Physics.
 
 <br>
 
@@ -353,7 +353,7 @@ As I read through the material, I wrote down a few highlights — with a moderat
 
 * 👾 Like spacetime in AdS/CFT, consciousness may emerge from boundary-level quantum entanglement patterns in the brain.
 
-* Replaces metaphysical puzzles with “strange physics,” offering a naturalist explanation using quantum gravity tools.
+* Replaces metaphysical puzzles with “strange Physics,” offering a naturalist explanation using quantum gravity tools.
 
 * Can quantum entanglement in the brain persist long enough—and at sufficient scale—to support this correspondence?
 
@@ -616,7 +616,7 @@ As I read through the material, I wrote down a few highlights — with a moderat
 
 * Consciousness is like a new phase of energy, akin to vapor rising from liquid, with causal power.
 
-* Can a new kind of energy—beyond known physics—explain mind–brain interaction without violating science?
+* Can a new kind of energy—beyond known Physics—explain mind–brain interaction without violating science?
 
 * Brain activity generates mental states; mental states return influence through a novel “dispositional energy.
 
@@ -939,7 +939,7 @@ As I read through the material, I wrote down a few highlights — with a moderat
 
 * Translates subjective experience into third-person science via cognitive frame transformations.
 
-* Like motion in physics, consciousness manifests differently depending on whether you're inside or outside the system.
+* Like motion in Physics, consciousness manifests differently depending on whether you're inside or outside the system.
 
 * Zombies are impossible, and consciousness could emerge in AI if the right relational structure exists.
 

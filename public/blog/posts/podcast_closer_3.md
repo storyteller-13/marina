@@ -20,7 +20,7 @@ Today, we review the last (qu)bit: **[Quantum & Dimensions](https://loc.closerto
 
 <br>
 
-As I read through the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
+As I go over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
@@ -76,15 +76,15 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *Penrose-Hameroff's quantum consciousness, which they call Orchestrated Objective Reduction (OrchOR), is the claim that consciousness arises in the fundamental gap between the quantum and classical worlds. Consciousness is non-computational, yet still explained by the physics of neurons, but a physics distinct from and broader than that which we currently understand.*
+> *Penrose-Hameroff's quantum consciousness, which they call Orchestrated Objective Reduction (OrchOR), is the claim that consciousness arises in the fundamental gap between the quantum and classical worlds. Consciousness is non-computational, yet still explained by the Physics of neurons, but a Physics distinct from and broader than that which we currently understand.*
 
-> *Penrose argues that the missing physics that describes how the quantum world becomes the classical world “is the only place where you could have non-computational activity.” But he admits that it’s “a tall order” to sustain quantum information in the hot, wet brain, because “whenever quantum systems become entangled with the environment, ‘environmental decoherence’ occurs and information is lost.”*
+> *Penrose argues that the missing Physics that describes how the quantum world becomes the classical world “is the only place where you could have non-computational activity.” But he admits that it’s “a tall order” to sustain quantum information in the hot, wet brain, because “whenever quantum systems become entangled with the environment, ‘environmental decoherence’ occurs and information is lost.”*
 
 <br>
 
 * Consciousness emerges from quantum state collapses in neuronal microtubules, linking brain activity to spacetime geometry.
 
-* Bridges quantum mechanics and classical physics, making consciousness a product of quantum gravity effects.
+* Bridges quantum mechanics and classical Physics, making consciousness a product of quantum gravity effects.
 
 * Faces skepticism over sustaining quantum coherence in the brain and lack of direct experimental confirmation.
 
@@ -196,7 +196,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Suggests a unified, dynamic wholeness linking consciousness and matter in continuous transformation.
 
-* In mechanistic order, which is inherent to classical physics, “the principal feature of this order is that the world is regarded as constituted of entities which are outside of each other, in the sense that they exist independently in different regions of space (and time) and interact through forces that do not bring about any changes in their essential natures. The machine gives a typical illustration of such a system of order… By contrast, in a living organism, for example, each part grows in the context of the whole, so that it does not exist independently, nor can it be said that it merely ‘interacts’ with the others, without itself being essentially affected in this relationship”.
+* In mechanistic order, which is inherent to classical Physics, “the principal feature of this order is that the world is regarded as constituted of entities which are outside of each other, in the sense that they exist independently in different regions of space (and time) and interact through forces that do not bring about any changes in their essential natures. The machine gives a typical illustration of such a system of order… By contrast, in a living organism, for example, each part grows in the context of the whole, so that it does not exist independently, nor can it be said that it merely ‘interacts’ with the others, without itself being essentially affected in this relationship”.
 
 <br>
 
@@ -206,11 +206,11 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *“The most common reason among philosophers for rejecting property dualist theories of consciousness is an argument from physics. This argument runs roughly as follows: (1) every physical effect has only physical causes, (2) consciousness causes physical effects, so (3) consciousness is physical. The key first premise is a causal closure thesis, supported by the observation that there are no causal gaps in standard physics that a nonphysical consciousness might fill.”*
+> *“The most common reason among philosophers for rejecting property dualist theories of consciousness is an argument from Physics. This argument runs roughly as follows: (1) every physical effect has only physical causes, (2) consciousness causes physical effects, so (3) consciousness is physical. The key first premise is a causal closure thesis, supported by the observation that there are no causal gaps in standard Physics that a nonphysical consciousness might fill.”*
 
-> * “Wave function collapse in quantum mechanics appears to be precisely such a gap, and consciousness-collapse models are at least not obviously ruled out by known physics.”*
+> * “Wave function collapse in quantum mechanics appears to be precisely such a gap, and consciousness-collapse models are at least not obviously ruled out by known Physics.”*
 
-* Consciousness may trigger quantum wave function collapse, bridging gaps in physics and mind-body theory.
+* Consciousness may trigger quantum wave function collapse, bridging gaps in Physics and mind-body theory.
 
 * Combines Integrated Information Theory with quantum collapse dynamics to link conscious states to collapse events.
 
@@ -252,7 +252,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * A quantum state is an effective mathematical representation of a conscious experience because it possesses the same crucial characteristics of what it represents: the definiteness and privacy of the experience. 
 
-* Like free will and consciousness, “are non-algorithmic properties that can only exist in a fundamental layer of the universe ruled by quantum physics.
+* Like free will and consciousness, “are non-algorithmic properties that can only exist in a fundamental layer of the universe ruled by quantum Physics.
 
 <br>
 
@@ -262,7 +262,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *(i) Quantum measurement converts Res potentia—ontologically real Possibles—into Res extensa - ontologically real Actuals. (ii) Brain/mind/consciousness cannot be purely classical physics because no classical system can be an analog computer whose dynamic behavior can be isomorphic to “possible uses”, and therefore, brain/mind/consciousness must be partly quantum.*
+> *(i) Quantum measurement converts Res potentia—ontologically real Possibles—into Res extensa - ontologically real Actuals. (ii) Brain/mind/consciousness cannot be purely classical Physics because no classical system can be an analog computer whose dynamic behavior can be isomorphic to “possible uses”, and therefore, brain/mind/consciousness must be partly quantum.*
 
 <br>
 
@@ -284,15 +284,15 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * The brain limits experience, while mind operates within an expanded space linking minds and matter.
 
-* Could explain paranormal and transpersonal experiences, demanding physics expand to include consciousness.
+* Could explain paranormal and transpersonal experiences, demanding Physics expand to include consciousness.
 
-* Physical reality consists of more than just the four-dimensional spacetime of Einstein's relativity. To fully account for consciousness—including paranormal or transpersonal experiences—he argues that a higher-dimensional space is necessary. Carr draws on hyperspace theories (from string theory and Kaluza-Klein theory), evidence from psi/parapsychology (e.g., telepathy, clairvoyance, precognition), and the phenomenology of altered state.
+* Physical reality consists of more than just the four-dimensional spacetime of Einstein's relativity. To fully account for consciousness—including paranormal or transpersonal experiences—he argues that a higher-dimensional space is necessary. Carr draws on hyperspace theories (from String Theory and Kaluza-Klein theory), evidence from psi/parapsychology (e.g., telepathy, clairvoyance, precognition), and the phenomenology of altered state.
 
-* Carr sees support from psi, or the paranormal. While he recognizes that psi “encompasses a multitude of sins,” there are some aspects, such as telepathy and clairvoyance, which he takes seriously, whereas other aspects, such as precognition and psychokinesis, less so. Still, he regards even these psi phenomena as possible because of potential deep interactions between consciousness and physics.
+* Carr sees support from psi, or the paranormal. While he recognizes that psi “encompasses a multitude of sins,” there are some aspects, such as telepathy and clairvoyance, which he takes seriously, whereas other aspects, such as precognition and psychokinesis, less so. Still, he regards even these psi phenomena as possible because of potential deep interactions between consciousness and Physics.
 
 <br>
 
-> *Consciousness is just an epiphenomenon produced by the brain, independent of physics, and that as physicists they don't have to confront the problem of consciousness because, after all, physics has a third-person perspective, objects in the outside world, whereas consciousness has a first-person perspective. In other words, clearly brains exist and brains are physical systems, but consciousness is simply beyond the domain of physics. The real issue is how can physics ever accommodate that first-person perspective?*
+> *Consciousness is just an epiphenomenon produced by the brain, independent of Physics, and that as physicists they don't have to confront the problem of consciousness because, after all, Physics has a third-person perspective, objects in the outside world, whereas consciousness has a first-person perspective. In other words, clearly brains exist and brains are physical systems, but consciousness is simply beyond the domain of Physics. The real issue is how can Physics ever accommodate that first-person perspective?*
 
 <br>
 
@@ -302,7 +302,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *Smolin bases his theory on two concepts: First, the beables of a relational theory to be the views of events. Second, the possibility of making a physical distinction between common and routine states, on the one hand, and novel and unique states, on the other. “A relational theory that incorporates both ideas offers a possible setting for bringing qualia and consciousness into physics. The physical correlates of consciousness would be the novel or unique views of events”.*
+> *Smolin bases his theory on two concepts: First, the beables of a relational theory to be the views of events. Second, the possibility of making a physical distinction between common and routine states, on the one hand, and novel and unique states, on the other. “A relational theory that incorporates both ideas offers a possible setting for bringing qualia and consciousness into Physics. The physical correlates of consciousness would be the novel or unique views of events”.*
 
 > *“Natural to propose that instances or moments of conscious experience are aspects of some views. That is, an elementary unit of consciousness is not a single qualia, but the entire of a partial view of the universe, as seen from one event”.*
 
@@ -314,7 +314,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Each event has a “view” from its causal past; unprecedented, unique views correlate with conscious moments.
 
-* Offers a realist, physics-based selection principle linking qualia to the structure and history of the universe.
+* Offers a realist, Physics-based selection principle linking qualia to the structure and history of the universe.
 
 * Relational “hidden variables” theory: a realist description of precisely what goes on in each individual event or process, which reduces to quantum mechanics in a certain limit and averaging procedure.
 
@@ -328,11 +328,11 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Consciousness fits more naturally in a Bohm-inspired quantum framework where matter contains “active information.”
 
-* Rejects purely mechanical physics, proposing non-mechanical, organic concepts to bridge neurophysiology and consciousness.
+* Rejects purely mechanical Physics, proposing non-mechanical, organic concepts to bridge neurophysiology and consciousness.
 
 * Quantum reality includes a new kind of potential energy that guides systems holistically, influencing mind–matter links.
 
-* Opens the door for genuine mental causation without violating physics, challenging epiphenomenalism.
+* Opens the door for genuine mental causation without violating Physics, challenging epiphenomenalism.
 
 <br>
 
@@ -362,13 +362,13 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *Consciousness is not an emergent property of neural processes, but is a fundamental field of reality from which space–time, matter, and individual minds emerge. It is a non-reductive, non-dual, cosmological theory, where solving the mind–brain problem requires reframing the ultimate, deep structural relation among consciousness, physics, individuality, and reality as a whole.*
+> *Consciousness is not an emergent property of neural processes, but is a fundamental field of reality from which space–time, matter, and individual minds emerge. It is a non-reductive, non-dual, cosmological theory, where solving the mind–brain problem requires reframing the ultimate, deep structural relation among consciousness, Physics, individuality, and reality as a whole.*
 
 <br>
 
 * Mind as “the universal creative intelligence,” the source and driver of differentiation; Consciousness as “the universal capacity for awareness,” the field in which space, time, and matter are realized; and Thought as “the creative mechanism” by which formless potential becomes structured, subjective reality. These three principles are not ordinary psychological descriptions. “Universal thought,” especially, is “not personal intellectual thought” but a formless, creative principle by which the undifferentiated attains form.
 
-* The theory leverages conceptual and mathematical ideas from quantum field theory, quantum measurement, and cosmology to explain, or at least suggest, how unity becomes plurality. Three mechanisms are notable. First, symmetry breaking: the consciousness field begins in an undifferentiated, symmetric state, then shifts into structured states. In physics, symmetry breaking explains how a uniform field can generate distinct particles, forces, or phases. In Strømme’s model, it functions as an analogy for how universal consciousness differentiates into worlds and minds. Second, quantum fluctuations: small perturbations in the primordial field seed structure. Just as quantum fluctuations in early-universe cosmology (e.g., inflation theory) are invoked to explain the emergence of large-scale cosmic structure, fluctuations in the consciousness field may initiate differentiation into physical and experiential forms. Third, projection or self-reflection: universal consciousness may, through universal thought, actualize certain possibilities rather than others. Universal thought is explicitly “not personal intellectual thought,” but a creative principle by which potential becomes actuality. She invokes these novel ways of thinking as conceptual bridges between physics and non-dual metaphysics.
+* The theory leverages conceptual and mathematical ideas from quantum field theory, quantum measurement, and cosmology to explain, or at least suggest, how unity becomes plurality. Three mechanisms are notable. First, symmetry breaking: the consciousness field begins in an undifferentiated, symmetric state, then shifts into structured states. In Physics, symmetry breaking explains how a uniform field can generate distinct particles, forces, or phases. In Strømme’s model, it functions as an analogy for how universal consciousness differentiates into worlds and minds. Second, quantum fluctuations: small perturbations in the primordial field seed structure. Just as quantum fluctuations in early-universe cosmology (e.g., inflation theory) are invoked to explain the emergence of large-scale cosmic structure, fluctuations in the consciousness field may initiate differentiation into physical and experiential forms. Third, projection or self-reflection: universal consciousness may, through universal thought, actualize certain possibilities rather than others. Universal thought is explicitly “not personal intellectual thought,” but a creative principle by which potential becomes actuality. She invokes these novel ways of thinking as conceptual bridges between Physics and non-dual metaPhysics.
 
 * Personal thought becomes the mechanism by which individualized consciousness constructs lived reality. It selects, organizes, and interprets experience from moment to moment. This creates personal identity, meaning, attention, emotion, and world-representation. It also reinforces the “illusion of separateness”: the felt conviction that each subject is an isolated consciousness enclosed within a body, rather than a localized expression of a universal field.
 
@@ -446,7 +446,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Conscious experience could be registered in the brain by being embedded in entangled radical-pair spin states associated with N-methyl-D-aspartate (NMDA) receptors, and that the information so embedded stands in a biconditional relation (each obtaining if and only if the other does) with the spike-frequency and timing codes of the associated neural circuits.
 
-* Electromagnetic fields within the brain arise from neurons, their components, and the surrounding environment; scalp electroencephalography (EEG) captures the external aggregate, while microelectrode measurements are confined to the immediate vicinity of membranes, dendrites, synapses, and axons. Intracranial electroencephalography, developed for epilepsy monitoring, now permits measurement of internal fields at near-cellular resolution with high temporal precision, including during episodes of unconsciousness. Cavelier reads the emerging electromagnetic-field literature as converging on an account of qualia in which synchronized fields across the whole brain, rather than spiking within isolated circuits, underwrite functional unity—and argues that such an account must be extended downward to nanoscale processes grounded in fundamental physics.
+* Electromagnetic fields within the brain arise from neurons, their components, and the surrounding environment; scalp electroencephalography (EEG) captures the external aggregate, while microelectrode measurements are confined to the immediate vicinity of membranes, dendrites, synapses, and axons. Intracranial electroencephalography, developed for epilepsy monitoring, now permits measurement of internal fields at near-cellular resolution with high temporal precision, including during episodes of unconsciousness. Cavelier reads the emerging electromagnetic-field literature as converging on an account of qualia in which synchronized fields across the whole brain, rather than spiking within isolated circuits, underwrite functional unity—and argues that such an account must be extended downward to nanoscale processes grounded in fundamental Physics.
 
 * Entanglement as a candidate mechanism for consciousness is drawn from recent work in that area, and the open question of at which stage biological relevance would arise—entanglement onset, coherent evolution, or decoherence and collapse—connects to concurrent efforts to test whether quantum processes create conscious experience.
 
@@ -504,7 +504,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 > *An application of quantum field theory to brain functioning, which he calls “quantum brain dynamics,” and the continental postphenomenological tradition, especially the work of Martin Heidegger and Jacques Derrida. Underlying both, he says, “is a new ontology of non-Cartesian dual modes whose rich provenance is their between".*
 
-> *“The problematics of consciousness/brain, qualia, and measurement in quantum physics are resolved by substituting disclosure for perceptual consciousness and distinguishing the phenomenal brain-p from the macroscopic quantum object brain-q”.*
+> *“The problematics of consciousness/brain, qualia, and measurement in quantum Physics are resolved by substituting disclosure for perceptual consciousness and distinguishing the phenomenal brain-p from the macroscopic quantum object brain-q”.*
 
 <br>
 
@@ -554,9 +554,9 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Solves the subject-summing “combination problem” by appealing to quantum indeterminacy and causal efficacy of consciousness.
 
-* Quantum states and events carry internal phenomenal qualities; entanglement generates emergent properties beyond classical physics.
+* Quantum states and events carry internal phenomenal qualities; entanglement generates emergent properties beyond classical Physics.
 
-* Offers a physics-grounded ontology where consciousness is neither epiphenomenal nor reducible, linking quantum processes to selfhood.
+* Offers a Physics-grounded ontology where consciousness is neither epiphenomenal nor reducible, linking quantum processes to selfhood.
 
 <br>
 
@@ -676,7 +676,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *Although there is nothing specifically psychic or mental in the relational properties of a system with respect to another system. There is definitely something in common with panpsychism, because the world is not described from the outside: it is always described relative to a physical system. So, physical reality is, in our current physics, perspectival reality.*
+> *Although there is nothing specifically psychic or mental in the relational properties of a system with respect to another system. There is definitely something in common with panpsychism, because the world is not described from the outside: it is always described relative to a physical system. So, physical reality is, in our current Physics, perspectival reality.*
 
 <br>
 
@@ -684,7 +684,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Relationalism reduces the gap between mental and physical by reframing both as perspective-dependent.
 
-* Subjective experience still seems more private than physics’ relational descriptions allow.
+* Subjective experience still seems more private than Physics’ relational descriptions allow.
 
 * Entities manifest only through interactions, with all descriptions relative to specific physical systems.
 
@@ -758,9 +758,9 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Information may be more fundamental than matter or energy — a view shared by others like John Archibald Wheeler (“It from bit”) and more recently in some quantum information theories. This view holds that the universe is best understood not as made of particles or forces, but as made of information. This sets the stage for applying informational principles to explain life and mind.
 
-* The laws of physics might somehow “know” to bring about life and consciousness, a notion related to his ideas on quant histories and teleological principles or law-like behavior shaped by informational constraints. “We may be missing a crucial layer of reality, one that lies between the level of physical law and the observed complexity of life. This layer may involve information as a new sort of causal agent.” Davies speculates that this “middle layer” might be where consciousness lies.
+* The laws of Physics might somehow “know” to bring about life and consciousness, a notion related to his ideas on quant histories and teleological principles or law-like behavior shaped by informational constraints. “We may be missing a crucial layer of reality, one that lies between the level of physical law and the observed complexity of life. This layer may involve information as a new sort of causal agent.” Davies speculates that this “middle layer” might be where consciousness lies.
 
-* Proposes a “middle layer” of informational causation between physics and biological complexity.
+* Proposes a “middle layer” of informational causation between Physics and biological complexity.
 
 * Suggests science itself begins in consciousness, making mind central to understanding the cosmos.
 
@@ -848,7 +848,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 - A “self-simulation” language (telesis) generates and models reality from within, coupling the physical and mental.
 
-- Claims to unify physics, logic, and spirituality, proving God’s existence and outlining moral consequences.
+- Claims to unify Physics, logic, and spirituality, proving God’s existence and outlining moral consequences.
 
 <br>
 
@@ -900,7 +900,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 2️⃣ An emulation is possible, but it wouldn't be conscious.
 3️⃣ The emulation would be conscious, but not in the same way.
 4️⃣ The emulation would be conscious in exactly the same way.
-5️⃣ We have cause to doubt (1) because all known physical laws are computable, and also because we have biologically accurate models of neurons that don't assume any exotic non-computable physics.
+5️⃣ We have cause to doubt (1) because all known physical laws are computable, and also because we have biologically accurate models of neurons that don't assume any exotic non-computable Physics.
 
 ➡️ We have cause to doubt (2) because it makes consciousness into a pointless epiphenomenon, with no reason to evolve; furthermore, it makes scenarios like the zombie universe possible, wherein philosophers write books about consciousness without being conscious.
 ➡️ We have cause to doubt (3) because, as Chalmers shows, it would mean qualia could dance and fade without one noticing (Chalmers, 1995a), or, as Zuboff's partial visual cortex replacement argument shows, one could have inverted colors in half of their visual field without any impairment in function (Zuboff, 1994).
@@ -952,13 +952,23 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * These tracks are isolated in spacetime, with no cross-access—each one feels present only in its own moment.
 
-* Makes eternalist physics and our felt experience of time compatible, resolving the privileged now paradox.
+* Makes eternalist Physics and our felt experience of time compatible, resolving the privileged now paradox.
 
 <br>
 
 > *The block universe framework, rooted in Einstein’s relativity, posits a four-dimensional spacetime where all moments—past, present, and future—are equally real within the structure of spacetime. Yet, we as conscious beings experience time as flowing, with a specific privileged now moment that moves inexorably towards the future. This apparent contradiction raises a profound question: if we live in a block time universe, why do we experience the specific present moment as now rather than any other moment?*
 
 > *Unlike the many-worlds interpretation of quantum mechanics, which involves branching realities encompassing alternate versions of reality, the basic version of the multitrack conjecture operates within a single worldline. It frames the experience of the self as a multiplicity of localizations within a fixed spacetime structure. Still, the multitrack conjecture may equally resolve the privileged now paradox in the context of branching time interpretations of quantum mechanics.*
+
+<br>
+
+---
+
+## ⚛️ Further Readings
+
+<br>
+
+- [Quanta Magazine's "Does Behavior Emerge From Beyond the Physical World?"](https://www.quantamagazine.org/does-behavior-emerge-from-beyond-the-physical-world-20261130/)
 
 <br>
 

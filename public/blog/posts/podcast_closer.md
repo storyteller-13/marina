@@ -22,7 +22,7 @@ The material is dense, so I have divided this study into three parts. In this fi
 
 <br>
 
-As I read through most of the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
+As I go over most of the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
@@ -49,7 +49,7 @@ Of the eleven classes identified in the landscape, we will focus on three that a
 
 * **[Materialism](https://loc.closertotruth.com/theory/materialism-overview)** → "Consciousness is entirely physical and can be reduced to physical states (reductionism)". → Divided into 13 subcategories, we will be looking at **[neurobiological](https://loc.closertotruth.com/theories/neurobiological)**, **[electromagnetic field](https://loc.closertotruth.com/theories/electromagnetic-field)**, **[computational](https://loc.closertotruth.com/theories/computational-and-functionalism)**, **[relational](https://loc.closertotruth.com/theories/relational)**, and **[language relationships](https://loc.closertotruth.com/theories/language-relationships)**. And, at this time, we will be skipping **[philosophical](https://loc.closertotruth.com/theories/philosophical)**, **[eliminative](https://loc.closertotruth.com/theories/eliminative-illusionism)**, **[miand nd-brain identity](https://loc.closertotruth.com/theories/mind-brain-identity)**, **[homeostatic & affective](https://loc.closertotruth.com/theories/homeostatic-and-affective)**, **[embodied & enactive](https://loc.closertotruth.com/theories/embodied-and-enactive)**, **[first-order](https://loc.closertotruth.com/theories/first-order)**,  **[higher-order](https://loc.closertotruth.com/theories/higher-order)**, and **[phylogenetic/evolutionary](https://loc.closertotruth.com/theories/phylogenetic-evolutionary)**.
 
-* **[Quantum & Dimensions](https://loc.closertotruth.com/theory?category=quantum-dimensions)** → The idea that fundamental physics, in particular quantum mechanics, plays a necessary, if not sufficient, role in the specific generation of phenomenal consciousness in certain physical entities like brains.
+* **[Quantum & Dimensions](https://loc.closertotruth.com/theory?category=quantum-dimensions)** → The idea that fundamental Physics, in particular quantum mechanics, plays a necessary, if not sufficient, role in the specific generation of phenomenal consciousness in certain physical entities like brains.
 
 * **[Information](https://loc.closertotruth.com/theory?category=information)** →  Theories that posit information as ontological (not just descriptive) in generating phenomenal consciousness. Many of these theories have information as the fundamental substance of reality, more fundamental than matter-energy and spacetime, and consciousness arises from, or is identical with, informational structures or processes.
 
@@ -83,7 +83,7 @@ Even though they could also be highly enlightening, we will be skipping the more
 
 <br>
 
-> ✨ *In Western Philosophy, Plato (c. 428–348 BCE) is generally credited with laying the groundwork for Idealism with his theory of Forms. He argued that ultimate reality consists not of the material world, but of eternal, unchanging Forms or Ideas (e.g., the Form of Beauty, Justice, etc., and his Allegory of the Cave shows how the physical world is merely a shadow of the true reality of the Forms). These Forms are apprehended only by the mind, not by the senses. While not a robust Idealism of later philosophers, Plato's metaphysics stresses non-material worlds as being more real than the material world. The Neoplatonist Plotinus (c. 204–270 CE) developed a more spiritualized system, making the case for an immaterial source of all existence, called the One—a purely intellectual and spiritual reality from which all things emanate. Reality, then, descends from mind (Nous) to soul to matter, with matter being the least real.* ✨
+> ✨ *In Western Philosophy, Plato (c. 428–348 BCE) is generally credited with laying the groundwork for Idealism with his theory of Forms. He argued that ultimate reality consists not of the material world, but of eternal, unchanging Forms or Ideas (e.g., the Form of Beauty, Justice, etc., and his Allegory of the Cave shows how the physical world is merely a shadow of the true reality of the Forms). These Forms are apprehended only by the mind, not by the senses. While not a robust Idealism of later philosophers, Plato's metaPhysics stresses non-material worlds as being more real than the material world. The Neoplatonist Plotinus (c. 204–270 CE) developed a more spiritualized system, making the case for an immaterial source of all existence, called the One—a purely intellectual and spiritual reality from which all things emanate. Reality, then, descends from mind (Nous) to soul to matter, with matter being the least real.* ✨
 
 > 👾 *Subramaniam states that “reincarnation and the interrelated concept of karma are stepping stones to understand ultimate truth. Understanding ultimate truth is called Nirvana. It's nothing more nothing less.” How do the multiple reincarnations "stop" with Nirvana? he asks rhetorically. “Nirvana means apprehending that the concept of births and deaths is an illusion and the consciousness that you truly are, does not get born or die. Consciousness is fundamental. and you are that. This is the only truth, and this obviously negates reincarnation—which is the true meaning of the statement that ‘Once you achieve Nirvana, you no longer reincarnate.’ It's simply a logical conclusion from the definition of Nirvana. (…) Consciousness qua consciousness is “incapable of experiences,” Subramaniam contends, “so, only a person (or any sentient) is capable of physical and mental experience. When you investigate who ‘you’ are, you will logically arrive at the conclusion that ‘you’ are not the person.” But you will still be experiencing all the events of life, accumulating experiences, much like in a dream or a novel or a movie or a video game. But the fact is you are not the person. Nobody is ever the person they think they are or as they appear to be. And it all converges to the singular consciousness”*
 
@@ -103,9 +103,9 @@ Even though they could also be highly enlightening, we will be skipping the more
 
 > 👾 *Jung had been intrigued by the ancient Chinese oracle I Ching, whose 64 hexagram symbols generated divinations “made by seemingly random numerical happenings for which the I Ching text gives detailed situational analysis.” Years later, Jung introduced synchronicity "to describe circumstances that appear meaningfully related yet lack a causal connection." Other definitions Jung used enriched synchronicity's non-normal vision of reality: "a hypothetical factor equal in rank to causality as a principle of explanation," "an acausal connecting principle," "acausal parallelism," and the "meaningful coincidence of two or more events where something other than the probability of chance is involved”.*
 
-> ✨ *Collaborating with physicist and Nobel laureate Wolfgang Pauli (Pauli Exclusion Principle), Jung further developed the radical concept. Pauli contributed his intimate understanding of the common sense-defying elements of quantum theory, such as complementarity, nonlocality, and the observer effect, and their work together yielded what is now called the “Pauli–Jung conjecture”—which stands for “a basic psychophysically neutral reality with its derivative mental and physical aspects and the nature of the correlations that connect these aspects.” Jung and Pauli "offered the radical and brilliant idea that the currency of these [synchronicity's] correlations is not (quantitative) statistics, as in quantum physics, but (qualitative) meaning. (….) Pauli said that synchronicities were "corrections to chance fluctuations by meaningful and purposeful coincidences of causally unconnected events," though he sought to move away from “coincidence” and towards a "correspondence," "connection," or "constellation" of discrete factors. Jung's and Pauli's position was that, “just as causal connections can provide a meaningful understanding of the psyche and the world, so too may acausal connections”* ✨
+> ✨ *Collaborating with physicist and Nobel laureate Wolfgang Pauli (Pauli Exclusion Principle), Jung further developed the radical concept. Pauli contributed his intimate understanding of the common sense-defying elements of quantum theory, such as complementarity, nonlocality, and the observer effect, and their work together yielded what is now called the “Pauli–Jung conjecture”—which stands for “a basic psychophysically neutral reality with its derivative mental and physical aspects and the nature of the correlations that connect these aspects.” Jung and Pauli "offered the radical and brilliant idea that the currency of these [synchronicity's] correlations is not (quantitative) statistics, as in quantum Physics, but (qualitative) meaning. (….) Pauli said that synchronicities were "corrections to chance fluctuations by meaningful and purposeful coincidences of causally unconnected events," though he sought to move away from “coincidence” and towards a "correspondence," "connection," or "constellation" of discrete factors. Jung's and Pauli's position was that, “just as causal connections can provide a meaningful understanding of the psyche and the world, so too may acausal connections”* ✨
 
-> 👾 *The speculative nexus between synchronicity and quantum physics turns on entanglement, where there is absolute correlation but absolutely no transference of information. Thus, quantum entanglement is said to be the physical phenomenon that most closely represents the concept of synchronicity. As Harald Atmanspacher puts it. “Inspired by and analogous to entanglement-induced nonlocal correlations in quantum physics, mind-matter entanglement is conceived as the hypothetical origin of mind-matter correlations. This exhibits the highly speculative picture of a fundamentally holistic, psychophysically neutral level of reality from which correlated mental and material domains emerge”*
+> 👾 *The speculative nexus between synchronicity and quantum Physics turns on entanglement, where there is absolute correlation but absolutely no transference of information. Thus, quantum entanglement is said to be the physical phenomenon that most closely represents the concept of synchronicity. As Harald Atmanspacher puts it. “Inspired by and analogous to entanglement-induced nonlocal correlations in quantum Physics, mind-matter entanglement is conceived as the hypothetical origin of mind-matter correlations. This exhibits the highly speculative picture of a fundamentally holistic, psychophysically neutral level of reality from which correlated mental and material domains emerge”*
 
 <br>
 
@@ -180,7 +180,7 @@ Even though they could also be highly enlightening, we will be skipping the more
 
 ##### Method 
 
-* Francis Crick and Christof Koch's proposal to set aside the metaphysics and instead search for the minimal neural activity jointly sufficient for a specific conscious percept—the neural correlates of consciousness—is the methodological hinge on which this entire subcategory turns, and which ignited the entire field of consciousness studies (Crick and Koch, 1990).
+* Francis Crick and Christof Koch's proposal to set aside the metaPhysics and instead search for the minimal neural activity jointly sufficient for a specific conscious percept—the neural correlates of consciousness—is the methodological hinge on which this entire subcategory turns, and which ignited the entire field of consciousness studies (Crick and Koch, 1990).
 
 ##### The Cortical Case 
 
@@ -333,7 +333,7 @@ Even though they could also be highly enlightening, we will be skipping the more
 
 * Consciousness arises from specific patterns of brain activity that are necessary and sufficient for experience.
 
-* Consciousness research should target its physical correlates, not abstract metaphysics.
+* Consciousness research should target its physical correlates, not abstract metaPhysics.
 
 <br>
 
@@ -421,7 +421,7 @@ Even though they could also be highly enlightening, we will be skipping the more
 
 <br>
 
-* He critiques theories that attempt to locate consciousness in quantum mechanics: “Consciousness … certainly isn’t located down in the basement of chemistry or the subbasement of physics. This attempt to leap … from the sub-basement of quantum mechanics to the penthouse of consciousness is what I call the Janitor’s Dream.” He notes “the scanty evidence relating quantum fields to cortical synchrony”.
+* He critiques theories that attempt to locate consciousness in quantum mechanics: “Consciousness … certainly isn’t located down in the basement of chemistry or the subbasement of Physics. This attempt to leap … from the sub-basement of quantum mechanics to the penthouse of consciousness is what I call the Janitor’s Dream.” He notes “the scanty evidence relating quantum fields to cortical synchrony”.
 
 <br>
 
@@ -555,7 +555,7 @@ Even though they could also be highly enlightening, we will be skipping the more
 
 * Treats phenomenal consciousness as a brain-built, multimodal “display” of the organism and its world, generated too slowly to direct most immediate behavior but useful for detecting failures in the unconscious systems that do. Conscious experience supplies an arena in which actual outcomes can be compared with predictions across separate perceptual and action-control systems. 
 
-* The external world as physics describes it is nothing like the world as experienced, and conscious percepts are better treated as signals, which need not resemble what they signal. What survives this subtraction is qualia alone, and Gray held that consciousness research should concentrate on them exclusively.
+* The external world as Physics describes it is nothing like the world as experienced, and conscious percepts are better treated as signals, which need not resemble what they signal. What survives this subtraction is qualia alone, and Gray held that consciousness research should concentrate on them exclusively.
 
 * Gray's most-cited empirical argument against reductive functionalism came from colored-hearing synesthesia. Functionalism entails that qualitative differences track functional differences and conversely; synesthesia breaks both entailments, since the same color quale arises from functionally distinct modalities while a single input-output profile yields both auditory and visual qualia.
 

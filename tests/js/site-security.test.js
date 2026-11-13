@@ -35,6 +35,24 @@ test("vercel.json sends security headers on every path", () => {
   expect(csp).toContain("frame-ancestors 'self' https://matrix.nullstar.fun");
 });
 
+test("links opening new tabs outside the blog directory have safe rel tokens", () => {
+  const publicDir = path.join(ROOT, "public");
+  const files = htmlFiles().filter((file) => !path.relative(publicDir, file).split(path.sep).includes("blog"));
+  for (const file of files) {
+    const relativePath = path.relative(ROOT, file);
+    const html = fs.readFileSync(file, "utf8");
+    for (const [, attrs] of html.matchAll(/<a\b([^>]*)>/gi)) {
+      if (!/\btarget\s*=\s*(["'])_blank\1/i.test(attrs)) continue;
+      const relMatch = attrs.match(/\brel\s*=\s*(["'])(.*?)\1/i);
+      const relTokens = relMatch?.[2].toLowerCase().split(/\s+/) ?? [];
+      expect([relativePath, relTokens]).toEqual([
+        relativePath,
+        expect.arrayContaining(["noopener", "noreferrer"]),
+      ]);
+    }
+  }
+});
+
 test("pages have no inline scripts, handlers, styles or javascript: URLs", () => {
   const files = htmlFiles();
   expect(files.length).toBeGreaterThan(3);
@@ -49,4 +67,15 @@ test("pages have no inline scripts, handlers, styles or javascript: URLs", () =>
       expect([rel, /\ssrc="/.test(attrs), body.trim()]).toEqual([rel, true, ""]);
     }
   }
+});
+
+test("blog index exposes absolute canonical and social preview metadata", () => {
+  const html = fs.readFileSync(path.join(ROOT, "public/pages/blog.html"), "utf8");
+  expect(html).toContain('<link rel="canonical" href="https://marina.nullstar.fun/pages/blog.html">');
+  expect(html).toContain('<meta property="og:url" content="https://marina.nullstar.fun/pages/blog.html">');
+  expect(html).toContain('<meta property="og:image" content="https://marina.nullstar.fun/images/steinkirch.webp">');
+  expect(html).toContain('<meta property="og:image:width" content="460">');
+  expect(html).toContain('<meta property="og:image:height" content="460">');
+  expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
+  expect(html).toContain('<meta name="description" content="Technical notes by Marina von Steinkirch');
 });

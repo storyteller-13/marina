@@ -1,6 +1,6 @@
 ---
 title: 📚 BOOK → Build an LLM from Scratch (Raschka, 2024)
-subtitle: Rating: 9/10 | Beginner to Intermediate AI/Software Engineers
+subtitle: Rating: 9/10 | Beginner to Intermediate AI Engineers
 date: 2026; 03; 29
 ---
 
@@ -14,7 +14,7 @@ This book walks through the full lifecycle of building a large language model: f
 
 I enjoyed this read: although it's introductory, it has great explanations, great pictures (visual learners winning here), and fun Python exercises. I read it in 3 days, and it helped me refresh some key concepts in my mind. 
 
-The journey is structured as the following:
+The journey is structured as follows:
 
 | Stage | Focus |
 |---|---|
@@ -24,7 +24,7 @@ The journey is structured as the following:
 
 <br>
 
-As I read through the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
+As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
 
 **🤖 If these notes look cool to you, it's your ✦moral duty✦ to read the original resources.**
 **🤖 Just another blog, but not your usual blog: they're living notes that I change as I fancy.**

@@ -24,7 +24,7 @@ The Gödel Machine is a theoretical, self-referential problem-solving system wit
 
 <br>
 
-As I read through today's material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
+As I go over today's material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
@@ -178,7 +178,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 - The information-theoretic approach to AI ➡️ Solomonoff induction and AIXI are mathematical top-down approaches. The price for this generality is that the full models are computationally intractable, and investigations have to be mostly theoretical at this stage. From a different perspective, UAI strictly separates the conceptual and algorithmic AI questions. 
 
-- Two analogies may help: Von Neumann’s optimal minimax strategy is a conceptual solution of zero-sum games, but is infeasible for most interesting zero-sum games. Nevertheless most algorithms are based on approximations of this ideal. In physics, the quest for a “theory of everything” (TOE) lead to extremely successful unified theories, despite their computational intractability. The role of UAI in AI should be understood as analogous to the role of minimax in zero-sum games or of the TOE in physics.
+- Two analogies may help: Von Neumann’s optimal minimax strategy is a conceptual solution of zero-sum games, but is infeasible for most interesting zero-sum games. Nevertheless most algorithms are based on approximations of this ideal. In Physics, the quest for a “theory of everything” (TOE) lead to extremely successful unified theories, despite their computational intractability. The role of UAI in AI should be understood as analogous to the role of minimax in zero-sum games or of the TOE in Physics.
 
 - Algorithmic information theory offers answers to the following two key scientific questions: (1) The problem of induction, which is what science itself is mostly about: Induction ≈ finding regularities in data ≈ understanding the world ≈ science. (2) Understanding intelligence, the key property that distinguishes humans from animals and inanimate things. This modern mathematical approach to both questions (1) and (2) is quite different to the more traditional philosophical, logic-based, engineering, psychological, or neurological approaches. Among the few other mathematical approaches, none captures rational intelligence as completely as the AIXI model does. Still, a lot of questions remain open. 
 

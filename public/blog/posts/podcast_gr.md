@@ -14,7 +14,7 @@ date: 2026; 07; 11
 
 First, Dwarkesh Patel invites Adam Brown for a [blackboard lecture on how General Relativity was developed by Einstein](https://www.youtube.com/watch?v=QbdbAhaJoCQ).
 
-Adam, a theoretical physicist at Google DeepMind and a very talented lecturer, starts with the origins of the theory by comparing Newtonian physics with Special Relativity, tracing the path that led Einstein to General Relativity from principles such as the equivalence between gravitational and inertial mass.
+Adam, a theoretical physicist at Google DeepMind and a very talented lecturer, starts with the origins of the theory by comparing Newtonian Physics with Special Relativity, tracing the path that led Einstein to General Relativity from principles such as the equivalence between gravitational and inertial mass.
 
 With questions such as, *"could be the case that gravity mass is the same as the inertial force?"*, he ventures into a quick experimental demonstration with the classic spinning bucket experiment. He then turns his attention to the curvature of spacetime and its relationship to matter, and, through the tensorial generalization of mass and energy, derives the Einstein field equations.
 
@@ -24,7 +24,7 @@ Gravity around a black hole can be understood as a Taylor expansion correction t
 
 In terms of energy generation, while fusion and fission rely on the strong and weak forces, neither fundamentally converts the rest mass of matter with the efficiency that gravity could. Chemical and nuclear reactions tap only a small fraction of the energy stored in mass, whereas accretion onto black holes could convert a much larger fraction into radiation (in theory).
 
-*Adam and Dwarkesh end the episode by wondering about the future of physics in the age of AI, leaving physicists and philosophers alike with a marvelous sense of curiosity. Thank you, folks!*
+*Adam and Dwarkesh end the episode by wondering about the future of Physics in the age of AI, leaving physicists and philosophers alike with a marvelous sense of curiosity. Thank you, folks!*
 
 <br>
 
@@ -52,9 +52,9 @@ Is the universality of gravity coming to an end?
 
 <br>
 
-Comprehending theoretical physics is one of the highest expressions of human cognition, and black holes remain among the most beautiful objects in the universe. (Did you know we have one right at the center of our own galaxy?)
+Comprehending theoretical Physics is one of the highest expressions of human cognition, and black holes remain among the most beautiful objects in the universe. (Did you know we have one right at the center of our own galaxy?)
 
-Watching these two episodes today made me feel incredibly happy. I love physics and the universe so much, and I feel incredibly lucky to have spent a significant part of my life studying and exploring them.
+Watching these two episodes today made me feel incredibly happy. I love Physics and the universe so much, and I feel incredibly lucky to have spent a significant part of my life studying and exploring them.
 
 Together with the hundreds of questions across these fields that may be answered in the years ahead, I also find myself wondering about a few personal epistemological ones: Why did it take me so long to fully appreciate that I embody many of the characteristics of an Ayn Rand hero? Where will this collective realization take us? Am I finally going to be free to live as the inquisitive, contrarian human being I have always been?
 

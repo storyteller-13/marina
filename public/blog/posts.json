@@ -1,9 +1,15 @@
 [
   {
+    "slug": "report_evals",
+    "title": "\ud83c\udfc4\u200d\u2640\ufe0f REPORT \u2192 A Ride Through AI Evals & Benchmarks",
+    "date": "2026; 11; 14",
+    "subtitle": "Beginner to Advanced AI Scientists and Engineers | Today's word: Focus \u00b7 Fokus \u00b7 \u96c6\u4e2d (\u3057\u3085\u3046\u3061\u3085\u3046) \u00b7 \u05de\u05d9\u05e7\u05d5\u05d3"
+  },
+  {
     "slug": "idea_omarchy_security",
     "title": "\ud83e\udde0 IDEA \u2192 My Ever-Evolving Omarchy Security Journey",
     "date": "2026; 11; 13",
-    "subtitle": "Intermediate to Advanced Engineers | Today's Word: Safety \u00b7 Sicherheit \u00b7 \u3042\u3093\u305c\u3093 \u00b7 \u05d1\u05b0\u05bc\u05d8\u05b4\u05d9\u05d7\u05d5\u05bc\u05ea"
+    "subtitle": "Intermediate to Advanced AI Engineers | Today's Word: Safety \u00b7 Sicherheit \u00b7 \u3042\u3093\u305c\u3093 \u00b7 \u05d1\u05b0\u05bc\u05d8\u05b4\u05d9\u05d7\u05d5\u05bc\u05ea"
   },
   {
     "slug": "report_memory",
@@ -123,7 +129,7 @@
     "slug": "podcast_nl",
     "title": "\ud83d\udcfa PODCAST \u2192 Nathan Lambert's Post-Training Lectures",
     "date": "2026; 08; 13",
-    "subtitle": "Rating: 10/10 | Intermediate to Advanced AI Scientists/Engineers"
+    "subtitle": "Rating: 10/10 | Intermediate to Advanced AI Scientists and Engineers"
   },
   {
     "slug": "book_ai2",
@@ -135,7 +141,7 @@
     "slug": "book_superintel",
     "title": "\ud83d\udcda BOOK \u2192 Superintelligence (Bostrom, 2014)",
     "date": "2026; 08; 03",
-    "subtitle": "Rating: 10/10 | Beginner to Advanced AI Scientists/Engineers"
+    "subtitle": "Rating: 10/10 | Beginner to Advanced AI Scientists and Engineers"
   },
   {
     "slug": "book_ai",
@@ -159,7 +165,7 @@
     "slug": "paper_weng",
     "title": "\ud83d\udcca PAPER \u2192 A Mnemonic Walk Through Weng's AI Research",
     "date": "2026; 07; 18",
-    "subtitle": "Rating: 10/10 | Beginner to Advanced AI/Software Engineers/Scientists"
+    "subtitle": "Rating: 10/10 | Beginner to Advanced AI Engineers and Scientists"
   },
   {
     "slug": "paper_j-space",
@@ -193,7 +199,7 @@
   },
   {
     "slug": "idea_nullstar",
-    "title": "\ud83e\udde0 IDEA \u2192 The OS for Multiplayer Superintelligence",
+    "title": "\ud83c\udf1e NULLSTAR \u2192 The OS for Multiplayer Superintelligence",
     "date": "2026; 06; 07",
     "subtitle": "In which I introduce how I believe friendship networks will be done in the future."
   },
@@ -213,12 +219,12 @@
     "slug": "book_build_llm",
     "title": "\ud83d\udcda BOOK \u2192 Build an LLM from Scratch (Raschka, 2024)",
     "date": "2026; 03; 29",
-    "subtitle": "Rating: 9/10 | Beginner to Intermediate AI/Software Engineers"
+    "subtitle": "Rating: 9/10 | Beginner to Intermediate AI Engineers"
   },
   {
     "slug": "book_ai_eng",
     "title": "\ud83d\udcda BOOK \u2192 AI Engineering (Huyen, 2024)",
     "date": "2026; 03; 25",
-    "subtitle": "Rating: 8/10 | Beginner to Intermediate AI/Software Engineers"
+    "subtitle": "Rating: 8/10 | Beginner to Intermediate AI Engineers"
   }
 ]
