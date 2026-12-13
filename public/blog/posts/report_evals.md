@@ -22,9 +22,6 @@ date: 2026; 11; 14
 
 ![](/blog/assets/report_evals_3.webp)
 
-<br>
-
-#### *This will also be my final post of 2026 on this blog. As [I close a personal chapter in my life](https://matrix.nullstar.fun/?note=story-november-2026) and shift my focus entirely toward building [NULLSTAR](https://www.nullstar.games/), I'll be taking a short break from this format of outreach and external interactions to dedicate more time to the work ahead. It's been a remarkable year, and I'm deeply grateful for the people, conversations, and opportunities along the way. I'm looking forward to an even more productive and exciting 2027.*
 
 <br>
 

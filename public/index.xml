@@ -7,6 +7,20 @@
     <language>en-us</language>
     <atom:link href="https://marina.nullstar.fun/index.xml" rel="self" type="application/rss+xml" />
     <item>
+      <title>🏄‍♀️ REPORT → A Guide to Multi-Agent SWE Straight Outta SF</title>
+      <link>https://marina.nullstar.fun/blog/report_multi_agents.html</link>
+      <guid isPermaLink="true">https://marina.nullstar.fun/blog/report_multi_agents.html</guid>
+      <pubDate>Sun, 13 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Beginner to Advanced AI Scientists and Engineers | Today's word: Together · Zusammen · 一緒 (いっしょ) · יַחַד</description>
+    </item>
+    <item>
+      <title>🧠 IDEA → Towards a SotA Data Layer for Agentic Memory</title>
+      <link>https://marina.nullstar.fun/blog/idea_documents_to_agents.html</link>
+      <guid isPermaLink="true">https://marina.nullstar.fun/blog/idea_documents_to_agents.html</guid>
+      <pubDate>Sat, 12 Dec 2026 00:00:00 GMT</pubDate>
+      <description>Beginner to Advanced AI Scientists and Engineers | Today's word: Provenance · Herkunft · 由来 (ゆらい) · מָקוֹר</description>
+    </item>
+    <item>
       <title>🏄‍♀️ REPORT → A Ride Through AI Evals &amp; Benchmarks</title>
       <link>https://marina.nullstar.fun/blog/report_evals.html</link>
       <guid isPermaLink="true">https://marina.nullstar.fun/blog/report_evals.html</guid>
