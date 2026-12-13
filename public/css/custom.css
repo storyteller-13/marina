@@ -27,6 +27,12 @@ img {
 }
 
 /* Content organization */
+/* Professional bio on the home page: a bit smaller than the rest of the page */
+.markdown-body.home-content .bio-text {
+    font-size: 14px;
+    line-height: 1.6;
+}
+
 .content-section {
     margin-bottom: 2rem;
 }
@@ -898,13 +904,13 @@ body.error-404 {
 .blog-post-page > .section-title {
     margin-bottom: 0.65rem;
     padding-bottom: 0.5rem;
-    font-size: 3rem;
+    font-size: 2.6rem;
     line-height: 1.2;
 }
 
 /* Sizes live here, not on .blog-post-meta / .blog-post-subtitle: ".markdown-body p" (0.87em) outranks a bare class */
 .blog-post-page > p.blog-post-subtitle {
-    font-size: 1rem;
+    font-size: 0.92rem;
     margin-top: 1.25rem;
     margin-bottom: 3.25rem;
     padding-bottom: 1rem;
@@ -917,7 +923,7 @@ body.error-404 {
 
 /* Post date, at the very top of the post, above the title */
 .blog-post-page > p.blog-post-meta {
-    font-size: 1.35rem;
+    font-size: 1.2rem;
     margin-top: 0;
     margin-bottom: 0.75rem;
     text-align: right;
@@ -1009,21 +1015,26 @@ body.error-404 {
     color: var(--color-scale-green-3);
 }
 
+/* Post body text: a little smaller than the site's 17px markdown, so posts fit the page comfortably */
+.blog-post-page .blog-post-content.markdown-body {
+    font-size: 15.5px;
+}
+
 /* Post headings (#, ##, ###), larger than the stock markdown sizes (30.6 / 25.5 / 21.3px) */
 .blog-post-page .blog-post-content h1 {
-    font-size: 2.4rem;
+    font-size: 2.1rem;
 }
 
 .blog-post-page .blog-post-content h2 {
-    font-size: 2rem;
+    font-size: 1.75rem;
 }
 
 .blog-post-page .blog-post-content h3 {
-    font-size: 1.6rem;
+    font-size: 1.4rem;
 }
 
 .blog-post-page .blog-post-content h4 {
-    font-size: 1.3rem;
+    font-size: 1.15rem;
 }
 
 /* Bullets: purple dots, orange rings one level down, purple squares below that; bold purple numbers */
@@ -1212,7 +1223,7 @@ body.error-404 {
 }
 
 .blog-post-page .blog-post-content .blog-ps p {
-    font-size: 0.98rem;
+    font-size: 0.92rem;
     line-height: 1.7;
     text-align: justify;
 }
@@ -1494,9 +1505,34 @@ body.error-404 {
     border-bottom: 1px dotted transparent;
     transition: color 0.2s ease, border-color 0.2s ease, text-shadow 0.2s ease;
     font-family: 'Orbitron', monospace;
-    font-size: 1.12rem;
+    font-size: 0.92rem;
     font-weight: 900;
     line-height: 1.55;
+}
+
+/* Post type word in each title (BOOK, IDEA, …): one color per type, from the neon palette */
+.blog-line-kind {
+    transition: text-shadow 0.2s ease;
+}
+
+/* Light mode: deeper tones that read on white */
+.blog-line-kind-book { color: #f08c00; }
+.blog-line-kind-idea { color: #a347ff; }
+.blog-line-kind-paper { color: #e0a800; }
+.blog-line-kind-podcast { color: #f0306a; }
+.blog-line-kind-report { color: #e8479b; }
+.blog-line-kind-nullstar { color: #4a6cff; }
+
+/* Dark mode: the brighter neon versions */
+[data-color-mode=dark] .blog-line-kind-book { color: #ffb347; }
+[data-color-mode=dark] .blog-line-kind-idea { color: #c084fc; }
+[data-color-mode=dark] .blog-line-kind-paper { color: #ffe566; }
+[data-color-mode=dark] .blog-line-kind-podcast { color: #ff6b8b; }
+[data-color-mode=dark] .blog-line-kind-report { color: #ff9ecd; }
+[data-color-mode=dark] .blog-line-kind-nullstar { color: #7aa2ff; }
+
+.blog-line-link:hover .blog-line-kind {
+    text-shadow: 0 0 8px currentcolor;
 }
 
 .blog-line-link:hover {
@@ -1512,7 +1548,7 @@ body.error-404 {
 .blog-draft-row {
     color: rgba(28, 255, 179, 0.68);
     font-family: 'Orbitron', monospace;
-    font-size: 1rem;
+    font-size: 0.85rem;
     font-weight: 900;
     line-height: 1.55;
     text-decoration: none;
@@ -1564,33 +1600,33 @@ html:has(.neon-slider-container) .application-main {
     }
 
     .blog-post-page > .section-title {
-        font-size: 2.15rem;
+        font-size: 1.95rem;
     }
 
     .blog-post-page > p.blog-post-subtitle {
-        font-size: 0.98rem;
+        font-size: 0.92rem;
         line-height: 1.4;
         margin-bottom: 2.5rem;
     }
 
     .blog-post-page > p.blog-post-meta {
-        font-size: 1.25rem;
+        font-size: 1.15rem;
     }
 
     .blog-post-page .blog-post-content h1 {
-        font-size: 1.9rem;
+        font-size: 1.7rem;
     }
 
     .blog-post-page .blog-post-content h2 {
-        font-size: 1.6rem;
+        font-size: 1.45rem;
     }
 
     .blog-post-page .blog-post-content h3 {
-        font-size: 1.3rem;
+        font-size: 1.2rem;
     }
 
     .blog-post-page .blog-post-content h4 {
-        font-size: 1.15rem;
+        font-size: 1.05rem;
     }
 
     .markdown-body .post-summary ul ul {
@@ -1641,6 +1677,11 @@ html:has(.neon-slider-container) .application-main {
     .markdown-body.home-content p,
     .markdown-body.home-content li {
         font-size: 1.06rem;
+    }
+
+    .blog-post-page .blog-post-content p,
+    .blog-post-page .blog-post-content li {
+        font-size: 0.94rem;
     }
 
     .markdown-body ul,
@@ -1747,7 +1788,7 @@ html:has(.neon-slider-container) .application-main {
     }
 
     .blog-post-page > .section-title {
-        font-size: 1.8rem;
+        font-size: 1.65rem;
     }
 
     .blog-draft-backlogs-heading .blog-draft-backlogs-title-text {

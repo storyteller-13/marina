@@ -65,6 +65,36 @@ The Markdown is rendered by the custom parser in `public/js/blog-post.js`, not C
 posts use (headings, lists, tables, fenced code, images, links, blockquotes, `**bold**`/`*italic*`, `<br>` for spacing).
 Write `<br>` exactly like that (`scripts/lint-html-br.js`).
 
+House style for anything you write or edit in a post:
+
+- Body prose is written as `- ` bullet points, one sentence or idea per bullet, not paragraphs. The intro,
+  rules block, headings, quotes, tables, and code stay as they are.
+  - To bulletize, split at sentence boundaries and keep her wording; a lead-in ending in `:` is a bullet too.
+  - Keep related bullets in one list (no blank lines between them).
+  - A bullet that still packs several points (clauses joined by `;` or `, and`) is split further.
+- Always use the Oxford comma ("A, B, and C"; "A, B, or C").
+- Numbered lists always use emoji numbers, one item per line with no list marker:
+  `1️⃣ **Label**: text`, then `2️⃣ …`, `3️⃣ …` up to `🔟`. Never use `1.` or `-` for a numbered list.
+  - Steps, sequences, and "first … second …" inside a sentence become an emoji-numbered list: a lead-in
+    bullet ending in `:`, a blank line, then the numbered lines.
+- Quotes: a key takeaway or aside is one `> ` paragraph (join its bullets back into a paragraph, keep the
+  bold and code). Tips and asides that already use `> 💡 *…*` keep that form.
+- Quotes and emoji-numbered lists are always set off with `<br>` (on its own line, blank lines around it)
+  from whatever comes before and after them: bullets, code, another quote, or another numbered list. The one
+  exception is a lead-in ending in `:` directly above its numbered list, which only needs a blank line.
+- Sparkle titles (`#### ✨ *…* ✨`, as in a TL;DR) hold one idea each. Split a long one into several, one
+  per sentence or idea, stacked with only a blank line between them (no `<br>`); keep `<br>` before and
+  after the group.
+- Headings are short: no subtitle after a colon ("Ingestion", not "Ingestion: Fitting Files Into…").
+- Cut filler and intensifiers ("crucially", "the single most important trick", "this is the heart of …").
+- Code blocks hold only the commands or code; move explanatory `#` comments out into emoji-numbered steps
+  right after the block.
+- A figure gets a few bullets right above it that explain how to read it, from what the image actually shows.
+- When she asks to check numbers, verify the arithmetic and the claims; flag inconsistencies with other
+  parts of the post and let her decide, never change figures on your own.
+- Always edit the post's `.md` (then `make blog`), never the HTML. She often has the `.md` open in an editor:
+  if she asks for something that is already done, say so and remind her to reload the file from disk.
+
 ## How to work
 
 1. Read the current file before changing it, and match the posts and markup around it.

@@ -18,6 +18,17 @@ async function fetchIndex(path) {
   return entries;
 }
 
+/**
+ * Escape a post title and wrap its type word ("📚 BOOK → …") in a span whose class names the
+ * type, so each kind of post (book, idea, paper, …) gets its own color in custom.css.
+ */
+function titleWithKind(title) {
+  const match = /^(.*?)\b([A-Z]{2,})(\s*→.*)$/su.exec(title);
+  if (!match) return escapeHtml(title);
+  const [, before, kind, after] = match;
+  return `${escapeHtml(before)}<span class="blog-line-kind blog-line-kind-${kind.toLowerCase()}">${kind}</span>${escapeHtml(after)}`;
+}
+
 async function loadBlog() {
   const listRoot = document.getElementById("blog-post-list");
 
@@ -55,7 +66,7 @@ async function loadBlog() {
       const line = document.createElement("p");
       line.className = "blog-line";
       const safeDate = escapeHtml(post.date);
-      const safeTitle = escapeHtml(post.title);
+      const safeTitle = titleWithKind(post.title);
       line.innerHTML = `<a class="blog-line-link" href="/blog/${post.safeSlug}.html"><span class="blog-line-date">${safeDate}</span>; ${safeTitle}</a>`;
       listRoot.appendChild(line);
     });
@@ -126,4 +137,5 @@ globalThis.MarinaBlog = {
   escapeHtml,
   loadBlog,
   loadDrafts,
+  titleWithKind,
 };

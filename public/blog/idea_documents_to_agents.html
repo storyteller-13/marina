@@ -192,9 +192,10 @@
 									<p id="post-subtitle" class="blog-post-subtitle">Beginner to Advanced AI Scientists and Engineers | Today&#x27;s word: Provenance · Herkunft · 由来 (ゆらい) · מָקוֹר</p>
 									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><p><img src="/blog/assets/adl_pipeline.webp" alt="" loading="lazy" decoding="async"></p>
 <p><br></p>
-<h4 id="being-in-san-francisco-makes-you-ridiculously-productive-and-this-week-i-spent-some-of-my-time-prototyping-a-proof-of-concept-for-an-end-to-end-data-layer-pipeline-a-substrate-that-sits-between-an-organization-s-documents-and-the-agents-that-need-to-reason-about-them-documents-go-in-pdfs-scans-spreadsheets-word-files-amazon-bedrock-turns-them-into-typed-records-a-bitemporal-link-table-turns-those-records-into-dated-evidenced-facts-and-an-mcp-server-lets-any-agent-walk-those-facts-through-time-and-cite-exactly-where-each-one-came-from-today-we-ll-take-it-apart-piece-by-piece"><em>Being in San Francisco makes you ridiculously productive, and this week I spent some of my time prototyping a proof of concept for an end-to-end <strong>data layer pipeline</strong>: a substrate that sits between an organization&#39;s documents and the agents that need to reason about them. Documents go in (PDFs, scans, spreadsheets, Word files); <strong><a target="_blank" rel="noopener noreferrer" href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a></strong> turns them into typed records; a bitemporal link table turns those records into dated, evidenced facts; and an <strong><a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/">MCP</a></strong> server lets any agent walk those facts through time and cite exactly where each one came from. Today, we&#39;ll take it apart piece by piece.</em></h4>
+<h4 id="being-in-san-francisco-makes-you-ridiculously-productive-and-this-week-i-spent-some-of-my-time-prototyping-a-proof-of-concept-for-an-end-to-end-data-layer-pipeline-a-substrate-that-sits-between-an-organization-s-documents-and-the-agents-that-need-to-reason-about-them"><em>Being in San Francisco makes you ridiculously productive, and this week I spent some of my time prototyping a proof of concept for an end-to-end <strong>data layer pipeline</strong>: a substrate that sits between an organization&#39;s documents and the agents that need to reason about them.</em></h4>
+<h4 id="documents-go-in-amazon-bedrock-turns-them-into-typed-records-a-bitemporal-link-table-turns-those-records-into-dated-evidenced-facts-and-an-mcp-server-lets-any-agent-walk-those-facts-through-time-and-cite-exactly-where-each-one-came-from-today-we-ll-take-it-apart-piece-by-piece"><em>Documents go in; <strong><a target="_blank" rel="noopener noreferrer" href="https://aws.amazon.com/bedrock/">Amazon Bedrock</a></strong> turns them into typed records; a bitemporal link table turns those records into dated, evidenced facts; and an <strong><a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/">MCP</a></strong> server lets any agent walk those facts through time and cite exactly where each one came from. Today, we&#39;ll take it apart piece by piece.</em></h4>
 <p><br></p>
-<p>The whole thing is open source, and you should definitely check the <strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/storyteller-13/data-layer-for-agent-memory">source code on GitHub</a></strong>: it runs on your laptop in two commands, with or without AWS, and every snippet in this post is lifted from it.</p>
+<p>The whole thing is open source, and you should definitely check the <strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/future-ai-org/data-layer-for-agent-memory">source code on GitHub</a></strong>: it runs on your laptop in two commands, with or without AWS, and every snippet in this post is lifted from it.</p>
 <p><br></p>
 <p>The stack we&#39;ll be learning about is:</p>
 <p>1️⃣ <strong><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/bedrock/latest/userguide/conversation-inference.html">Amazon Bedrock</a></strong>: the Converse API, forced tool use, document and image blocks, inference profiles, prompt caching, batch inference, Titan embeddings<br>2️⃣ <strong>A bitemporal data layer</strong>: entities, an arrivals ledger, and a link table with valid time and transaction time<br>3️⃣ <strong><a target="_blank" rel="noopener noreferrer" href="https://www.sqlite.org/fts5.html">SQLite FTS5</a></strong> and reciprocal rank fusion: hybrid search that respects identifiers<br>4️⃣ <strong><a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/">MCP</a></strong>: search and memory tools for agents, over stdio and streamable HTTP<br>5️⃣ <strong>AWS around it</strong>: S3, SQS, IAM, Iceberg, and what the production shape looks like</p>
@@ -202,7 +203,7 @@
 <p>As always, please remember the rules:</p>
 <p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <br><br>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-a-data-layer-and-not-just-rag-or-just-memory">🦑 Why a Data Layer, and Not &quot;Just RAG&quot; or &quot;Just Memory&quot;</a></li><li><a href="#architecture">🦑 Architecture</a></li><li><a href="#ingestion-fitting-files-into-a-model-s-mouth">🦑 Ingestion: Fitting Files Into a Model&#39;s Mouth</a></li><li><a href="#bedrock">🦑 Bedrock</a><ul><li><a href="#converse-inference-profiles-and-iam">Converse, inference profiles, and IAM</a></li><li><a href="#structured-output-by-forcing-a-tool-call">Structured output by forcing a tool call</a></li><li><a href="#never-trust-the-model-s-output-types">Never trust the model&#39;s output types</a></li><li><a href="#truncation-is-a-signal-not-an-error">Truncation is a signal, not an error</a></li><li><a href="#merging-chunk-results-into-document-facts">Merging chunk results into document facts</a></li><li><a href="#grounding-never-trust-a-page-number">Grounding: never trust a page number</a></li><li><a href="#throughput-throttling-and-retries">Throughput, throttling and retries</a></li><li><a href="#prompt-caching">Prompt caching</a></li><li><a href="#embeddings">Embeddings</a></li><li><a href="#batch-inference-and-the-cost-of-a-million-documents">Batch inference and the cost of a million documents</a></li></ul></li><li><a href="#the-data-layer">🦑 The Data Layer</a><ul><li><a href="#the-schema">The schema</a></li><li><a href="#two-clocks">Two clocks</a></li><li><a href="#entity-resolution">Entity resolution</a></li><li><a href="#projection-derive-diff-apply">Projection: derive, diff, apply</a></li><li><a href="#parts-lists-as-snapshots">Parts lists as snapshots</a></li><li><a href="#reading-through-time-the-memory-tools">Reading through time: the memory tools</a></li></ul></li><li><a href="#search-that-respects-identifiers">🦑 Search That Respects Identifiers</a></li><li><a href="#mcp-the-agent-s-contract">🦑 MCP: The Agent&#39;s Contract</a></li><li><a href="#testing-an-llm-pipeline-without-calling-the-llm">🦑 Testing an LLM Pipeline Without Calling the LLM</a></li><li><a href="#the-production-shape">🦑 The Production Shape</a></li><li><a href="#agent-memory-on-top">🦑 Agent Memory on Top</a><ul><li><a href="#runs-become-memory">Runs become memory</a></li><li><a href="#ideas-worth-borrowing-from-memory-systems">Ideas worth borrowing from memory systems</a></li></ul></li><li><a href="#five-ways-to-build-it-and-how-to-choose">🦑 Five Ways to Build It, and How to Choose</a><ul><li><a href="#measure-every-path-the-same-way">Measure every path the same way</a></li><li><a href="#a-phased-plan">A phased plan</a></li></ul></li><li><a href="#open-questions">🦑 Open Questions</a></li><li><a href="#running-it">🦑 Running It</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-a-data-layer-and-not-just-rag-or-just-memory">🦑 Why a Data Layer, and Not &quot;Just RAG&quot; or &quot;Just Memory&quot;</a></li><li><a href="#architecture">🦑 Architecture</a></li><li><a href="#ingestion">🦑 Ingestion</a></li><li><a href="#bedrock">🦑 Bedrock</a><ul><li><a href="#converse-inference-profiles-and-iam">Converse, inference profiles, and IAM</a></li><li><a href="#structured-output-by-forcing-a-tool-call">Structured output by forcing a tool call</a></li><li><a href="#never-trust-the-model-s-output-types">Never trust the model&#39;s output types</a></li><li><a href="#truncation-is-a-signal-not-an-error">Truncation is a signal, not an error</a></li><li><a href="#merging-chunk-results-into-document-facts">Merging chunk results into document facts</a></li><li><a href="#grounding-never-trust-a-page-number">Grounding: never trust a page number</a></li><li><a href="#throughput-throttling-and-retries">Throughput, throttling and retries</a></li><li><a href="#prompt-caching">Prompt caching</a></li><li><a href="#embeddings">Embeddings</a></li><li><a href="#batch-inference-and-the-cost-of-a-million-documents">Batch inference and the cost of a million documents</a></li></ul></li><li><a href="#the-data-layer">🦑 The Data Layer</a><ul><li><a href="#the-schema">The schema</a></li><li><a href="#two-clocks">Two clocks</a></li><li><a href="#entity-resolution">Entity resolution</a></li><li><a href="#projection-derive-diff-apply">Projection: derive, diff, apply</a></li><li><a href="#parts-lists-as-snapshots">Parts lists as snapshots</a></li><li><a href="#the-memory-tools">The memory tools</a></li></ul></li><li><a href="#search-that-respects-identifiers">🦑 Search That Respects Identifiers</a></li><li><a href="#mcp-the-agent-s-contract">🦑 MCP: The Agent&#39;s Contract</a></li><li><a href="#testing-an-llm-pipeline-without-calling-the-llm">🦑 Testing an LLM Pipeline Without Calling the LLM</a></li><li><a href="#the-production-shape">🦑 The Production Shape</a></li><li><a href="#agent-memory-on-top">🦑 Agent Memory on Top</a><ul><li><a href="#runs-become-memory">Runs become memory</a></li><li><a href="#ideas-worth-borrowing-from-memory-systems">Ideas worth borrowing from memory systems</a></li></ul></li><li><a href="#five-ways-to-build-it-and-how-to-choose">🦑 Five Ways to Build It, and How to Choose</a><ul><li><a href="#measure-every-path-the-same-way">Measure every path the same way</a></li><li><a href="#a-phased-plan">A phased plan</a></li></ul></li><li><a href="#open-questions">🦑 Open Questions</a></li><li><a href="#running-it">🦑 Running It</a></li></ul></nav>
 <br><br>
 <p><br></p>
 <hr>
@@ -266,35 +267,37 @@
 <hr>
 <h2 id="why-a-data-layer-and-not-just-rag-or-just-memory">🦑 Why a Data Layer, and Not &quot;Just RAG&quot; or &quot;Just Memory&quot;</h2>
 <p><br></p>
-<p>Every organization runs on two kinds of data. <strong>Structured</strong> data lives in systems with schemas (ERP, inventory, billing), and it joins beautifully. <strong>Unstructured</strong> data lives in documents: bills of materials, change orders, datasheets, quotes, inspection reports, emails with attachments. It is where most of the <em>why</em> and <em>when</em> actually lives, and it joins with nothing.</p>
-<p>When people first point agents at documents, they usually reach for one of two things:</p>
+<blockquote><p>Every organization runs on two kinds of data. <strong>Structured</strong> data lives in systems with schemas (ERP, inventory, billing), and it joins beautifully. <strong>Unstructured</strong> data lives in documents: bills of materials, change orders, datasheets, quotes, inspection reports, emails with attachments. It is where most of the <em>why</em> and <em>when</em> actually lives, and it joins with nothing.</p></blockquote>
+<p><br></p>
+<ul>
+<li>When people first point agents at documents, they usually reach for one of two things:</li>
+</ul>
 <ul>
 <li><strong>Retrieval (RAG)</strong>: chunk, embed, top-k. Great for &quot;find me text about X&quot;. Useless for &quot;what was true on date D&quot;, because chunks have no identity, no time, and no relationship to the things they describe. Similarity is not a join.</li>
 <li><strong>Agent memory</strong>: a store the agent writes to (facts, preferences, summaries of past conversations). Great for personalization. Dangerous as a system of record, because the agent is now the author of the truth it later reads.</li>
+<li>A <strong>data layer</strong> is the thing in between, and it should exist <em>before</em> memory:</li>
 </ul>
 <p><br></p>
-<p>A <strong>data layer</strong> is the thing in between, and it should exist <em>before</em> memory:</p>
 <blockquote><p>💡 <em><strong>A data layer</strong> is a shared, rebuildable model of an organization&#39;s facts, extracted from its source systems and documents, where every fact is about identified entities, carries the interval in which it was true, records when the system learned it, and points to the evidence it came from.</em></p></blockquote>
 <p><br></p>
-<p>Four properties fall out of that definition, and the rest of this post is about implementing each of them well:</p>
+<ul>
+<li>Four properties fall out of that definition, and the rest of this post is about implementing each of them well:</li>
+</ul>
 <p>1️⃣ <strong>Structure</strong>: facts are typed records and typed relations, not paragraphs.<br>2️⃣ <strong>Identity</strong>: everything a fact mentions resolves to a stable entity id.<br>3️⃣ <strong>Provenance</strong>: every fact points to a document, a page, a verbatim snippet, and the processing run (model and prompt version) that wrote it.<br>4️⃣ <strong>Time</strong>: two clocks per fact, and changes are recorded as new rows, never as overwrites.</p>
 <p><br></p>
-<p>And six design principles that I&#39;d defend in any architecture review:</p>
 <ul>
-<li><strong>Originals are immutable; everything else is derived.</strong> Raw files are kept forever. Parts, passages, entities and links can all be rebuilt from them with a new prompt or a new model.</li>
-<li><strong>Facts are append-only.</strong> The only in-place update allowed is stamping <code>retracted_at</code>. A correction is a retraction plus a new row.</li>
-<li><strong>Derivations are projections.</strong> Each derived table is a pure function of its inputs, applied by <em>derive → diff → apply</em>. That makes reprocessing idempotent and turns deletions and out-of-order arrivals into non-events.</li>
-<li><strong>Every fact carries its evidence.</strong> If you can&#39;t show the page, you can&#39;t make the claim.</li>
-<li><strong>Identity is resolved once, at write time</strong>, into normalized keys, not guessed at query time by an LLM.</li>
-<li><strong>Agents read through tools, not tables.</strong> A small, task-shaped tool surface is part of the data layer&#39;s contract.</li>
+<li>And six design principles that I&#39;d defend in any architecture review:</li>
 </ul>
+<p>1️⃣ <strong>Originals are immutable; everything else is derived.</strong> Raw files are kept forever. Parts, passages, entities and links can all be rebuilt from them with a new prompt or a new model.<br>2️⃣ <strong>Facts are append-only.</strong> The only in-place update allowed is stamping <code>retracted_at</code>. A correction is a retraction plus a new row.<br>3️⃣ <strong>Derivations are projections.</strong> Each derived table is a pure function of its inputs, applied by <em>derive → diff → apply</em>. That makes reprocessing idempotent and turns deletions and out-of-order arrivals into non-events.<br>4️⃣ <strong>Every fact carries its evidence.</strong> If you can&#39;t show the page, you can&#39;t make the claim.<br>5️⃣ <strong>Identity is resolved once, at write time</strong>, into normalized keys, not guessed at query time by an LLM.<br>6️⃣ <strong>Agents read through tools, not tables.</strong> A small, task-shaped tool surface is part of the data layer&#39;s contract.</p>
 <p><br></p>
 <hr>
 <h2 id="architecture">🦑 Architecture</h2>
 <p><br></p>
 <p><img src="/blog/assets/adl_pipeline.webp" alt="" loading="lazy" decoding="async"></p>
 <p><br></p>
-<p>The repository is small on purpose, one module per concern:</p>
+<ul>
+<li>The repository is small on purpose, one module per concern:</li>
+</ul>
 <table>
 <thead><tr>
 <th>Module</th>
@@ -332,17 +335,18 @@
 </tbody>
 </table>
 <p><br></p>
-<p>A few decisions shape everything downstream:</p>
 <ul>
-<li>👾 <strong>Content-addressed documents.</strong> A document&#39;s identity is the SHA-256 of its bytes. Uploading the same file twice returns the existing document at zero cost, which matters a lot once each document costs real money in model calls.</li>
-<li><strong>One writer, many readers.</strong> The ingestion side writes; the MCP server only reads. SQLite in WAL mode lets both share one file, and swapping it for Postgres touches only <code>db.py</code> and <code>layer.py</code>.</li>
-<li><strong>Failures are data.</strong> If Bedrock throws <code>AccessDeniedException</code> because model access was never enabled, the document is marked <code>failed</code> with that message. A log line nobody reads is not error handling.</li>
+<li>A few decisions shape everything downstream:</li>
 </ul>
+<p>1️⃣ 👾 <strong>Content-addressed documents.</strong> A document&#39;s identity is the SHA-256 of its bytes. Uploading the same file twice returns the existing document at zero cost, which matters a lot once each document costs real money in model calls.<br>2️⃣ <strong>One writer, many readers.</strong> The ingestion side writes; the MCP server only reads. SQLite in WAL mode lets both share one file, and swapping it for Postgres touches only <code>db.py</code> and <code>layer.py</code>.<br>3️⃣ <strong>Failures are data.</strong> If Bedrock throws <code>AccessDeniedException</code> because model access was never enabled, the document is marked <code>failed</code> with that message. A log line nobody reads is not error handling.</p>
 <p><br></p>
 <hr>
-<h2 id="ingestion-fitting-files-into-a-model-s-mouth">🦑 Ingestion: Fitting Files Into a Model&#39;s Mouth</h2>
+<h2 id="ingestion">🦑 Ingestion</h2>
 <p><br></p>
-<p>A model only accepts so much per request, so the first real design problem is <strong>chunking by file type, within Bedrock&#39;s limits</strong>. Every chunk carries the Converse content blocks the model will see, the plain text it covers, its page range, and, crucially, a way to split itself in half:</p>
+<ul>
+<li>A model only accepts so much per request, so the first real design problem is <strong>chunking by file type, within Bedrock&#39;s limits</strong>.</li>
+<li>Every chunk carries the Converse content blocks the model will see, the plain text it covers, its page range, and a way to split itself in half:</li>
+</ul>
 <pre><code class="language-python">
 @dataclass
 class Chunk:
@@ -389,7 +393,8 @@ class Chunk:
 </tbody>
 </table>
 <p><br></p>
-<p>The PDF slicer is a good example of defensive design: attach the slice as a real PDF when it fits, fall back to page-labeled text when it doesn&#39;t, and add page images for anything that looks scanned.</p>
+<blockquote><p>The PDF slicer is a good example of defensive design: attach the slice as a real PDF when it fits, fall back to page-labeled text when it doesn&#39;t, and add page images for anything that looks scanned.</p></blockquote>
+<p><br></p>
 <pre><code class="language-python">
 def _pdf_chunk(data: bytes, page_texts: dict[int, str], first: int, last: int) -&gt; Chunk:
     writer = PdfWriter()
@@ -426,8 +431,13 @@ def _pdf_chunk(data: bytes, page_texts: dict[int, str], first: int, last: int) -
 <p><br></p>
 <h3 id="converse-inference-profiles-and-iam">Converse, inference profiles, and IAM</h3>
 <p><br></p>
-<p>Bedrock offers two ways to call a model. <code>InvokeModel</code> takes each provider&#39;s native request body; <strong><code>Converse</code></strong> takes one message format for every model that supports it, with first-class content blocks for text, documents and images, a uniform <code>toolConfig</code>, and a uniform <code>stopReason</code>. Extraction uses Converse; embeddings use <code>InvokeModel</code>, because Titan&#39;s API isn&#39;t conversational.</p>
-<p>The pipeline is <strong>model-agnostic</strong>: any Bedrock text model that supports tool use works, and you choose it with one setting (<code>ADL_MODEL_ID</code>). I recommend a <strong>cross-region inference profile</strong> ID (the ones prefixed <code>us.</code>, <code>eu.</code> or <code>apac.</code>) over a regional model ID. Profiles route each request to a region in the geography with capacity, so a fan-out of many calls throttles less. The catch is IAM: you need permission on the profile <em>and</em> on the foundation models it can route to. The PoC&#39;s policy allows any model, and you should scope it to the exact ARNs you enable:</p>
+<ul>
+<li>Bedrock offers two ways to call a model. <code>InvokeModel</code> takes each provider&#39;s native request body; <strong><code>Converse</code></strong> takes one message format for every model that supports it, with first-class content blocks for text, documents, and images, a uniform <code>toolConfig</code>, and a uniform <code>stopReason</code>.</li>
+<li>Extraction uses Converse; embeddings use <code>InvokeModel</code>, because Titan&#39;s API isn&#39;t conversational.</li>
+<li>The pipeline is <strong>model-agnostic</strong>: any Bedrock text model that supports tool use works, and you choose it with one setting (<code>ADL_MODEL_ID</code>).</li>
+<li>I recommend a <strong>cross-region inference profile</strong> ID (the ones prefixed <code>us.</code>, <code>eu.</code>, or <code>apac.</code>) over a regional model ID. Profiles route each request to a region in the geography with capacity, so a fan-out of many calls throttles less.</li>
+<li>The catch is IAM: you need permission on the profile <em>and</em> on the foundation models it can route to. The PoC&#39;s policy allows any model, and you should scope it to the exact ARNs you enable:</li>
+</ul>
 <pre><code class="language-json">
 {
   &quot;Effect&quot;: &quot;Allow&quot;,
@@ -442,8 +452,12 @@ def _pdf_chunk(data: bytes, page_texts: dict[int, str], first: int, last: int) -
 <p><br></p>
 <h3 id="structured-output-by-forcing-a-tool-call">Structured output by forcing a tool call</h3>
 <p><br></p>
-<p>The single most important trick: <strong>don&#39;t ask the model for JSON; give it a tool and force it to call it.</strong> I define one tool, <code>record_parts</code>, whose input schema <em>is</em> the output I want, and set <code>toolChoice</code> to that tool. The answer arrives as arguments that validate against the schema, not as prose with JSON somewhere inside it.</p>
-<p>The schema asks for two levels of facts. Per part: numbers, names, manufacturer, quantity, specs and evidence. Per document: what it is about, when its facts take effect, and whether it is a <em>complete</em> parts list. Those three document-level fields are what make the data layer possible.</p>
+<ul>
+<li>I define one tool, <code>record_parts</code>, whose input schema <em>is</em> the output I want, and set <code>toolChoice</code> to that tool.</li>
+<li>The answer arrives as arguments that validate against the schema, not as prose with JSON somewhere inside it.</li>
+<li>The schema asks for two levels of facts. Per part: numbers, names, manufacturer, quantity, specs, and evidence. Per document: what it is about, when its facts take effect, and whether it is a <em>complete</em> parts list.</li>
+<li>Those three document-level fields are what make the data layer possible.</li>
+</ul>
 <pre><code class="language-python">
 EXTRACTION_SCHEMA = {
     &quot;type&quot;: &quot;object&quot;,
@@ -481,7 +495,9 @@ resp = client.converse(
 )
 </code></pre>
 <p><br></p>
-<p>The system prompt is short and opinionated, and each rule exists because of a failure I&#39;d rather prevent than repair:</p>
+<ul>
+<li>The system prompt is short and opinionated, and each rule exists because of a failure I&#39;d rather prevent than repair:</li>
+</ul>
 <ul>
 <li>record <em>every</em> part in reading order, and never skip table rows (models love to summarize long tables);</li>
 <li>copy part numbers exactly as written, dashes and case included (normalization is my job, not the model&#39;s);</li>
@@ -494,7 +510,10 @@ resp = client.converse(
 <p><br></p>
 <h3 id="never-trust-the-model-s-output-types">Never trust the model&#39;s output types</h3>
 <p><br></p>
-<p>Forced tool use guarantees the <em>shape</em>, not the <em>values</em>. Every field is coerced and validated on the way in, and dates are the most important case, because a wrong date silently corrupts every query through time:</p>
+<ul>
+<li>Forced tool use guarantees the <em>shape</em>, not the <em>values</em>.</li>
+<li>Every field is coerced and validated on the way in, and dates are the most important case, because a wrong date silently corrupts every query through time:</li>
+</ul>
 <pre><code class="language-python">
 def parse_date(v: Any) -&gt; str | None:
     &quot;&quot;&quot;Only a real calendar date survives; the model must not be able to smuggle in &#39;2025-13-45&#39; or &#39;Q3&#39;.&quot;&quot;&quot;
@@ -506,11 +525,18 @@ def parse_date(v: Any) -&gt; str | None:
     except ValueError:
         return None
 </code></pre>
-<p>Pages get the same treatment: a page outside the chunk&#39;s range is dropped rather than guessed.</p>
+<ul>
+<li>A page outside the chunk&#39;s range is dropped rather than guessed.</li>
+</ul>
 <p><br></p>
 <h3 id="truncation-is-a-signal-not-an-error">Truncation is a signal, not an error</h3>
 <p><br></p>
-<p>A dense 8-page BOM can easily produce more output than <code>maxTokens</code> allows. Converse then returns <code>stopReason: &quot;max_tokens&quot;</code>, with the tool call missing or cut off mid-JSON. Most pipelines silently keep whatever came back. This one <strong>splits the chunk in half and retries both halves</strong>, recursively, and grows the progress total so the dashboard stays honest:</p>
+<ul>
+<li>A dense 8-page BOM can easily produce more output than <code>maxTokens</code> allows.</li>
+<li>Converse then returns <code>stopReason: &quot;max_tokens&quot;</code>, with the tool call missing or cut off mid-JSON.</li>
+<li>Most pipelines silently keep whatever came back.</li>
+<li>This one <strong>splits the chunk in half and retries both halves</strong>, recursively, and grows the progress total so the dashboard stays honest:</li>
+</ul>
 <pre><code class="language-python">
 def _extract_chunk(self, chunk: Chunk, filename: str, progress: _Progress) -&gt; list[ChunkResult]:
     result = self.extractor.extract(chunk, filename=filename)
@@ -522,11 +548,16 @@ def _extract_chunk(self, chunk: Chunk, filename: str, progress: _Progress) -&gt;
     progress.tick()
     return [result]
 </code></pre>
-<p>If a single page still overflows (it happens with enormous drawing schedules), the document is marked done <em>with a warning</em> that says how many chunks hit the limit, instead of pretending to be complete.</p>
+<ul>
+<li>If a single page still overflows (it happens with enormous drawing schedules), the document is marked done <em>with a warning</em> that says how many chunks hit the limit, instead of pretending to be complete.</li>
+</ul>
 <p><br></p>
 <h3 id="merging-chunk-results-into-document-facts">Merging chunk results into document facts</h3>
 <p><br></p>
-<p>A long BOM is read in several slices, and only the first one usually sees the title block. So document-level facts are merged with explicit rules rather than &quot;take the first&quot;:</p>
+<ul>
+<li>A long BOM is read in several slices, and only the first one usually sees the title block.</li>
+<li>So document-level facts are merged with explicit rules rather than &quot;take the first&quot;:</li>
+</ul>
 <pre><code class="language-python">
 subjects = Counter(r.subject for r in flat if r.subject)
 subject = subjects.most_common(1)[0][0] if subjects else None              # the subject most chunks agree on
@@ -536,7 +567,11 @@ is_parts_list = bool(subject) and any(r.is_parts_list for r in flat)      # any 
 <p><br></p>
 <h3 id="grounding-never-trust-a-page-number">Grounding: never trust a page number</h3>
 <p><br></p>
-<p>The model reports a <code>page</code> for every part, and it is usually right. &quot;Usually&quot; is not good enough for a citation. After extraction, every page is <strong>re-checked against the PDF&#39;s own text layer</strong>: normalize the part number, look for it in the normalized text of each page, and move the part to the page where it actually appears.</p>
+<ul>
+<li>The model reports a <code>page</code> for every part, and it is usually right.</li>
+<li>&quot;Usually&quot; is not good enough for a citation.</li>
+<li>After extraction, every page is <strong>re-checked against the PDF&#39;s own text layer</strong>: normalize the part number, look for it in the normalized text of each page, and move the part to the page where it actually appears.</li>
+</ul>
 <pre><code class="language-python">
 def attribute_pages(parts: list[Part], page_texts: dict[int, str]) -&gt; None:
     norm_pages = {p: normalize_code(t) for p, t in page_texts.items()}
@@ -567,33 +602,49 @@ client = boto3.client(
 <p><br></p>
 <h3 id="prompt-caching">Prompt caching</h3>
 <p><br></p>
-<p>Every extraction call repeats the same system prompt and tool schema. Converse supports <strong><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt caching</a></strong> through <code>cachePoint</code> blocks placed after the static parts of a request (in <code>system</code>, at the end of <code>tools</code>, or in <code>messages</code>), and cached input is billed at a fraction of normal input. For a pipeline that sends the same preamble thousands of times, two markers are nearly free money:</p>
+<ul>
+<li>Every extraction call repeats the same system prompt and tool schema.</li>
+<li>Converse supports <strong><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/bedrock/latest/userguide/prompt-caching.html">prompt caching</a></strong> through <code>cachePoint</code> blocks placed after the static parts of a request (in <code>system</code>, at the end of <code>tools</code>, or in <code>messages</code>), and cached input is billed at a fraction of normal input.</li>
+<li>For a pipeline that sends the same preamble thousands of times, two markers are nearly free money:</li>
+</ul>
 <pre><code class="language-python">
 system=[{&quot;text&quot;: SYSTEM_PROMPT}, {&quot;cachePoint&quot;: {&quot;type&quot;: &quot;default&quot;}}],
 toolConfig={&quot;tools&quot;: [{&quot;toolSpec&quot;: RECORD_PARTS}, {&quot;cachePoint&quot;: {&quot;type&quot;: &quot;default&quot;}}],
             &quot;toolChoice&quot;: {&quot;tool&quot;: {&quot;name&quot;: &quot;record_parts&quot;}}},
 </code></pre>
-<p>The cache only pays off above a model-specific minimum prefix length, so it becomes worth it once the prompt grows few-shot examples. The response&#39;s <code>usage</code> reports cache reads and writes, which is how you verify it is actually working.</p>
+<ul>
+<li>The cache only pays off above a model-specific minimum prefix length, so it becomes worth it once the prompt grows few-shot examples.</li>
+<li>The response&#39;s <code>usage</code> reports cache reads and writes, which is how you verify it is actually working.</li>
+</ul>
 <p><br></p>
 <h3 id="embeddings">Embeddings</h3>
 <p><br></p>
-<p>With <code>ADL_EMBEDDINGS=1</code>, each part&#39;s text (number, name, description, manufacturer, specs) is embedded with <strong><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html">Titan Text Embeddings V2</a></strong> at 512 dimensions, normalized, so a dot product is a cosine:</p>
+<ul>
+<li>With <code>ADL_EMBEDDINGS=1</code>, each part&#39;s text (number, name, description, manufacturer, specs) is embedded with <strong><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/bedrock/latest/userguide/titan-embedding-models.html">Titan Text Embeddings V2</a></strong> at 512 dimensions, normalized, so a dot product is a cosine:</li>
+</ul>
 <pre><code class="language-python">
 body = json.dumps({&quot;inputText&quot;: text[:8000], &quot;dimensions&quot;: 512, &quot;normalize&quot;: True})
 resp = client.invoke_model(modelId=&quot;amazon.titan-embed-text-v2:0&quot;, body=body,
                            contentType=&quot;application/json&quot;, accept=&quot;application/json&quot;)
 vector = json.loads(resp[&quot;body&quot;].read())[&quot;embedding&quot;]
 </code></pre>
-<p>This catches queries like <em>&quot;heat sensor&quot;</em> finding an <code>NTC thermistor 10 kOhm</code>. It is off by default, because for identifiers the exact and lexical matchers do most of the work, and every embedding is another call.</p>
+<ul>
+<li>This catches queries like <em>&quot;heat sensor&quot;</em> finding an <code>NTC thermistor 10 kOhm</code>.</li>
+<li>It is off by default, because for identifiers the exact and lexical matchers do most of the work, and every embedding is another call.</li>
+</ul>
 <p><br></p>
 <h3 id="batch-inference-and-the-cost-of-a-million-documents">Batch inference and the cost of a million documents</h3>
 <p><br></p>
-<p>Back-of-the-envelope for one structured record per document, with a small, fast text model priced around $1 / $5 per million input / output tokens (check current Bedrock pricing for the one you pick), and about 5k tokens in and 600 out per document:</p>
+<ul>
+<li>Back-of-the-envelope for one structured record per document, with a small, fast text model priced around $1 / $5 per million input / output tokens (check current Bedrock pricing for the one you pick), and about 5k tokens in and 600 out per document:</li>
+</ul>
 <ul>
 <li>5,000 × $1/M + 600 × $5/M ≈ <strong>$0.008 per document</strong>, so <strong>≈ $8k per million documents</strong> on demand;</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html">Bedrock batch inference</a></strong> runs the same work asynchronously at half the on-demand price: <strong>≈ $4k per million</strong>.</li>
 </ul>
-<p>A batch job reads JSONL records from S3, each holding the chosen model&#39;s <strong>native</strong> request body (not the Converse shape, so the exact fields depend on the model family), and writes results back to S3:</p>
+<ul>
+<li>A batch job reads JSONL records from S3, each holding the chosen model&#39;s <strong>native</strong> request body (not the Converse shape, so the exact fields depend on the model family), and writes results back to S3:</li>
+</ul>
 <pre><code class="language-python">
 # one line per document chunk, in s3://bucket/batch/2026-12-12/input.jsonl
 {&quot;recordId&quot;: &quot;4e00a235bf70:pages-1-8&quot;, &quot;modelInput&quot;: {
@@ -610,7 +661,9 @@ bedrock.create_model_invocation_job(
     outputDataConfig={&quot;s3OutputDataConfig&quot;: {&quot;s3Uri&quot;: &quot;s3://bucket/batch-out/2026-12-12/&quot;}},
 )
 </code></pre>
-<p>Every prompt or model change that forces a re-run costs that again, which is why each processing run is recorded in the <strong>arrivals ledger</strong> with its <code>model_id</code> and <code>PROMPT_VERSION</code>: you can always find exactly which facts are stale.</p>
+<ul>
+<li>Every prompt or model change that forces a re-run costs that again, which is why each processing run is recorded in the <strong>arrivals ledger</strong> with its <code>model_id</code> and <code>PROMPT_VERSION</code>: you can always find exactly which facts are stale.</li>
+</ul>
 <p><br></p>
 <table>
 <thead><tr>
@@ -636,11 +689,16 @@ bedrock.create_model_invocation_job(
 <hr>
 <h2 id="the-data-layer">🦑 The Data Layer</h2>
 <p><br></p>
-<p>This is the heart of the project. Extraction gives us records <em>per document</em>. The data layer turns them into facts <em>about the world</em>, which is a different thing: a fact can be asserted by several documents, contradicted by a later one, or stop being true without anyone deleting anything.</p>
+<ul>
+<li>Extraction gives us records <em>per document</em>.</li>
+<li>The data layer turns them into facts <em>about the world</em>, which is a different thing: a fact can be asserted by several documents, contradicted by a later one, or stop being true without anyone deleting anything.</li>
+</ul>
 <p><br></p>
 <h3 id="the-schema">The schema</h3>
 <p><br></p>
-<p>Three tables, on top of <code>documents</code>, <code>parts</code> and <code>passages</code>:</p>
+<ul>
+<li>Three tables, on top of <code>documents</code>, <code>parts</code> and <code>passages</code>:</li>
+</ul>
 <pre><code class="language-sql">
 CREATE TABLE entities (
     id INTEGER PRIMARY KEY,
@@ -678,7 +736,9 @@ CREATE INDEX links_src ON links(src, rel) WHERE retracted_at IS NULL;
 CREATE INDEX links_dst ON links(dst, rel) WHERE retracted_at IS NULL;
 </code></pre>
 <p><br></p>
-<p>The relations in the PoC:</p>
+<ul>
+<li>The relations in the PoC:</li>
+</ul>
 <table>
 <thead><tr>
 <th>Relation</th>
@@ -709,23 +769,38 @@ CREATE INDEX links_dst ON links(dst, rel) WHERE retracted_at IS NULL;
 </tbody>
 </table>
 <p><br></p>
-<p>The partial indexes on <code>retracted_at IS NULL</code> matter: almost every query reads only the current beliefs, and those indexes stay small no matter how much history accumulates.</p>
+<ul>
+<li>The partial indexes on <code>retracted_at IS NULL</code> matter: almost every query reads only the current beliefs, and those indexes stay small no matter how much history accumulates.</li>
+</ul>
 <p><br></p>
 <h3 id="two-clocks">Two clocks</h3>
 <p><br></p>
+<ul>
+<li>How to read the figure: every fact is a rectangle, with <strong>valid time</strong> across (when it was true in the world) and <strong>transaction time</strong> up (when we believed it).</li>
+<li>A query is a point, and the facts it sees are the rectangles under it.</li>
+<li>The dashed rectangle is the old belief: from January 2024 until 14 January 2025, the system thought BP-7 used the Voltaris cells, with no end date.</li>
+<li>When ECO-23 was processed on 14 January 2025, that row was retracted, and two rows took its place: Voltaris until 2025-01-12, and Kestrel Energy from 2025-01-12 on.</li>
+<li>The yellow dot asks <em>&quot;what was in BP-7 on 2025-02-14?&quot;</em> with today&#39;s knowledge, and gets Kestrel Energy.</li>
+<li>The pink dot asks the same question with <code>known_at=2025-01-13</code>, before the change order was processed, and gets Voltaris: exactly what an agent would have answered that day.</li>
+</ul>
+<p><br></p>
 <p><img src="/blog/assets/adl_two_clocks.webp" alt="" loading="lazy" decoding="async"></p>
 <p><br></p>
-<p>A <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Bitemporal_modeling">bitemporal</a></strong> fact has two intervals:</p>
 <ul>
-<li><strong>valid time</strong> <code>[valid_from, valid_to)</code>: when the fact was true <em>in the world</em> (dates, taken from the documents);</li>
-<li><strong>transaction time</strong> <code>[recorded_at, retracted_at)</code>: when <em>this system</em> believed it (timestamps, taken from the clock).</li>
+<li>A <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Bitemporal_modeling">bitemporal</a></strong> fact has two intervals: <strong>valid time</strong> <code>[valid_from, valid_to)</code>, when the fact was true <em>in the world</em> (dates, taken from the documents), and <strong>transaction time</strong> <code>[recorded_at, retracted_at)</code>, when <em>this system</em> believed it (timestamps, taken from the clock).</li>
+<li>With both, an agent can ask two different questions and get two different, correct answers: <em>&quot;what was installed on 14 February 2025?&quot;</em> (valid time) and <em>&quot;what did we think was installed on that date, before the change order was processed?&quot;</em> (valid time <em>and</em> transaction time).</li>
+<li>The second one is what audits, incident reviews, and &quot;why did the agent say that last week?&quot; are made of.</li>
+<li>The rule that keeps this honest: <strong>rows are never updated, only retracted.</strong></li>
+<li>When the change order arrives, the old open-ended row for the Voltaris cells is retracted, and two rows are recorded in its place: the Voltaris cells with <code>valid_to = 2025-01-12</code>, and the Kestrel Energy cells from that date.</li>
+<li>The old belief is still there, queryable at any <code>known_at</code> before the retraction.</li>
 </ul>
-<p>With both, an agent can ask two different questions and get two different, correct answers: <em>&quot;what was installed on 14 February 2025?&quot;</em> (valid time) and <em>&quot;what did we think was installed on that date, before the change order was processed?&quot;</em> (valid time <em>and</em> transaction time). The second one is what audits, incident reviews and &quot;why did the agent say that last week?&quot; are made of.</p>
-<p>The rule that keeps this honest: <strong>rows are never updated, only retracted.</strong> When the change order arrives, the old open-ended row for the Voltaris cells is retracted, and two rows are recorded in its place: the Voltaris cells with <code>valid_to = 2025-01-12</code>, and the Kestrel Energy cells from that date. The old belief is still there, queryable at any <code>known_at</code> before the retraction.</p>
 <p><br></p>
 <h3 id="entity-resolution">Entity resolution</h3>
 <p><br></p>
-<p>Facts are only as good as their identities. Resolution happens once, at write time, with deterministic normalizers:</p>
+<ul>
+<li>Facts are only as good as their identities.</li>
+<li>Resolution happens once, at write time, with deterministic normalizers:</li>
+</ul>
 <pre><code class="language-python">
 def part_key(part_number: str | None, mpn: str | None, name: str) -&gt; str:
     &quot;&quot;&quot;A part is identified by its own number, else the manufacturer&#39;s, else its name.&quot;&quot;&quot;
@@ -750,11 +825,18 @@ def resolve(c, kind: str, key: str, name: str, now: float) -&gt; int:
                      (kind, key, name, now)).lastrowid
 </code></pre>
 <p><br></p>
-<blockquote><p>💡 <em>Deterministic keys are the right first step, not the last one. In production, resolution grows a registry (canonical ids with aliases), an LLM-assisted candidate generator for fuzzy matches, and a human review queue for anything below a confidence threshold. Crucially, a person&#39;s decision is recorded as a link with <code>method = &#39;person&#39;</code>, so it outranks and survives every model re-run.</em></p></blockquote>
+<blockquote><p>💡 <em>Deterministic keys are the right first step, not the last one. In production, resolution grows a registry (canonical ids with aliases), an LLM-assisted candidate generator for fuzzy matches, and a human review queue for anything below a confidence threshold. A person&#39;s decision is recorded as a link with <code>method = &#39;person&#39;</code>, so it outranks and survives every model re-run.</em></p></blockquote>
 <p><br></p>
 <h3 id="projection-derive-diff-apply">Projection: derive, diff, apply</h3>
 <p><br></p>
-<p>Every derived fact in the data layer is maintained by the same three-step move. Compute the facts that <em>should</em> be live, compare them with the facts that <em>are</em> live, retract the difference and record the new ones. Rows that already say exactly the same thing are left alone, so running it twice is a no-op:</p>
+<ul>
+<li>Every derived fact in the data layer is maintained by the same three-step move:</li>
+</ul>
+<p>1️⃣ <strong>Derive</strong>: compute the facts that <em>should</em> be live.<br>2️⃣ <strong>Diff</strong>: compare them with the facts that <em>are</em> live.<br>3️⃣ <strong>Apply</strong>: retract the difference and record the new ones.</p>
+<p><br></p>
+<ul>
+<li>Rows that already say exactly the same thing are left alone, so running it twice is a no-op:</li>
+</ul>
 <pre><code class="language-python">
 def _reconcile(c, live: list[Row], desired: Iterable[Fact], now: float, arrival_id: int) -&gt; tuple[int, int]:
     &quot;&quot;&quot;Make the live rows equal `desired`: retract what is no longer said, record what is new.&quot;&quot;&quot;
@@ -768,7 +850,11 @@ def _reconcile(c, live: list[Row], desired: Iterable[Fact], now: float, arrival_
     return len(want.keys() - have.keys()), len(retract)
 </code></pre>
 <p><br></p>
-<p>Projecting one processed document is then short. It records an arrival, builds the facts the document asserts on its own (<code>about</code>, <code>mentions</code>, <code>made_by</code>), reconciles them against what that document asserted before, and re-derives the parts lists of every subject it touches:</p>
+<ul>
+<li>Projecting one processed document is then short:</li>
+</ul>
+<p>1️⃣ It records an arrival.<br>2️⃣ It builds the facts the document asserts on its own (<code>about</code>, <code>mentions</code>, <code>made_by</code>).<br>3️⃣ It reconciles them against what that document asserted before.<br>4️⃣ It re-derives the parts lists of every subject it touches.</p>
+<p><br></p>
 <pre><code class="language-python">
 def apply_document(store: Store, doc_id: str, *, now: float | None = None) -&gt; dict[str, int]:
     &quot;&quot;&quot;Project one processed document into the link table. Idempotent per document.&quot;&quot;&quot;
@@ -803,8 +889,15 @@ def apply_document(store: Store, doc_id: str, *, now: float | None = None) -&gt;
 <p><br></p>
 <h3 id="parts-lists-as-snapshots">Parts lists as snapshots</h3>
 <p><br></p>
-<p>The <code>uses</code> relation is the most interesting derivation, because no single document asserts it alone. A bill of materials says <em>&quot;as of this date, these are all the parts&quot;</em>. A part on the list is used from that date; a part that disappears from the next list stopped being used on the next list&#39;s date; a changed quantity closes one interval and opens another.</p>
-<p>So <code>uses</code> is rebuilt per assembly from <strong>all</strong> of its parts lists, ordered by effective date, and then reconciled:</p>
+<ul>
+<li>The <code>uses</code> relation is the most interesting derivation, because no single document asserts it alone.</li>
+<li>A bill of materials says <em>&quot;as of this date, these are all the parts&quot;</em>, which means:</li>
+</ul>
+<p>1️⃣ A part on the list is used from that date.<br>2️⃣ A part that disappears from the next list stopped being used on the next list&#39;s date.<br>3️⃣ A changed quantity closes one interval and opens another.</p>
+<p><br></p>
+<ul>
+<li>So <code>uses</code> is rebuilt per assembly from <strong>all</strong> of its parts lists, ordered by effective date, and then reconciled:</li>
+</ul>
 <pre><code class="language-python">
 def rebuild_uses(c, subject: int, now: float, arrival_id: int) -&gt; tuple[int, int]:
     key = c.execute(&quot;SELECT key FROM entities WHERE id=?&quot;, (subject,)).fetchone()[&quot;key&quot;]
@@ -830,20 +923,26 @@ def rebuild_uses(c, subject: int, now: float, arrival_id: int) -&gt; tuple[int, 
     return _reconcile(c, live, desired, now, arrival_id)
 </code></pre>
 <p><br></p>
-<p>This one function quietly handles a lot of real-world mess, and every case below has a test:</p>
+<ul>
+<li>This one function quietly handles a lot of real-world mess, and every case below has a test:</li>
+</ul>
 <p>1️⃣ <strong>In-order arrivals</strong>: rev A, then the change order: the Voltaris interval closes on 2025-01-12 and the Kestrel Energy one opens.<br>2️⃣ <strong>Out-of-order arrivals</strong>: the change order arrives first, rev A a week later. The snapshots are sorted by <em>effective</em> date, so the history comes out identical.<br>3️⃣ <strong>Reprocessing</strong> with a new prompt: the projection is recomputed; rows that didn&#39;t change are left alone, and only the differences are retracted and recorded.<br>4️⃣ <strong>Deletion</strong>: deleting the change order retracts what it said <em>from now on</em> (rev A becomes the latest list again), while a query at an earlier <code>known_at</code> still shows the Kestrel Energy cells.<br>5️⃣ <strong>Unchanged parts</strong> keep a single interval from their first list, with that list as evidence, instead of being restarted by every revision.</p>
 <p><br></p>
 <blockquote><p>💡 <em>This is the same shape as a slowly changing dimension (type 2) in a warehouse, with one important difference: SCD2 usually overwrites the end date of the previous row. Here, even that end date is a new row, so transaction time survives.</em></p></blockquote>
 <p><br></p>
-<h3 id="reading-through-time-the-memory-tools">Reading through time: the memory tools</h3>
+<h3 id="the-memory-tools">The memory tools</h3>
 <p><br></p>
-<p>Three read operations sit on top of the table, and they become the agent&#39;s memory tools:</p>
+<ul>
+<li>Three read operations sit on top of the table, and they become the agent&#39;s memory tools:</li>
+</ul>
 <ul>
 <li><code>walk(entity, as_of, known_at)</code>: every fact about an entity that was true on <code>as_of</code>, as known at <code>known_at</code>;</li>
 <li><code>timeline(entity)</code>: every fact starting and ending, in order;</li>
 <li><code>evidence(link)</code>: the part row, the page text, and the arrival (model and prompt version) behind a fact.</li>
 </ul>
-<p><code>walk</code> is a single query, and it reads like the definition of bitemporality:</p>
+<ul>
+<li><code>walk</code> is a single query, and it reads like the definition of bitemporality:</li>
+</ul>
 <pre><code class="language-sql">
 SELECT l.*, s.name AS src_name, d.name AS dst_name, doc.filename
 FROM links l
@@ -856,7 +955,9 @@ WHERE (l.src = :entity OR l.dst = :entity)
 ORDER BY l.rel, l.valid_from;
 </code></pre>
 <p><br></p>
-<p>Here is the headline question, answered end to end through MCP by the demo client (<code>make demo-offline</code>, trimmed):</p>
+<ul>
+<li>Here is the headline question, answered end to end through MCP by the demo client (<code>make demo-offline</code>, trimmed):</li>
+</ul>
 <pre><code>
 --- Whose cells were inside BP-7 when the incident report arrived? ---
   2024-01-08  starts battery-bp7-bom.pdf -about-&gt; BP-7
@@ -873,15 +974,23 @@ ORDER BY l.rel, l.valid_from;
   evidence: battery-bp7-eco23.pdf p.1: 1 | CEL-21700-50K | Li-ion cell 21700, 5.0 Ah, NMC | Kestrel Energy | KE-2170-50 | 16
   recorded 2026-12-13T00:46:25+00:00 by model stub, prompt 2026-12-12.2
 </code></pre>
-<p>Two details are worth pausing on. First, the thermistor&#39;s interval <em>ends and restarts</em> on the same day, because the change order raised the count from 6 to 8: a naive &quot;latest document wins&quot; store would have erased the fact that the pack ran for a year with six sensors. Second, the incident report itself mentions <code>BMS-16S-V3</code> and a thermal limit that &quot;had not been updated after the cell change&quot;. The data layer can show that the battery management board was <em>unchanged</em> across the two revisions while the cells beneath it were not, which is precisely the kind of evidence an investigation needs, and precisely what a pile of retrieved chunks cannot show.</p>
+<p><br></p>
+<ul>
+<li>Two details are worth pausing on:</li>
+</ul>
+<p>1️⃣ The thermistor&#39;s interval <em>ends and restarts</em> on the same day, because the change order raised the count from 6 to 8: a naive &quot;latest document wins&quot; store would have erased the fact that the pack ran for a year with six sensors.<br>2️⃣ The incident report itself mentions <code>BMS-16S-V3</code> and a thermal limit that &quot;had not been updated after the cell change&quot;. The data layer can show that the battery management board was <em>unchanged</em> across the two revisions while the cells beneath it were not, which is precisely the kind of evidence an investigation needs, and precisely what a pile of retrieved chunks cannot show.</p>
 <p><br></p>
 <p><img src="/blog/assets/adl_memory.webp" alt="" loading="lazy" decoding="async"></p>
 <p><br></p>
 <hr>
 <h2 id="search-that-respects-identifiers">🦑 Search That Respects Identifiers</h2>
 <p><br></p>
-<p>Semantic search alone is terrible at identifiers: <code>CEL-21700-50V</code> and <code>CEL-21700-50K</code> are nearly identical embeddings and cells from two different suppliers, which is exactly the difference an incident investigation hinges on. Search therefore runs three rankers and fuses them:</p>
+<ul>
+<li>Semantic search alone is terrible at identifiers: <code>CEL-21700-50V</code> and <code>CEL-21700-50K</code> are nearly identical embeddings and cells from two different suppliers, which is exactly the difference an incident investigation hinges on.</li>
+<li>Search therefore runs three rankers and fuses them:</li>
+</ul>
 <p>1️⃣ <strong>Exact part number</strong>: normalize the query and both number columns (lowercase, no punctuation or spaces) and compare. Weighted 10×.<br>2️⃣ <strong>BM25 over FTS5</strong>: every word becomes a quoted prefix term (which also makes arbitrary user input safe to pass to <code>MATCH</code>), and code-like tokens are matched, punctuation-free, against a dedicated <code>numbers</code> column. Column weights favor part numbers over descriptions.<br>3️⃣ <strong>Cosine similarity</strong> over the embeddings, when enabled.</p>
+<p><br></p>
 <pre><code class="language-python">
 def fts_query(query: str) -&gt; str | None:
     terms = []
@@ -900,12 +1009,20 @@ rows = c.execute(
        ORDER BY bm25(parts_fts, 10.0, 4.0, 1.5, 2.0, 8.0, 1.0, 8.0) LIMIT ?&quot;&quot;&quot;, (q, limit * 5))
 </code></pre>
 <p><br></p>
-<p>The three lists are combined with <strong><a target="_blank" rel="noopener noreferrer" href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">reciprocal rank fusion</a></strong>: a result scores <code>weight / (60 + rank)</code> in every list it appears in, and the scores add up. RRF needs no calibration between rankers (BM25 scores and cosines live on different planets), and every result keeps a <code>matched_on</code> list (<code>exact part number</code>, <code>text</code>, <code>semantic</code>) so an agent knows <em>why</em> it got a hit.</p>
+<ul>
+<li>The three lists are combined with <strong><a target="_blank" rel="noopener noreferrer" href="https://plg.uwaterloo.ca/~gvcormac/cormacksigir09-rrf.pdf">reciprocal rank fusion</a></strong>.</li>
+<li>A result scores <code>weight / (60 + rank)</code> in every list it appears in, and the scores add up.</li>
+<li>RRF needs no calibration between rankers (BM25 scores and cosines live on different planets).</li>
+<li>Every result keeps a <code>matched_on</code> list (<code>exact part number</code>, <code>text</code>, <code>semantic</code>) so an agent knows <em>why</em> it got a hit.</li>
+</ul>
 <p><br></p>
 <hr>
 <h2 id="mcp-the-agent-s-contract">🦑 MCP: The Agent&#39;s Contract</h2>
 <p><br></p>
-<p>The MCP server is the part agents see, so it gets the most care per line of code. It exposes nine tools in two groups:</p>
+<ul>
+<li>The MCP server is the part agents see, so it gets the most care per line of code.</li>
+<li>It exposes nine tools in two groups:</li>
+</ul>
 <table>
 <thead><tr>
 <th>Tool</th>
@@ -947,7 +1064,10 @@ rows = c.execute(
 </tbody>
 </table>
 <p><br></p>
-<p>A memory tool is a thin, well-documented wrapper. The docstring <em>is</em> the prompt the agent reads, so it explains the two clocks in one line each:</p>
+<ul>
+<li>A memory tool is a thin, well-documented wrapper.</li>
+<li>The docstring <em>is</em> the prompt the agent reads, so it explains the two clocks in one line each:</li>
+</ul>
 <pre><code class="language-python">
 @mcp.tool()
 def walk(entity_id: int, as_of: str | None = None, known_at: str | None = None,
@@ -964,16 +1084,16 @@ def walk(entity_id: int, as_of: str | None = None, known_at: str | None = None,
     return layer.walk(store, entity_id, as_of=as_of, known_at=layer.parse_known_at(known_at), rels=rels)
 </code></pre>
 <p><br></p>
-<p>Design:</p>
 <ul>
-<li><strong>Few, task-shaped tools beat a mirror of your schema.</strong> Each tool answers a question an agent actually has. There are no write tools: the data layer is derived, and an agent &quot;fixing&quot; a fact would be undone by the next projection (corrections belong in a review queue, recorded with <code>method = &#39;person&#39;</code>).</li>
-<li><strong>The server&#39;s <code>instructions</code> teach the workflow</strong>: resolve an entity, read its timeline to find the date that matters, <code>walk</code> as of that date, check <code>get_evidence</code> before relying on a link, and always cite document and page.</li>
-<li><strong>Every result is citable</strong>: document, page or locator, snippet, and stable ids.</li>
-<li><strong>Slim payloads.</strong> Empty fields are dropped and long lists are paged. Context is the scarcest resource an agent has, and every field you return competes with the agent&#39;s own reasoning.</li>
-<li><strong>Errors are tool errors</strong>: an unknown id comes back with <code>isError</code>, so the agent can recover, instead of an empty success.</li>
+<li>Design:</li>
 </ul>
+<p>1️⃣ <strong>Few, task-shaped tools beat a mirror of your schema.</strong> Each tool answers a question an agent actually has. There are no write tools: the data layer is derived, and an agent &quot;fixing&quot; a fact would be undone by the next projection (corrections belong in a review queue, recorded with <code>method = &#39;person&#39;</code>).<br>2️⃣ <strong>The server&#39;s <code>instructions</code> teach the workflow</strong>: resolve an entity, read its timeline to find the date that matters, <code>walk</code> as of that date, check <code>get_evidence</code> before relying on a link, and always cite document and page.<br>3️⃣ <strong>Every result is citable</strong>: document, page or locator, snippet, and stable ids.<br>4️⃣ <strong>Slim payloads.</strong> Empty fields are dropped and long lists are paged. Context is the scarcest resource an agent has, and every field you return competes with the agent&#39;s own reasoning.<br>5️⃣ <strong>Errors are tool errors</strong>: an unknown id comes back with <code>isError</code>, so the agent can recover, instead of an empty success.</p>
 <p><br></p>
-<p>Two transports, same tools. <strong>stdio</strong> for local MCP clients (desktop assistants, IDEs, agent frameworks), configured with the usual <code>mcpServers</code> entry pointing at <code>.venv/bin/adl-mcp</code>, and <strong>streamable HTTP</strong> for remote agents. The HTTP side needs two things done right: DNS-rebinding protection (accept only the <code>Host</code> headers you expect, which matters as soon as you bind to <code>0.0.0.0</code> behind a load balancer) and authentication. The PoC ships an optional bearer token, checked in constant time by a tiny ASGI middleware:</p>
+<ul>
+<li>Two transports, same tools:</li>
+</ul>
+<p>1️⃣ <strong>stdio</strong> for local MCP clients (desktop assistants, IDEs, agent frameworks), configured with the usual <code>mcpServers</code> entry pointing at <code>.venv/bin/adl-mcp</code>.<br>2️⃣ <strong>streamable HTTP</strong> for remote agents.<br>3️⃣ The HTTP side needs two things done right: DNS-rebinding protection (accept only the <code>Host</code> headers you expect, which matters as soon as you bind to <code>0.0.0.0</code> behind a load balancer) and authentication.<br>4️⃣ The PoC ships an optional bearer token, checked in constant time by a tiny ASGI middleware:</p>
+<p><br></p>
 <pre><code class="language-python">
 class _BearerAuth:
     &quot;&quot;&quot;Requires &#39;Authorization: Bearer &lt;ADL_MCP_TOKEN&gt;&#39; on every HTTP request.&quot;&quot;&quot;
@@ -990,12 +1110,17 @@ class _BearerAuth:
             return
         await self.app(scope, receive, send)
 </code></pre>
-<p>In production, put it behind TLS and a real identity provider, and scope what each caller can <code>walk</code>.</p>
+<ul>
+<li>In production, put it behind TLS and a real identity provider, and scope what each caller can <code>walk</code>.</li>
+</ul>
 <p><br></p>
 <hr>
 <h2 id="testing-an-llm-pipeline-without-calling-the-llm">🦑 Testing an LLM Pipeline Without Calling the LLM</h2>
 <p><br></p>
-<p>The test suite fakes Bedrock <strong>at the client boundary</strong> and runs everything else for real: loaders on real files, the pipeline, the SQLite schema, the projections, the HTTP API, and the MCP server over stdio. The fake answers <code>converse</code> the way Bedrock does, including the failure mode that matters most:</p>
+<ul>
+<li>The test suite fakes Bedrock <strong>at the client boundary</strong> and runs everything else for real: loaders on real files, the pipeline, the SQLite schema, the projections, the HTTP API, and the MCP server over stdio.</li>
+<li>The fake answers <code>converse</code> the way Bedrock does, including the failure mode that matters most:</li>
+</ul>
 <pre><code class="language-python">
 class FakeBedrock:
     &quot;&quot;&quot;Answers Converse like Bedrock does; truncates any request covering more than `max_pages` PDF pages.&quot;&quot;&quot;
@@ -1010,7 +1135,10 @@ class FakeBedrock:
             {&quot;toolUse&quot;: {&quot;toolUseId&quot;: &quot;t1&quot;, &quot;name&quot;: &quot;record_parts&quot;, &quot;input&quot;: {&quot;parts&quot;: parts}}}]}}}
 </code></pre>
 <p><br></p>
-<p>And the data layer is tested on behavior, not implementation. The bitemporal test reads almost like the definition:</p>
+<ul>
+<li>And the data layer is tested on behavior, not implementation.</li>
+<li>The bitemporal test reads almost like the definition:</li>
+</ul>
 <pre><code class="language-python">
 def test_two_clocks(pipe, samples):
     ingest(pipe, samples / &quot;battery-bp7-bom.pdf&quot;)
@@ -1023,41 +1151,54 @@ def test_two_clocks(pipe, samples):
     believed = uses(s, a, &quot;2025-02-14&quot;, known_at=before_eco)            # transaction time
     assert &quot;CEL-21700-50V&quot; in believed and &quot;CEL-21700-50K&quot; not in believed
 </code></pre>
-<p>There is also a heuristic offline extractor, so the whole flow (and <code>make demo-offline</code>) runs with no AWS account at all. It is much rougher than Bedrock, and it is only there to make the system easy to try.</p>
+<ul>
+<li>There is also a heuristic offline extractor, so the whole flow (and <code>make demo-offline</code>) runs with no AWS account at all.</li>
+<li>It is much rougher than Bedrock, and it is only there to make the system easy to try.</li>
+</ul>
 <p><br></p>
 <hr>
 <h2 id="the-production-shape">🦑 The Production Shape</h2>
 <p><br></p>
 <p><img src="/blog/assets/adl_production.webp" alt="" loading="lazy" decoding="async"></p>
 <p><br></p>
-<p>A real deployment keeps the same steps, decoupled:</p>
+<ul>
+<li>A real deployment keeps the same steps, decoupled:</li>
+</ul>
 <p>1️⃣ <strong>Edge</strong>: the browser <code>PUT</code>s straight to S3 under a dated key (<code>uploads/2026-12-10/093015-a1b2c3-bom.pdf</code>), so the app never proxies bytes.<br>2️⃣ <strong>Queue</strong>: an S3 event notification lands on <strong>SQS</strong>, with a <strong>dead-letter queue</strong> for poison files. Retries become free, and a broken PDF parks itself instead of blocking the line.<br>3️⃣ <strong>Workers</strong>: an orchestrator (a sensor that drains the queue, or plain SQS consumers) parses and chunks. Partition work by load day or batch, <strong>not per document</strong>: per-document partitions do not survive millions of documents.<br>4️⃣ <strong>Bronze</strong>: originals in S3, plus raw tables in <strong><a target="_blank" rel="noopener noreferrer" href="https://iceberg.apache.org/">Apache Iceberg</a></strong> (for example on S3 Tables), each load recorded in a ledger. The <code>arrivals</code> table <em>is</em> that ledger.<br>5️⃣ <strong>Silver</strong>: <strong><a target="_blank" rel="noopener noreferrer" href="https://www.getdbt.com/">dbt</a></strong> types, conforms and joins, and this is where entity resolution against registries lives.<br>6️⃣ <strong>Enrich</strong>: Bedrock writes one structured record per document (on demand for new files, batch for backfills).<br>7️⃣ <strong>Facts</strong>: the link table, with exactly the schema above, as an Iceberg table. Iceberg&#39;s own snapshots give you a third, physical clock for free.<br>8️⃣ <strong>Gold</strong>: marts copied into a serving store (Postgres for rows and the link table&#39;s current slice, OpenSearch for hybrid search).<br>9️⃣ <strong>Data API</strong>: the only door agents use, and the <strong>privacy boundary</strong>: identities leave as HMACs, errors as a class, and raw text only where the caller is allowed to see it.</p>
 <p><br></p>
 <aside class="blog-ps" aria-label="P.S.">
 <p><span class="blog-ps-label">P.S.</span> 👾 A war story from building this shape: on Postgres, dbt replaces a model by renaming it away and running <code>drop ... cascade</code>, which locks every downstream view. Two dbt threads doing that for models that share a downstream view can <strong>deadlock</strong> each other. The fix I liked best was surgical: read <code>run_results.json</code> after the build and retry the step only when the failure is a deadlock (twice, 30 seconds apart), instead of turning concurrency down for everyone.</p>
 </aside>
 <p><br></p>
-<p>What breaks first at scale is rarely the model call. One serial call per document is months per million documents; writing results only at the end of a run means a crash loses work you already paid for; and no agent can scan a million records, so retrieval must be search and walks, never listing. The thread that ties it all together is <strong>one correlation id from the edge to the citation</strong>: the S3 PUT, the queue message, the run, the arrival, the link, and the agent run that cites it.</p>
+<blockquote><p>What breaks first at scale is rarely the model call. One serial call per document is months per million documents; writing results only at the end of a run means a crash loses work you already paid for; and no agent can scan a million records, so retrieval must be search and walks, never listing. The thread that ties it all together is <strong>one correlation id from the edge to the citation</strong>: the S3 PUT, the queue message, the run, the arrival, the link, and the agent run that cites it.</p></blockquote>
 <p><br></p>
 <hr>
 <h2 id="agent-memory-on-top">🦑 Agent Memory on Top</h2>
 <p><br></p>
-<p>With a data layer in place, agent memory becomes a much smaller and safer thing: a <strong>read model</strong> over facts that already have identity, time and evidence, plus what agents add themselves.</p>
+<blockquote><p>With a data layer in place, agent memory becomes a much smaller and safer thing: a <strong>read model</strong> over facts that already have identity, time, and evidence, plus what agents add themselves.</p></blockquote>
 <p><br></p>
 <h3 id="runs-become-memory">Runs become memory</h3>
 <p><br></p>
-<p>The most underrated source of memory is the agent&#39;s own work. If every agent run, its steps, its verdicts and what it is <code>waiting_on</code> are recorded in a <strong>run ledger</strong>, and that ledger flows into the lakehouse like any other source (hourly, through the data API, with identities hashed), memory gets new kinds of links for free:</p>
+<ul>
+<li>The most underrated source of memory is the agent&#39;s own work.</li>
+<li>If every agent run, its steps, its verdicts and what it is <code>waiting_on</code> are recorded in a <strong>run ledger</strong>, and that ledger flows into the lakehouse like any other source (hourly, through the data API, with identities hashed), memory gets new kinds of links for free:</li>
+</ul>
 <ul>
 <li>a run <strong>is about</strong> an entity (resolved to its opaque id, behind row-level access control);</li>
 <li>a run <strong>cited</strong> a link, which leads to a document and a page;</li>
 <li>a person&#39;s <strong>verdict supersedes</strong> a model-extracted fact, recorded with <code>method = &#39;person&#39;</code>;</li>
 <li>a <code>waiting_on</code> becomes an event on the entity&#39;s timeline.</li>
 </ul>
-<p>Each system stays the authority for its own data; memory only reads it. And because ledgers are best-effort, anything built on them should carry a <code>may_undercount</code> flag rather than pretend to be exact.</p>
+<ul>
+<li>Each system stays the authority for its own data; memory only reads it.</li>
+<li>And because ledgers are best-effort, anything built on them should carry a <code>may_undercount</code> flag rather than pretend to be exact.</li>
+</ul>
 <p><br></p>
 <h3 id="ideas-worth-borrowing-from-memory-systems">Ideas worth borrowing from memory systems</h3>
 <p><br></p>
-<p>You don&#39;t need to adopt any memory product to build this, but each system I reviewed in <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_memory.html">A Ride Through AI Agentic Memory</a></strong> has one idea worth stealing:</p>
+<ul>
+<li>You don&#39;t need to adopt any memory product to build this, but each system I reviewed in <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_memory.html">A Ride Through AI Agentic Memory</a></strong> has one idea worth stealing:</li>
+</ul>
 <table>
 <thead><tr>
 <th>System</th>
@@ -1135,14 +1276,18 @@ def test_two_clocks(pipe, samples):
 <p><br></p>
 <p><em>† These benchmarks measure conversational memory, not facts about assets or projects, so treat them as a sanity check, not a ranking.</em></p>
 <p><br></p>
-<p>Mapped onto this project: the <code>arrivals</code> table is the episode log; <code>_reconcile</code> is add / update / supersede; <code>walk</code> and <code>timeline</code> are memory-as-tools; <code>get_evidence</code> keeps evidence apart from conclusions; and the next steps are an <strong>entity brief</strong> (a short, regenerated summary per entity, kept in the agent&#39;s context) and <strong>progressive loading</strong> (L0 record, L1 summary, L2 page text).</p>
+<ul>
+<li>Mapped onto this project: the <code>arrivals</code> table is the episode log; <code>_reconcile</code> is add / update / supersede; <code>walk</code> and <code>timeline</code> are memory-as-tools; <code>get_evidence</code> keeps evidence apart from conclusions; and the next steps are an <strong>entity brief</strong> (a short, regenerated summary per entity, kept in the agent&#39;s context) and <strong>progressive loading</strong> (L0 record, L1 summary, L2 page text).</li>
+</ul>
 <p><br></p>
 <blockquote><p>💡 <em>A useful control experiment, from <strong><a target="_blank" rel="noopener noreferrer" href="https://hatchery.build/blog/the-bitter-lesson-for-agent-memory">the bitter lesson for agent memory</a></strong>: an agent with plain SQL and full-text search over an immutable log, deferring all compression to query time, matched or beat specialized memory systems. Whatever you build should beat that baseline on your own graded questions, or it is not worth its complexity. (Notice that an append-only link table with good tools is very close to that baseline, which is part of why I like it.)</em></p></blockquote>
 <p><br></p>
 <hr>
 <h2 id="five-ways-to-build-it-and-how-to-choose">🦑 Five Ways to Build It, and How to Choose</h2>
 <p><br></p>
-<p>There is no single right stack, so here are the paths I&#39;d compare, with rough one-time costs for 100k documents (fixed monthly costs depend on your environment, so I left them out):</p>
+<ul>
+<li>There is no single right stack, so here are the paths I&#39;d compare, with rough one-time costs for 100k documents (fixed monthly costs depend on your environment, so I left them out):</li>
+</ul>
 <table>
 <thead><tr>
 <th>Path</th>
@@ -1196,11 +1341,15 @@ def test_two_clocks(pipe, samples):
 </tbody>
 </table>
 <p><br></p>
-<p>Unit costs behind those numbers: structured records at $0.005–0.009 per document (batch to on-demand), a vision pass at about $0.006 per page, embeddings under $0.0001 per document, LLM fact extraction at about $0.02 per document, and about $0.20 per agent question.</p>
+<ul>
+<li>Unit costs behind those numbers: structured records at $0.005–0.009 per document (batch to on-demand), a vision pass at about $0.006 per page, embeddings under $0.0001 per document, LLM fact extraction at about $0.02 per document, and about $0.20 per agent question.</li>
+</ul>
 <p><br></p>
 <h3 id="measure-every-path-the-same-way">Measure every path the same way</h3>
 <p><br></p>
-<p>The only honest way to choose is one <strong>graded question set</strong> (questions with known answers <em>and</em> known evidence), run against every path with the same metrics:</p>
+<ul>
+<li>The only honest way to choose is one <strong>graded question set</strong> (questions with known answers <em>and</em> known evidence), run against every path with the same metrics:</li>
+</ul>
 <ul>
 <li><strong>recall@10</strong> of the right evidence;</li>
 <li><strong>citation correctness</strong>: does the cited page actually say it?</li>
@@ -1208,7 +1357,8 @@ def test_two_clocks(pipe, samples):
 <li><strong>p95 latency</strong>;</li>
 <li><strong>cost and number of tool calls per question</strong>.</li>
 </ul>
-<p>And before any large run, an <strong>extraction eval</strong>: document-type accuracy, subject and effective-date accuracy, and part recall and precision per document. A million wrong records is an expensive way to find a prompt bug, and with <code>PROMPT_VERSION</code> on every arrival you know exactly which records to rebuild once it&#39;s fixed.</p>
+<p><br></p>
+<blockquote><p>And before any large run, an <strong>extraction eval</strong>: document-type accuracy, subject and effective-date accuracy, and part recall and precision per document. A million wrong records is an expensive way to find a prompt bug, and with <code>PROMPT_VERSION</code> on every arrival you know exactly which records to rebuild once it&#39;s fixed.</p></blockquote>
 <p><br></p>
 <h3 id="a-phased-plan">A phased plan</h3>
 <p><br></p>
@@ -1246,7 +1396,7 @@ def test_two_clocks(pipe, samples):
 <h2 id="open-questions">🦑 Open Questions</h2>
 <p><br></p>
 <ul>
-<li>Not plain RAG, but search plus links: is a <strong>temporal property graph</strong>, a <strong>hypergraph</strong>, or <strong>plain link tables in SQL</strong> the right long-term shape? (So far, SQL keeps winning on operability.)</li>
+<li>Not plain RAG, but search plus links: is a <strong>temporal property graph</strong>, a <strong>hypergraph</strong>, or <strong>plain link tables in SQL</strong> the right long-term shape?</li>
 <li>How do you keep walks fast at tens of millions of edges? Partial indexes on current beliefs get you far; materialized &quot;current slice&quot; tables get you further.</li>
 <li>Which facts deserve <strong>snapshot semantics</strong> (like parts lists), which are <strong>events</strong> (like reports), and which are <strong>states that change</strong> (like an owner)? Each needs a different projection.</li>
 <li>How should <strong>confidence</strong> flow through a walk, when a link derived from a scanned page is less certain than one from a spreadsheet?</li>
@@ -1257,13 +1407,16 @@ def test_two_clocks(pipe, samples):
 <h2 id="running-it">🦑 Running It</h2>
 <p><br></p>
 <pre><code class="language-bash">
-git clone https://github.com/storyteller-13/data-layer-for-agent-memory
+git clone https://github.com/future-ai-org/data-layer-for-agent-memory
 cd data-layer-for-agent-memory
-make test           # install into .venv and run the tests (Bedrock is faked)
-make demo-offline   # the whole flow with no AWS: samples -&gt; stub -&gt; data layer -&gt; MCP
-cp .env.example .env &amp;&amp; make demo   # the same, on Bedrock
+make test
+make demo-offline
+cp .env.example .env &amp;&amp; make demo
 </code></pre>
-<p><code>infra/main.tf</code> creates a private, encrypted uploads bucket and the IAM policy above, and prints the <code>.env</code> lines to use. Model access itself is enabled once per account in the Bedrock console.</p>
+<p><br></p>
+<p>1️⃣ <code>make test</code> installs everything into <code>.venv</code> and runs the tests (Bedrock is faked).<br>2️⃣ <code>make demo-offline</code> runs the whole flow with no AWS: samples → stub → data layer → MCP.<br>3️⃣ <code>cp .env.example .env &amp;&amp; make demo</code> runs the same flow on Bedrock.</p>
+<p><br></p>
+<blockquote><p><code>infra/main.tf</code> creates a private, encrypted uploads bucket and the IAM policy above, and prints the <code>.env</code> lines to use. Model access itself is enabled once per account in the Bedrock console.</p></blockquote>
 <p><br></p>
 <hr>
 <h4 id="section">⬛️</h4></div>

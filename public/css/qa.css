@@ -124,7 +124,7 @@
 .markdown-body p.page-intro {
 	max-width: 42rem;
 	margin: 0 auto 2.75rem;
-	font-size: 1.2rem;
+	font-size: 14px;
 	line-height: 1.6;
 	text-align: center;
 }
@@ -223,7 +223,7 @@
 		gap: 2rem;
 	}
 	.markdown-body p.page-intro {
-		font-size: 1.05rem;
+		font-size: 13px;
 	}
 }
 @media (max-width: 480px) {

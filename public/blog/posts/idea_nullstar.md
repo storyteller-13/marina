@@ -102,7 +102,8 @@ I can't wait to show you what I've been creating!
 
 <br>
 
-- **[Memory](https://marina.nullstar.fun/blog/report_memory.html)**
+- **[Agentic Memory](https://marina.nullstar.fun/blog/report_memory.html)**
+- **[Data Layer + Agentic Memory](https://marina.nullstar.fun/blog/report_multi_agents.html)**
 
 <br>
 

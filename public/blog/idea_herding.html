@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en-us">
+
+<head>
+	<meta charset="utf-8">
+	<meta name="generator" content="scripts/sync-blog-posts.py">
+	<meta name="post-slug" content="idea_herding">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="description" content="Intermediate to Advanced AI Engineers | Today&#x27;s word: Herd · Herde · むれ · עֵדֶר">
+	<meta property="og:description" content="Intermediate to Advanced AI Engineers | Today&#x27;s word: Herd · Herde · むれ · עֵדֶר">
+	<meta name="twitter:description" content="Intermediate to Advanced AI Engineers | Today&#x27;s word: Herd · Herde · むれ · עֵדֶר">
+	<meta name="viewport" content="width=device-width, initial-scale=1">
+	<meta name="theme-color" content="#1e2327">
+	<meta name="robots" content="noodp">
+	<meta property="og:type" content="article">
+	<meta property="og:title" content="🧠 IDEA → Herding My Coding Agents on Omarchy">
+	<meta property="og:url" content="https://marina.nullstar.fun/blog/idea_herding.html">
+	<meta property="og:site_name" content="Technical Notes">
+	<meta property="og:image" content="https://marina.nullstar.fun/images/steinkirch.webp">
+	<meta name="twitter:card" content="summary_large_image">
+	<meta name="twitter:title" content="🧠 IDEA → Herding My Coding Agents on Omarchy">
+	<meta name="twitter:image" content="https://marina.nullstar.fun/images/steinkirch.webp">
+	<title>🧠 IDEA → Herding My Coding Agents on Omarchy · Marina von Steinkirch</title>
+	<link rel="icon" type="image/webp" href="/images/favicon.webp">
+	<link rel="canonical" href="https://marina.nullstar.fun/blog/idea_herding.html">
+	<link rel="stylesheet" href="/css/frameworks.min.css">
+	<link rel="stylesheet" href="/css/github.min.css">
+	<link rel="stylesheet" href="/css/github-style.css">
+	<link rel="stylesheet" href="/css/light.css">
+	<link rel="stylesheet" href="/css/dark.css">
+	<link rel="stylesheet" href="/css/syntax.css">
+	<link rel="stylesheet" href="/css/custom.css">
+	<link rel="preconnect" href="https://fonts.googleapis.com">
+	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+	<script type="application/javascript" src="/js/theme-mode.js"></script>
+	<script type="application/javascript" src="/js/blog-common.js"></script>
+	<script type="application/javascript" src="/js/code-highlight.js"></script>
+	<script type="application/javascript" src="/js/blog-post.js"></script>
+</head>
+
+<body>
+	<div class="application-main">
+		<main>
+			<div
+				class="mt-4 position-sticky top-0 d-none d-md-block bg-white width-full border-bottom color-border-secondary header-sticky">
+				<div class="container-xl px-3 px-md-4 px-lg-5">
+					<div class="gutter-condensed gutter-lg flex-column flex-md-row d-flex">
+						<div class="flex-shrink-0 col-12 col-md-3 mb-4 mb-md-0"></div>
+						<div class="flex-shrink-0 col-12 col-md-9 mb-4 mb-md-0">
+							<div
+								class="UnderlineNav width-full box-shadow-none hx_UnderlineNav-with-profile-color-modes-banner nav-margin-left">
+								<nav class="UnderlineNav-body" aria-label="Primary">
+									<a class="UnderlineNav-item" href="/"><code class="code-small">work</code></a>
+									<a class="UnderlineNav-item selected" href="/pages/blog.html"><code
+											class="code-small">blog</code></a>
+								</nav>
+								<div class="profile-color-modes js-promo-color-modes-banner-profile isInitialToggle">
+									<svg width="106" height="60" viewBox="0 0 106 60" fill="none" stroke-width="3"
+										stroke-linecap="round" stroke-linejoin="round"
+										xmlns="http://www.w3.org/2000/svg">
+										<g class="profile-color-modes-illu-group profile-color-modes-illu-red">
+											<path
+												d="M37.5 58.5V57.5C37.5 49.768 43.768 43.5 51.5 43.5V43.5C59.232 43.5 65.5 49.768 65.5 57.5V58.5">
+											</path>
+										</g>
+										<g class="profile-color-modes-illu-group profile-color-modes-illu-orange">
+											<path
+												d="M104.07 58.5C103.401 55.092 97.7635 54.3869 95.5375 57.489C97.4039 54.6411 99.7685 48.8845 94.6889 46.6592C89.4817 44.378 86.1428 50.1604 85.3786 54.1158C85.9519 50.4768 83.7226 43.294 78.219 44.6737C72.7154 46.0534 72.7793 51.3754 74.4992 55.489C74.169 54.7601 72.4917 53.3567 70.5 52.8196">
+											</path>
+										</g>
+										<g class="profile-color-modes-illu-group profile-color-modes-illu-purple">
+											<path
+												d="M5.51109 58.5V52.5C5.51109 41.4543 14.4654 32.5 25.5111 32.5C31.4845 32.5 36.8464 35.1188 40.5111 39.2709C40.7212 39.5089 40.9258 39.7521 41.1245 40">
+											</path>
+											<path d="M27.511 49.5C29.6777 49.5 28.911 49.5 32.511 49.5"></path>
+											<path d="M27.511 56.5C29.6776 56.5 26.911 56.5 30.511 56.5"></path>
+										</g>
+										<g class="profile-color-modes-illu-group profile-color-modes-illu-green">
+											<circle cx="5.5" cy="12.5" r="4"></circle>
+											<circle cx="18.5" cy="5.5" r="4"></circle>
+											<path d="M18.5 9.5L18.5 27.5"></path>
+											<path d="M18.5 23.5C6 23.5 5.5 23.6064 5.5 16.5"></path>
+										</g>
+										<g class="profile-color-modes-illu-group profile-color-modes-illu-blue">
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 34C55.8 34 54.1 34.1 52.5 34.4C51 30.8 48 26.5 44.5 23.8C43.25 26.31 42.31 29.64 41.89 32.98"></path>
+												<path d="M57.5 34C59.2 34 60.9 34.1 62.5 34.4C64 30.8 67 26.5 70.5 23.8C72.53 27.85 73.71 34.05 73.26 38.97"></path>
+											</g>
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 26C55.8 26 54.1 26.1 52.5 26.4C51 22.8 48 18.5 44.5 15.8C42.4 20 41.2 26.5 41.8 31.5C41.74 32 41.72 32.49 41.73 32.97"></path>
+												<path d="M57.5 26C59.2 26 60.9 26.1 62.5 26.4C64 22.8 67 18.5 70.5 15.8C72.6 20 73.8 26.5 73.2 31.5C73.54 34.36 72.61 36.9 70.81 38.97"></path>
+												<path d="M50.3 33.4V35.2"></path>
+												<path d="M64.7 33.4V35.2"></path>
+											</g>
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 26C55.8 26 54.1 26.1 52.5 26.4C51 22.8 48 18.5 44.5 15.8C42.4 20 41.2 26.5 41.8 31.5C41.74 32 41.72 32.49 41.73 32.97"></path>
+												<path d="M57.5 26C59.2 26 60.9 26.1 62.5 26.4C64 22.8 67 18.5 70.5 15.8C72.6 20 73.8 26.5 73.2 31.5C73.54 34.36 72.61 36.9 70.81 38.97"></path>
+											</g>
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 26C55.8 26 54.1 26.1 52.5 26.4C51 22.8 48 18.5 44.5 15.8C42.4 20 41.2 26.5 41.8 31.5C41.74 32 41.72 32.49 41.73 32.97"></path>
+												<path d="M57.5 26C59.2 26 60.9 26.1 62.5 26.4C64 22.8 67 18.5 70.5 15.8C72.6 20 73.8 26.5 73.2 31.5C73.54 34.36 72.61 36.9 70.81 38.97"></path>
+												<path d="M50.3 33.4V35.2"></path>
+												<path d="M64.7 33.4V35.2"></path>
+											</g>
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 19C55.8 19 54.1 19.1 52.5 19.4C51 15.8 48 11.5 44.5 8.8C42.4 13 41.2 19.5 41.8 24.5C41.2 29.5 44.5 33.5 49.5 35.8C50.4 37 50.6 38.5 50.6 39.8C50.6 39.94 50.61 40.07 50.62 40.2"></path>
+												<path d="M57.5 19C59.2 19 60.9 19.1 62.5 19.4C64 15.8 67 11.5 70.5 8.8C72.6 13 73.8 19.5 73.2 24.5C73.8 29.5 70.5 33.5 65.5 35.8C64.6 37 64.4 38.5 64.4 39.8C64.4 39.94 64.39 40.07 64.38 40.2"></path>
+												<path d="M50.3 26.4V28.2"></path>
+												<path d="M64.7 26.4V28.2"></path>
+												<path d="M56.5 38.2H58.5"></path>
+											</g>
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 12C55.8 12 54.1 12.1 52.5 12.4C51 8.8 48 4.5 44.5 1.8C42.4 6 41.2 12.5 41.8 17.5C41.2 22.5 44.5 26.5 49.5 28.8C50.4 30 50.6 31.5 50.6 32.8C50.6 36 53.6 37.2 57.5 37.2"></path>
+												<path d="M57.5 12C59.2 12 60.9 12.1 62.5 12.4C64 8.8 67 4.5 70.5 1.8C72.6 6 73.8 12.5 73.2 17.5C73.8 22.5 70.5 26.5 65.5 28.8C64.6 30 64.4 31.5 64.4 32.8C64.4 36 61.4 37.2 57.5 37.2"></path>
+												<path d="M50.3 19.4V21.2"></path>
+												<path d="M64.7 19.4V21.2"></path>
+												<path d="M56.5 31.2H58.5"></path>
+												<path d="M68.4 30.6C70.4 33.2 72 37 72.8 40"></path>
+												<path d="M77.5 40C81.5 39.6 84.6 36.2 84.2 31.6"></path>
+											</g>
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 19C55.8 19 54.1 19.1 52.5 19.4C51 15.8 48 11.5 44.5 8.8C42.4 13 41.2 19.5 41.8 24.5C41.2 29.5 44.5 33.5 49.5 35.8C50.4 37 50.6 38.5 50.6 39.8C50.6 39.94 50.61 40.07 50.62 40.2"></path>
+												<path d="M57.5 19C59.2 19 60.9 19.1 62.5 19.4C64 15.8 67 11.5 70.5 8.8C72.6 13 73.8 19.5 73.2 24.5C73.8 29.5 70.5 33.5 65.5 35.8C64.6 37 64.4 38.5 64.4 39.8C64.4 39.94 64.39 40.07 64.38 40.2"></path>
+												<path d="M50.3 26.4V28.2"></path>
+												<path d="M64.7 26.4V28.2"></path>
+												<path d="M56.5 38.2H58.5"></path>
+											</g>
+											<g class="profile-color-modes-illu-frame">
+												<path d="M57.5 34C55.8 34 54.1 34.1 52.5 34.4C51 30.8 48 26.5 44.5 23.8C43.25 26.31 42.31 29.64 41.89 32.98"></path>
+												<path d="M57.5 34C59.2 34 60.9 34.1 62.5 34.4C64 30.8 67 26.5 70.5 23.8C72.53 27.85 73.71 34.05 73.26 38.97"></path>
+											</g>
+										</g>
+									</svg>
+									<span
+										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
+										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
+										<div
+											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
+											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
+												xmlns="http://www.w3.org/2000/svg">
+												<path fill-rule="evenodd" clip-rule="evenodd"
+													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
+												</path>
+											</svg>
+										</div>
+									</span>
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+
+			<div class="container-xl px-3 px-md-4 px-lg-5">
+				<div class="gutter-condensed gutter-lg flex-column flex-md-row d-flex">
+					<div class="flex-shrink-0 col-12 blog-post-column mb-4 mb-md-0">
+						<div
+							class="UnderlineNav user-profile-nav d-block d-md-none position-sticky top-0 pl-3 ml-n3 mr-n3 pr-3 bg-white mobile-nav-sticky">
+							<nav class="UnderlineNav-body" aria-label="Mobile">
+								<a class="UnderlineNav-item" href="/">
+									<code class="code-large">work</code>
+								</a>
+								<a class="UnderlineNav-item selected" href="/pages/blog.html">
+									<code class="code-large">blog</code>
+								</a>
+							</nav>
+							<button type="button" class="profile-color-modes-toggle mobile-theme-toggle neon-toggle no-select"
+				aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+				<span class="profile-color-modes-toggle-track neon-toggle-track"></span>
+				<span class="profile-color-modes-toggle-thumb neon-toggle-thumb">
+					<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13" aria-hidden="true"
+						xmlns="http://www.w3.org/2000/svg">
+						<path fill-rule="evenodd" clip-rule="evenodd"
+							d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
+						</path>
+					</svg>
+				</span>
+			</button>
+						</div>
+						<div class="blog-back-row mt-4">
+							<a class="blog-back-link" href="/pages/blog.html">
+								<code class="code-small">&larr; back to the list</code>
+							</a>
+						</div>
+						<div class="Box mt-4">
+							<div class="Box-body p-4">
+								<article class="markdown-body entry-content f5 blog-post-page">
+									<p id="post-date" class="blog-post-meta"><time datetime="2026-12-11">2026; 12; 11</time></p>
+									<h1 id="post-title" class="section-title">🧠 IDEA → Herding My Coding Agents on Omarchy</h1>
+									<p id="post-subtitle" class="blog-post-subtitle">Intermediate to Advanced AI Engineers | Today&#x27;s word: Herd · Herde · むれ · עֵדֶר</p>
+									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><h4 id="today-we-ll-walk-through-the-multi-agent-setup-i-now-run-on-my-omarchy-box-with-herdr-another-nice-terminal-workspace-manager-for-coding-agents-the-source-is-in-my-omarchy-repo"><em>Today, we&#39;ll walk through the multi-agent setup I now run on <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_omarchy_security.html">my Omarchy box</a> with <strong><a target="_blank" rel="noopener noreferrer" href="https://herdr.dev">Herdr</a></strong>, another nice terminal workspace manager for coding agents. The source is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/future-ai-org/omarchy_stuff/blob/main/stuff/herdr.md"><strong>my Omarchy repo</strong></a>.</em></h4>
+<p><br></p>
+<p>In <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_multi_agents.html"><strong>my last report on multi-agent SWE</strong></a>, I argued that isolation is solved and that the bottleneck is now human attention: knowing which agent is working, which one is waiting for you, and which one is done. This post is the sequel on these thoughts.</p>
+<p><br></p>
+<p>As always, please remember our rules:</p>
+<p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
+<br><br>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-herdr">🐑 Why Herdr</a></li><li><a href="#the-hub-and-the-switch">🐑 The Hub and the Switch</a></li><li><a href="#the-crew">🐑 The Crew</a></li><li><a href="#the-council">🐑 The Council</a></li><li><a href="#the-fleet">🐑 The Fleet</a></li><li><a href="#the-config">🐑 The Config</a></li></ul></nav>
+<br><br>
+<p><br></p>
+<aside class="blog-ps" aria-label="P.S.">
+<p><span class="blog-ps-label">P.S.</span> Everything below was checked against Herdr 0.9.5 (<code>herdr --help</code>, <code>herdr api schema --json</code> and <code>herdr config check</code>) in December 2026. Herdr moves fast, so check the field names on your version before trusting my <a target="_blank" rel="noopener noreferrer" href="https://jqlang.org/"><code>jq</code></a> paths.</p>
+</aside>
+<p><br></p>
+<hr>
+<h1 id="herding-tl-dr">🐑 Herding TL;DR</h1>
+<p><br></p>
+<h4 id="herdr-detects-claude-code-codex-pi-opencode-and-friends-inside-panes-tracks-whether-each-is-working-blocked-done-or-idle-and-answers-in-json-so-a-serious-multi-agent-setup-doesn-t-need-a-framework-just-shell-scripts-that-call-herdr-agent-start-herdr-agent-prompt-wait-and-herdr-worktree-create">✨ <em>Herdr detects Claude Code, Codex, Pi, OpenCode and friends inside panes, tracks whether each is working, blocked, done or idle, and answers in <code>JSON</code>. So a serious multi-agent setup doesn&#39;t need a framework, just shell scripts that call <code>herdr agent start</code>, <code>herdr agent prompt --wait</code> and <code>herdr worktree create</code>.</em> ✨</h4>
+<p><br></p>
+<ul>
+<li>Agents hand work to each other through files, never by reading each other&#39;s screens, and approvals stay on, so every &quot;blocked&quot; agent turns into a notification for a human.</li>
+</ul>
+<p><br></p>
+<table>
+<thead><tr>
+<th>Piece</th>
+<th>Key</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>Hub</strong></td>
+<td><code>prefix+a</code></td>
+<td>a gum menu in a Herdr popup: every action below from one key</td>
+</tr>
+<tr>
+<td><strong>Switch</strong></td>
+<td><code>prefix+j</code></td>
+<td>an attention queue: a fuzzy-searchable <a target="_blank" rel="noopener noreferrer" href="https://github.com/junegunn/fzf">fzf</a> list of all agents, blocked first, with a live preview of each screen</td>
+</tr>
+<tr>
+<td><strong>Agent beside me</strong></td>
+<td><code>prefix+alt+c/x/p/o</code></td>
+<td>Claude Code, Codex, Pi or OpenCode in a split, same directory</td>
+</tr>
+<tr>
+<td><strong>Review</strong></td>
+<td><code>prefix+alt+r</code></td>
+<td>a second opinion on my uncommitted diff from another model family</td>
+</tr>
+<tr>
+<td><strong>Crew</strong></td>
+<td>hub</td>
+<td>planner → builder → reviewer in one tab, looping until the reviewer approves</td>
+</tr>
+<tr>
+<td><strong>Council</strong></td>
+<td>hub</td>
+<td>every agent answers the same question independently, then a judge writes one verdict</td>
+</tr>
+<tr>
+<td><strong>Fleet</strong></td>
+<td>hub</td>
+<td>one task = one branch = one worktree = one Herdr workspace = one agent</td>
+</tr>
+<tr>
+<td><strong>Status</strong></td>
+<td>tab bar</td>
+<td>🙋 blocked · ⚙️ working · ✅ done, refreshed every 3 seconds</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<hr>
+<h2 id="why-herdr">🐑 Why Herdr</h2>
+<p><br></p>
+<ul>
+<li>Herdr looks like <a target="_blank" rel="noopener noreferrer" href="https://singularity.nullstar.fun/tmux-shortcuts-cheatsheet.html">tmux</a> at first glance (workspaces, tabs, panes, a prefix key), and Omarchy&#39;s default config even maps tmux&#39;s sessions, windows and panes onto it one to one.</li>
+</ul>
+<ul>
+<li>The difference is that it is built around the agents living in the panes:</li>
+</ul>
+<ul>
+<li>1️⃣ 👾 <strong>It knows the state of every agent.</strong> The sidebar shows each agent as working, blocked (an approval or a question), done or idle, and with the official hooks installed (<code>herdr integration install claude</code>, <code>codex</code>, <code>pi</code>, <code>opencode</code>) those states come straight from the agent instead of being guessed from the screen.</li>
+<li>2️⃣ 👾 <strong>Everything is a CLI call that returns JSON.</strong> <code>herdr agent list</code>, <code>herdr pane split --direction right --no-focus</code>, <code>herdr agent read &lt;name&gt; --source recent-unwrapped</code>. Agents get stable names (<code>plan-ab12</code>), so scripts and other agents can target them.</li>
+<li>3️⃣ 👾 <strong><code>agent prompt --wait</code> is the whole orchestration primitive.</strong> It types the prompt, presses enter, and returns when the agent settles back to idle, done or blocked. If the agent never starts working, it says so (<code>agent_prompt_stalled</code>) instead of hanging.</li>
+<li>4️⃣ 👾 <strong>Worktrees are first-class.</strong> <code>herdr worktree create --branch agent/&lt;task&gt;</code> makes the checkout <em>and</em> a workspace for it, and hands back the pane to start an agent in.</li>
+<li>5️⃣ 👾 <strong>It ships a skill for agents.</strong> <code>herdr --skill</code> prints the instructions an agent needs to drive Herdr itself, including the safety rules (never close what you didn&#39;t create, never answer a dialog without asking).</li>
+</ul>
+<p><br></p>
+<hr>
+<h2 id="the-hub-and-the-switch">🐑 The Hub and the Switch</h2>
+<p><br></p>
+<ul>
+<li>Herdr&#39;s <code>[[keys.command]]</code> can open a command as a popup over the current layout, so <code>prefix+a</code> opens a small <a target="_blank" rel="noopener noreferrer" href="https://github.com/charmbracelet/gum">gum</a> menu:</li>
+</ul>
+<pre><code>
+🐑 herdr · omarchy
+&gt; 🔀  jump to an agent
+  🤖  agent beside me
+  🔍  review my diff (second opinion)
+  🧭  crew: plan → build → review
+  🏛️  council: ask every agent, a judge decides
+  🌳  fleet: one worktree per task
+</code></pre>
+<p><br></p>
+<ul>
+<li>The switch (<code>prefix+j</code>) is the piece I use the most.</li>
+<li>It&#39;s an <a target="_blank" rel="noopener noreferrer" href="https://github.com/junegunn/fzf">fzf</a> list (fzf is the command-line fuzzy finder) built from <code>herdr agent list</code>, sorted as an attention queue: 🙋 blocked first, then ✅ done, ⚙️ working, and 💤 idle.</li>
+<li>The preview pane shows the last 60 lines of the selected agent&#39;s screen (<code>herdr agent read</code>).</li>
+<li><code>enter</code> jumps to it, and <code>ctrl-p</code> sends it a prompt without leaving the list:</li>
+</ul>
+<pre><code class="language-bash">
+herdr agent list | jq -r &#39;
+  def rank: {&quot;blocked&quot;:0,&quot;done&quot;:1,&quot;working&quot;:2,&quot;unknown&quot;:3,&quot;idle&quot;:4}[.agent_status] // 5;
+  .result.agents | sort_by(rank) | .[]
+  | [(.name // .pane_id), .agent_status, .agent, .pane_id] | @tsv&#39;
+</code></pre>
+<p><br></p>
+<hr>
+<h2 id="the-crew">🐑 The Crew</h2>
+<p><br></p>
+<ul>
+<li>The crew is the centerpiece:</li>
+</ul>
+<pre><code>
+┌──────────────┬──────────────┐
+│              │ builder      │      1. planner   reads task.md         → writes plan.md   (no code edits)
+│ planner      ├──────────────┤      2. builder   implements plan.md    → writes build-N.md (no commit)
+│              │ reviewer     │      3. reviewer  reads the git diff    → writes review-N.md
+└──────────────┴──────────────┘         VERDICT: APPROVE → done, the diff is mine to commit
+                                        VERDICT: CHANGES → back to 2 with the review (3 rounds max)
+</code></pre>
+<p><br></p>
+<ul>
+<li>The planner and the reviewer are Claude Code and the builder is Codex.</li>
+</ul>
+<ul>
+<li>Each step is one call:</li>
+</ul>
+<pre><code class="language-bash">
+turn &quot;$B&quot; &quot;You are the BUILDER in a three-agent crew. Implement $rel/plan.md in this repo. \
+Run the verification commands from the plan. Do not commit. When done, write $rel/build-$round.md ...&quot;
+[[ -s $crew/build-$round.md ]] || die &quot;builder finished without writing $rel/build-$round.md&quot;
+</code></pre>
+<p><br></p>
+<p>where <code>turn</code> is <code>herdr agent prompt --wait</code> plus one extra rule: if the agent comes back <strong>blocked</strong>, ping me and keep waiting until it moves again.</p>
+<pre><code class="language-bash">
+turn() {
+  local name=$1 prompt=$2 status
+  herdr agent prompt &quot;$name&quot; &quot;$prompt&quot; --wait --timeout 2700000 &gt;/dev/null || true
+  while :; do
+    status=$(herdr agent get &quot;$name&quot; | jq -r &#39;.result.agent.agent_status&#39;)
+    case $status in
+      idle|done) return 0 ;;
+      blocked)   herdr notification show &quot;🙋 $name is waiting for you&quot; --sound request
+                 herdr agent wait &quot;$name&quot; --until idle --until done --until working ;;
+      *)         herdr agent wait &quot;$name&quot; ;;
+    esac
+  done
+}
+</code></pre>
+<p><br></p>
+<ul>
+<li>Ask each agent to write a named Markdown file (<code>.crew/&lt;id&gt;/plan.md</code>, <code>review-2.md</code>).</li>
+</ul>
+<ul>
+<li>The <code>.crew/</code> folder goes into <code>.git/info/exclude</code>.</li>
+</ul>
+<ul>
+<li>The reviewer&#39;s file must start with <code>VERDICT: APPROVE</code> or <code>VERDICT: CHANGES</code>, which is the whole control flow: <code>head -n1 | grep -q &#39;VERDICT: APPROVE&#39;</code>.</li>
+</ul>
+<p><br></p>
+<hr>
+<h2 id="the-council">🐑 The Council</h2>
+<p><br></p>
+<ul>
+<li>The parallel part is bash.</li>
+</ul>
+<ul>
+<li>Every <code>turn</code> goes to the background and <code>wait</code> collects them.</li>
+</ul>
+<pre><code class="language-bash">
+for i in &quot;${!kinds[@]}&quot;; do
+  turn &quot;${names[i]}&quot; &quot;Answer the question in $rel/question.md ... Write your answer to $rel/${kinds[i]}.md ...&quot; &amp;
+done
+wait
+</code></pre>
+<p><br></p>
+<hr>
+<h2 id="the-fleet">🐑 The Fleet</h2>
+<p><br></p>
+<ul>
+<li>The fleet is the classic pattern from my last post, now in about 40 lines: for each <code>slug: what to do</code>, create a branch and a worktree with <code>herdr worktree create</code>, start an agent in the pane it hands back, give it the task, and move on.</li>
+</ul>
+<pre><code class="language-bash">
+herdr-fleet &quot;auth-tests: add tests for the login flow&quot; &quot;api-docs: document the v2 endpoints&quot;
+herdr-fleet -f TASKS.txt --watch      # stays and pings me as each agent finishes
+</code></pre>
+<p><br></p>
+<hr>
+<h2 id="the-config">🐑 The Config</h2>
+<p><br></p>
+<ul>
+<li>On top of Omarchy&#39;s tmux-style config (prefix <code>ctrl+space</code>), the additions that turn the sidebar into an attention queue and send notifications through mako:</li>
+</ul>
+<pre><code class="language-toml">
+[ui]
+agent_panel_sort = &quot;priority&quot;
+status_indicators = &quot;symbols&quot;
+show_agent_labels_on_pane_borders = true
+tab_bar_right = [
+  { type = &quot;zoom&quot; },
+  { type = &quot;command&quot;, command = &quot;~/.local/bin/herdr-status&quot;, interval_seconds = 3, timeout_seconds = 2 },
+  { type = &quot;hostname&quot; },
+]
+
+[ui.toast]
+delivery = &quot;system&quot;
+
+[session]
+resume_agents_on_restore = true
+
+[[keys.command]]
+key = &quot;prefix+a&quot;
+type = &quot;popup&quot;
+command = &quot;~/.local/bin/herdr-hub&quot;
+description = &quot;Agents: hub&quot;
+width = &quot;70%&quot;
+height = &quot;60%&quot;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr config check</code> validates the file before you reload it, and it&#39;s honest about conflicts: bind something to a key that&#39;s already taken and it tells you which binding it kept and which one it disabled.</li>
+</ul>
+<ul>
+<li>The full config, with every binding, is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/future-ai-org/omarchy_stuff/blob/main/stuff/herdr.md"><strong>the repo</strong></a>.</li>
+</ul>
+<p><br></p>
+<hr>
+<h4 id="section">⬛️</h4></div>
+								</article>
+							</div>
+						</div>
+					</div>
+				</div>
+			</div>
+		</main>
+	</div>
+	<div class="footer container-xl width-full p-responsive">
+		<div class="pt-6 mt-6"></div>
+	</div>
+</body>
+
+</html>

@@ -199,3 +199,14 @@ test("DOMContentLoaded boots both loaders", async () => {
   await new Promise((resolve) => setTimeout(resolve, 0));
   expect(window.fetch).toHaveBeenCalled();
 });
+
+test("titleWithKind colors the post type word and escapes the rest", () => {
+  require("../../public/js/blog.js");
+  const { titleWithKind } = window.MarinaBlog;
+
+  expect(titleWithKind("📚 BOOK → A <b> Title")).toBe(
+    '📚 <span class="blog-line-kind blog-line-kind-book">BOOK</span> → A &lt;b&gt; Title',
+  );
+  expect(titleWithKind("🏄‍♀️ REPORT → Evals")).toContain('class="blog-line-kind blog-line-kind-report">REPORT</span>');
+  expect(titleWithKind("No type <here>")).toBe("No type &lt;here&gt;");
+});
