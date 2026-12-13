@@ -192,12 +192,12 @@
 									<p id="post-subtitle" class="blog-post-subtitle">Intermediate to Advanced AI Engineers | Today&#x27;s word: Herd · Herde · むれ · עֵדֶר</p>
 									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><h4 id="today-we-ll-walk-through-the-multi-agent-setup-i-now-run-on-my-omarchy-box-with-herdr-another-nice-terminal-workspace-manager-for-coding-agents-the-source-is-in-my-omarchy-repo"><em>Today, we&#39;ll walk through the multi-agent setup I now run on <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_omarchy_security.html">my Omarchy box</a> with <strong><a target="_blank" rel="noopener noreferrer" href="https://herdr.dev">Herdr</a></strong>, another nice terminal workspace manager for coding agents. The source is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/future-ai-org/omarchy_stuff/blob/main/stuff/herdr.md"><strong>my Omarchy repo</strong></a>.</em></h4>
 <p><br></p>
-<p>In <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_multi_agents.html"><strong>my last report on multi-agent SWE</strong></a>, I argued that isolation is solved and that the bottleneck is now human attention: knowing which agent is working, which one is waiting for you, and which one is done. This post is the sequel on these thoughts.</p>
+<p>In <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_multi_agents.html"><strong>my last report on multi-agent SWE</strong></a>, I argued that isolation is solved and that the bottleneck is now human attention: knowing which agent is working, which one is waiting for you, and which one is done. This post is the sequel to those thoughts.</p>
 <p><br></p>
 <p>As always, please remember our rules:</p>
 <p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <br><br>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-herdr">🐑 Why Herdr</a></li><li><a href="#the-hub-and-the-switch">🐑 The Hub and the Switch</a></li><li><a href="#the-crew">🐑 The Crew</a></li><li><a href="#the-council">🐑 The Council</a></li><li><a href="#the-fleet">🐑 The Fleet</a></li><li><a href="#the-config">🐑 The Config</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-herdr">🐑 Why Herdr</a></li><li><a href="#the-hub-and-the-switch">🐑 The Hub and the Switch</a></li><li><a href="#the-crew">🐑 The Crew</a></li><li><a href="#the-council">🐑 The Council</a></li><li><a href="#the-fleet">🐑 The Fleet</a></li><li><a href="#the-task-planner">🐑 The Task Planner</a></li><li><a href="#the-config">🐑 The Config</a></li><li><a href="#install">🐑 Install</a></li><li><a href="#the-herdr-app">🐑 The Herdr App</a></li><li><a href="#the-scripts">🐑 The Scripts</a></li></ul></nav>
 <br><br>
 <p><br></p>
 <aside class="blog-ps" aria-label="P.S.">
@@ -207,7 +207,8 @@
 <hr>
 <h1 id="herding-tl-dr">🐑 Herding TL;DR</h1>
 <p><br></p>
-<h4 id="herdr-detects-claude-code-codex-pi-opencode-and-friends-inside-panes-tracks-whether-each-is-working-blocked-done-or-idle-and-answers-in-json-so-a-serious-multi-agent-setup-doesn-t-need-a-framework-just-shell-scripts-that-call-herdr-agent-start-herdr-agent-prompt-wait-and-herdr-worktree-create">✨ <em>Herdr detects Claude Code, Codex, Pi, OpenCode and friends inside panes, tracks whether each is working, blocked, done or idle, and answers in <code>JSON</code>. So a serious multi-agent setup doesn&#39;t need a framework, just shell scripts that call <code>herdr agent start</code>, <code>herdr agent prompt --wait</code> and <code>herdr worktree create</code>.</em> ✨</h4>
+<h4 id="herdr-detects-claude-code-codex-pi-opencode-and-friends-inside-panes-tracks-whether-each-is-working-blocked-done-or-idle-and-answers-in-json">✨ <em>Herdr detects Claude Code, Codex, Pi, OpenCode, and friends inside panes, tracks whether each is working, blocked, done, or idle, and answers in <code>JSON</code>.</em> ✨</h4>
+<h4 id="so-a-serious-multi-agent-setup-doesn-t-need-a-framework-just-shell-scripts-that-call-herdr-agent-start-herdr-agent-prompt-wait-and-herdr-worktree-create">✨ <em>So a serious multi-agent setup doesn&#39;t need a framework, just shell scripts that call <code>herdr agent start</code>, <code>herdr agent prompt --wait</code>, and <code>herdr worktree create</code>.</em> ✨</h4>
 <p><br></p>
 <ul>
 <li>Agents hand work to each other through files, never by reading each other&#39;s screens, and approvals stay on, so every &quot;blocked&quot; agent turns into a notification for a human.</li>
@@ -241,6 +242,11 @@
 <td>a second opinion on my uncommitted diff from another model family</td>
 </tr>
 <tr>
+<td><strong>Plan</strong></td>
+<td>hub</td>
+<td>a task planner turns a rough goal into one crew task or a list of fleet tasks, then launches it</td>
+</tr>
+<tr>
 <td><strong>Crew</strong></td>
 <td>hub</td>
 <td>planner → builder → reviewer in one tab, looping until the reviewer approves</td>
@@ -256,6 +262,11 @@
 <td>one task = one branch = one worktree = one Herdr workspace = one agent</td>
 </tr>
 <tr>
+<td><strong>Focus</strong></td>
+<td><code>prefix+alt+1..9</code></td>
+<td>jump to agent 1 to 9, in the sidebar&#39;s order</td>
+</tr>
+<tr>
 <td><strong>Status</strong></td>
 <td>tab bar</td>
 <td>🙋 blocked · ⚙️ working · ✅ done, refreshed every 3 seconds</td>
@@ -263,22 +274,53 @@
 </tbody>
 </table>
 <p><br></p>
+<ul>
+<li>The hub is only a menu, not a pattern.</li>
+<li>Crew, council, and fleet are the three shapes of multi-agent work, and they differ in how the agents share the job:</li>
+</ul>
+<table>
+<thead><tr>
+<th></th>
+<th>Agents</th>
+<th>Work</th>
+<th>What I get back</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>Crew</strong></td>
+<td>three, one after another</td>
+<td>one task, planned, built, and reviewed in rounds</td>
+<td>an uncommitted diff the reviewer approved, mine to commit</td>
+</tr>
+<tr>
+<td><strong>Council</strong></td>
+<td>every installed agent at once, then a judge</td>
+<td>one question, answered independently</td>
+<td>one answer per agent plus a <code>verdict.md</code>, and no code changes</td>
+</tr>
+<tr>
+<td><strong>Fleet</strong></td>
+<td>one per task, all at once</td>
+<td>many independent tasks, each in its own worktree</td>
+<td>one committed branch per task (<code>agent/&lt;slug&gt;</code>)</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<ul>
+<li>In short, the crew is several agents on one thing in sequence and gives me code.</li>
+<li>The council is several agents on one question in parallel and gives me a decision.</li>
+<li>The fleet gives each agent its own task in parallel and gives me branches.</li>
+</ul>
+<p><br></p>
 <hr>
 <h2 id="why-herdr">🐑 Why Herdr</h2>
 <p><br></p>
 <ul>
 <li>Herdr looks like <a target="_blank" rel="noopener noreferrer" href="https://singularity.nullstar.fun/tmux-shortcuts-cheatsheet.html">tmux</a> at first glance (workspaces, tabs, panes, a prefix key), and Omarchy&#39;s default config even maps tmux&#39;s sessions, windows and panes onto it one to one.</li>
-</ul>
-<ul>
 <li>The difference is that it is built around the agents living in the panes:</li>
 </ul>
-<ul>
-<li>1️⃣ 👾 <strong>It knows the state of every agent.</strong> The sidebar shows each agent as working, blocked (an approval or a question), done or idle, and with the official hooks installed (<code>herdr integration install claude</code>, <code>codex</code>, <code>pi</code>, <code>opencode</code>) those states come straight from the agent instead of being guessed from the screen.</li>
-<li>2️⃣ 👾 <strong>Everything is a CLI call that returns JSON.</strong> <code>herdr agent list</code>, <code>herdr pane split --direction right --no-focus</code>, <code>herdr agent read &lt;name&gt; --source recent-unwrapped</code>. Agents get stable names (<code>plan-ab12</code>), so scripts and other agents can target them.</li>
-<li>3️⃣ 👾 <strong><code>agent prompt --wait</code> is the whole orchestration primitive.</strong> It types the prompt, presses enter, and returns when the agent settles back to idle, done or blocked. If the agent never starts working, it says so (<code>agent_prompt_stalled</code>) instead of hanging.</li>
-<li>4️⃣ 👾 <strong>Worktrees are first-class.</strong> <code>herdr worktree create --branch agent/&lt;task&gt;</code> makes the checkout <em>and</em> a workspace for it, and hands back the pane to start an agent in.</li>
-<li>5️⃣ 👾 <strong>It ships a skill for agents.</strong> <code>herdr --skill</code> prints the instructions an agent needs to drive Herdr itself, including the safety rules (never close what you didn&#39;t create, never answer a dialog without asking).</li>
-</ul>
+<p>1️⃣ 👾 <strong>It knows the state of every agent.</strong> The sidebar shows each agent as working, blocked (an approval or a question), done or idle, and with the official hooks installed (<code>herdr integration install claude</code>, <code>codex</code>, <code>pi</code>, <code>opencode</code>) those states come straight from the agent instead of being guessed from the screen.<br>2️⃣ 👾 <strong>Everything is a CLI call that returns JSON.</strong> <code>herdr agent list</code>, <code>herdr pane split --direction right --no-focus</code>, <code>herdr agent read &lt;name&gt; --source recent-unwrapped</code>. Agents get stable names (<code>plan-ab12</code>), so scripts and other agents can target them.<br>3️⃣ 👾 <strong><code>agent prompt --wait</code> is the whole orchestration primitive.</strong> It types the prompt, presses enter, and returns when the agent settles back to idle, done or blocked. If the agent never starts working, it says so (<code>agent_prompt_stalled</code>) instead of hanging.<br>4️⃣ 👾 <strong>Worktrees are first-class.</strong> <code>herdr worktree create --branch agent/&lt;task&gt;</code> makes the checkout <em>and</em> a workspace for it, and hands back the pane to start an agent in.<br>5️⃣ 👾 <strong>It ships a skill for agents.</strong> <code>herdr --skill</code> prints the instructions an agent needs to drive Herdr itself, including the safety rules (never close what you didn&#39;t create, never answer a dialog without asking).</p>
 <p><br></p>
 <hr>
 <h2 id="the-hub-and-the-switch">🐑 The Hub and the Switch</h2>
@@ -291,14 +333,23 @@
 &gt; 🔀  jump to an agent
   🤖  agent beside me
   🔍  review my diff (second opinion)
+  📝  tplan: plan a goal into crew or fleet tasks
   🧭  crew: plan → build → review
   🏛️  council: ask every agent, a judge decides
   🌳  fleet: one worktree per task
 </code></pre>
 <p><br></p>
 <ul>
+<li>The menu is titled with the folder I&#39;m in, and arrows plus <code>enter</code> pick.</li>
+<li>Jump, agent beside me, and review run right away.</li>
+<li>Tplan, crew, council, and fleet first open an editor for the goal, task, or question (<code>ctrl+d</code> sends, <code>esc</code> cancels).</li>
+<li>Crew, council, and fleet pre-fill that editor with their template (<code>task.md</code>, <code>question.md</code>, <code>TASKS.txt</code>), and sending a template unchanged cancels.</li>
+<li>Then the job runs in a new <code>🎼 conductor</code> pane under the one I was in, and the popup closes so I can watch the agents work.</li>
+</ul>
+<p><br></p>
+<ul>
 <li>The switch (<code>prefix+j</code>) is the piece I use the most.</li>
-<li>It&#39;s an <a target="_blank" rel="noopener noreferrer" href="https://github.com/junegunn/fzf">fzf</a> list (fzf is the command-line fuzzy finder) built from <code>herdr agent list</code>, sorted as an attention queue: 🙋 blocked first, then ✅ done, ⚙️ working, and 💤 idle.</li>
+<li>It&#39;s an fzf list built from <code>herdr agent list</code>, sorted as an attention queue: 🙋 blocked first, then ✅ done, ⚙️ working, and 💤 idle.</li>
 <li>The preview pane shows the last 60 lines of the selected agent&#39;s screen (<code>herdr agent read</code>).</li>
 <li><code>enter</code> jumps to it, and <code>ctrl-p</code> sends it a prompt without leaving the list:</li>
 </ul>
@@ -325,9 +376,7 @@ herdr agent list | jq -r &#39;
 </code></pre>
 <p><br></p>
 <ul>
-<li>The planner and the reviewer are Claude Code and the builder is Codex.</li>
-</ul>
-<ul>
+<li>The planner and the reviewer are Claude Code, and the builder is Codex.</li>
 <li>Each step is one call:</li>
 </ul>
 <pre><code class="language-bash">
@@ -336,7 +385,9 @@ Run the verification commands from the plan. Do not commit. When done, write $re
 [[ -s $crew/build-$round.md ]] || die &quot;builder finished without writing $rel/build-$round.md&quot;
 </code></pre>
 <p><br></p>
-<p>where <code>turn</code> is <code>herdr agent prompt --wait</code> plus one extra rule: if the agent comes back <strong>blocked</strong>, ping me and keep waiting until it moves again.</p>
+<ul>
+<li><code>turn</code> is <code>herdr agent prompt --wait</code> plus one extra rule: if the agent comes back <strong>blocked</strong>, ping me and keep waiting until it moves again.</li>
+</ul>
 <pre><code class="language-bash">
 turn() {
   local name=$1 prompt=$2 status
@@ -354,22 +405,52 @@ turn() {
 </code></pre>
 <p><br></p>
 <ul>
-<li>Ask each agent to write a named Markdown file (<code>.crew/&lt;id&gt;/plan.md</code>, <code>review-2.md</code>).</li>
-</ul>
-<ul>
-<li>The <code>.crew/</code> folder goes into <code>.git/info/exclude</code>.</li>
-</ul>
-<ul>
+<li>Each agent writes a named Markdown file (<code>.crew/&lt;id&gt;/plan.md</code>, <code>review-2.md</code>).</li>
 <li>The reviewer&#39;s file must start with <code>VERDICT: APPROVE</code> or <code>VERDICT: CHANGES</code>, which is the whole control flow: <code>head -n1 | grep -q &#39;VERDICT: APPROVE&#39;</code>.</li>
 </ul>
+<p><br></p>
+<ul>
+<li>The script is the conductor, so I can read its log while the three agents work in their tab.</li>
+<li>After every step, it checks that the file it asked for exists and isn&#39;t empty.</li>
+<li>An agent that &quot;finishes&quot; without writing its file stops the crew, instead of handing the next agent nothing.</li>
+<li>👾 The planner may explore the whole repo but may only write <code>plan.md</code>: the goal, the files to change, numbered steps, the exact commands to verify, and the risks.</li>
+<li>The builder follows the plan literally, so the plan is where the thinking goes.</li>
+<li>The builder never commits.</li>
+<li>The reviewer never edits code, and style nits alone are no reason to block.</li>
+<li>When the crew approves, the diff sits uncommitted in my tree, and committing it is my call.</li>
+<li>After three rounds without approval, it pings me and hands over the last review.</li>
+<li>The roles are env vars: <code>CREW_PLANNER</code>, <code>CREW_BUILDER</code>, <code>CREW_REVIEWER</code>, and <code>CREW_ROUNDS</code>.</li>
+<li>The first time an agent starts in a new repo, it often stops at a trust or login dialog.</li>
+<li><code>herdr agent start</code> then fails with <code>agent_not_ready</code>, so the script pings me and waits until I answer it.</li>
+</ul>
+<p><br></p>
+<aside class="blog-info" aria-label="Inside .crew/">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Inside .crew/</p>
+<pre><code>
+.crew/a3f9/
+├── task.md       ← me
+├── plan.md       ← planner
+├── build-1.md    ← builder, round 1
+├── review-1.md   ← reviewer: VERDICT: CHANGES
+├── build-2.md    ← builder, round 2
+└── review-2.md   ← reviewer: VERDICT: APPROVE
+</code></pre>
+<p>1️⃣ <strong><code>task.md</code></strong>: my task, copied as is from the hub editor, a <code>-f</code> file, or the task planner.<br>2️⃣ <strong><code>plan.md</code></strong>: the planner&#39;s plan, which the builder follows literally, so it&#39;s the first file to read when a crew goes wrong.<br>3️⃣ <strong><code>build-N.md</code></strong>: what the builder changed, ran, and couldn&#39;t do in round N, while the real work is the uncommitted diff.<br>4️⃣ <strong><code>review-N.md</code></strong>: the verdict on the first line, then findings as <code>file:line</code>, what&#39;s wrong, and what to do.</p>
+<ul>
+<li>Each run gets a random 4-character id, which also names its tab (<code>crew:a3f9</code>) and its agents (<code>plan-a3f9</code>, <code>build-a3f9</code>, <code>review-a3f9</code>).</li>
+<li>The first run in a repo adds <code>.crew/</code> to <code>.git/info/exclude</code>, a local <code>.gitignore</code> that is never committed.</li>
+<li>When it&#39;s done, <code>git diff</code> shows the work, and <code>git add -p</code> keeps it, or <code>git restore .</code> throws it away.</li>
+<li>Nothing cleans up the notes, so <code>rm -rf .crew/a3f9</code> is mine to run.</li>
+<li>The agents stay open in the crew tab for follow-ups, like <code>herdr agent prompt review-a3f9 &quot;why line 42?&quot;</code>.</li>
+<li><code>.council/&lt;id&gt;/</code> and <code>.tplan/&lt;id&gt;/</code> work the same way.</li>
+</ul>
+</aside>
 <p><br></p>
 <hr>
 <h2 id="the-council">🐑 The Council</h2>
 <p><br></p>
 <ul>
 <li>The parallel part is bash.</li>
-</ul>
-<ul>
 <li>Every <code>turn</code> goes to the background and <code>wait</code> collects them.</li>
 </ul>
 <pre><code class="language-bash">
@@ -379,6 +460,19 @@ done
 wait
 </code></pre>
 <p><br></p>
+<ul>
+<li>Every member gets its own column and answers at the same time.</li>
+<li>Members may read files and run read-only commands, but they may not change anything.</li>
+<li>👾 Each one is told that the others are answering too and that it won&#39;t see them, so the answers stay independent.</li>
+<li>Each answer ends with what would change the agent&#39;s mind.</li>
+<li>Then the judge checks the claims that matter against the code and writes <code>verdict.md</code>:</li>
+</ul>
+<p>1️⃣ <strong>Best answer</strong>: the answer in a few lines.<br>2️⃣ <strong>Agreement</strong>: where the agents agree.<br>3️⃣ <strong>Disagreement</strong>: where they disagree and who is right, with evidence.<br>4️⃣ <strong>Blind spots</strong>: what all of them missed.</p>
+<p><br></p>
+<ul>
+<li>By default, the council is every installed agent (up to four), with Claude as the judge (<code>COUNCIL</code> and <code>COUNCIL_JUDGE</code> override both).</li>
+</ul>
+<p><br></p>
 <hr>
 <h2 id="the-fleet">🐑 The Fleet</h2>
 <p><br></p>
@@ -387,7 +481,67 @@ wait
 </ul>
 <pre><code class="language-bash">
 herdr-fleet &quot;auth-tests: add tests for the login flow&quot; &quot;api-docs: document the v2 endpoints&quot;
-herdr-fleet -f TASKS.txt --watch      # stays and pings me as each agent finishes
+herdr-fleet -f TASKS.txt --watch
+</code></pre>
+<p><br></p>
+<ul>
+<li>With <code>--watch</code>, the script stays and pings me as each agent finishes.</li>
+<li>The slug becomes the branch (<code>agent/&lt;slug&gt;</code>), the workspace label, and the agent&#39;s name.</li>
+<li>Each agent works only in its worktree, runs the tests, and commits on its branch.</li>
+<li>It replies with three lines: what changed, how it was verified, and what is left.</li>
+<li>Worktrees keep the agents apart while they work, not when I merge, which is why the tasks must touch different files.</li>
+<li><code>FLEET_AGENT</code> picks the agent and <code>FLEET_BASE</code> picks the base branch.</li>
+</ul>
+<p><br></p>
+<hr>
+<h2 id="the-task-planner">🐑 The Task Planner</h2>
+<p><br></p>
+<ul>
+<li>Most of the work is picking the right shape for a task:</li>
+</ul>
+<table>
+<thead><tr>
+<th>The task</th>
+<th>Pattern</th>
+</tr></thead>
+<tbody>
+<tr>
+<td>a rough goal I haven&#39;t split yet</td>
+<td><strong>tplan</strong>, which picks crew or fleet</td>
+</tr>
+<tr>
+<td>one change that has to be right</td>
+<td><strong>crew</strong></td>
+</tr>
+<tr>
+<td>a question: a design choice, a bug hunt, &quot;why is this slow&quot;</td>
+<td><strong>council</strong></td>
+</tr>
+<tr>
+<td>many small changes that don&#39;t touch the same files</td>
+<td><strong>fleet</strong></td>
+</tr>
+<tr>
+<td>a diff I already wrote</td>
+<td><strong>review</strong></td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<ul>
+<li><code>herdr-tplan</code> puts a planner beside me (Claude, or whatever <code>TPLAN_AGENT</code> says).</li>
+<li>It reads <code>.tplan/&lt;id&gt;/goal.md</code> and the code, and it may write nothing outside <code>.tplan/&lt;id&gt;/</code>.</li>
+<li>It writes exactly one of two files:</li>
+</ul>
+<p>1️⃣ <strong><code>task.md</code></strong>: from the crew template (task, context with the real file paths, done when), when it is one change or the parts depend on each other.<br>2️⃣ <strong><code>TASKS.txt</code></strong>: from the fleet template, when the goal splits into 2 to 8 independent tasks, one self-contained <code>slug: what to do</code> per line, with no two tasks touching the same file.</p>
+<p><br></p>
+<ul>
+<li>👾 Each fleet line has to be self-contained, because each fleet agent sees only its own line.</li>
+<li>Then it pings me, shows the file, and asks: 🚀 launch it, ✏️ edit it first in <code>$EDITOR</code>, or 🛑 stop here (the planner stays open for questions).</li>
+</ul>
+<pre><code class="language-bash">
+herdr-tplan &quot;make the blog build faster and add tests for the RSS feed&quot;
+TPLAN_AGENT=codex herdr-tplan -f goal.md
 </code></pre>
 <p><br></p>
 <hr>
@@ -423,11 +577,775 @@ height = &quot;60%&quot;
 </code></pre>
 <p><br></p>
 <ul>
-<li><code>herdr config check</code> validates the file before you reload it, and it&#39;s honest about conflicts: bind something to a key that&#39;s already taken and it tells you which binding it kept and which one it disabled.</li>
+<li>My own prefix is <code>alt+space</code>, and everything else from Omarchy&#39;s config stays as it is.</li>
+<li>The rest of my additions: focus agents by their place in the sidebar, two rows per agent in the sidebar, sounds on, and worktrees in one folder:</li>
 </ul>
+<pre><code class="language-toml">
+[keys]
+focus_agent = &quot;prefix+alt+1..9&quot;
+
+[ui.sidebar.agents]
+rows = [[&quot;state_icon&quot;, &quot;agent&quot;, &quot;workspace&quot;], [&quot;terminal_title_stripped&quot;]]
+
+[ui.sound]
+enabled = true
+
+[worktrees]
+directory = &quot;~/.herdr/worktrees&quot;
+</code></pre>
+<p><br></p>
 <ul>
+<li>Reload with <code>prefix+q</code> or <code>herdr server reload-config</code>.</li>
+<li><code>herdr config check</code> validates the file before you reload it, and it&#39;s honest about conflicts: bind something to a key that&#39;s already taken and it tells you which binding it kept and which one it disabled.</li>
 <li>The full config, with every binding, is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/future-ai-org/omarchy_stuff/blob/main/stuff/herdr.md"><strong>the repo</strong></a>.</li>
 </ul>
+<p><br></p>
+<hr>
+<h2 id="install">🐑 Install</h2>
+<p><br></p>
+<pre><code class="language-bash">
+sudo pacman -S --needed jq fzf gum
+bash ~/src/SCIENCE/omarchy/scripts/herdr/install.sh
+herdr integration install claude
+herdr integration install codex
+herdr integration install pi
+herdr integration install opencode
+herdr integration status
+</code></pre>
+<p><br></p>
+<p>1️⃣ <strong>Dependencies</strong>: <code>jq</code>, <code>fzf</code>, and <code>gum</code> (Omarchy already ships them; this is just in case).<br>2️⃣ <strong>Scripts</strong>: <code>install.sh</code> links them into <code>~/.local/bin</code>, with no root and nothing else touched.<br>3️⃣ <strong>Hooks</strong>: the official integrations, so Herdr gets exact working, blocked, and done states instead of guessing from the screen.</p>
+<p><br></p>
+<ul>
+<li>Then merge the config above into <code>~/.config/herdr/config.toml</code> and reload.</li>
+</ul>
+<p><br></p>
+<hr>
+<h2 id="the-herdr-app">🐑 The Herdr App</h2>
+<p><br></p>
+<ul>
+<li>The scripts above drive the Herdr TUI.</li>
+<li>They don&#39;t run from a desktop app pane, which doesn&#39;t set <code>HERDR_ENV</code>, and the <code>herdr</code> CLI they call talks to the TUI&#39;s server anyway.</li>
+<li>To use them from the app, I run <code>herdr</code> in a free app pane, from inside the project folder, and then use <code>prefix+a</code> or the scripts inside it.</li>
+<li>The Herdr desktop app (<code>herdr-app</code>) is a different thing: it redraws its whole window from files in <code>~/.config/herdr-app/</code>.</li>
+<li>On every start, it writes an <code>AGENTS.md</code> there that explains all of those files, and it tells any agent to read <code>AGENTS.local.md</code> too.</li>
+<li>👾 So my rules for changing the window live in that local file, every agent gets the same ones, and my repos don&#39;t carry a 95 KB guide around:</li>
+</ul>
+<table>
+<thead><tr>
+<th>File</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><code>~/.config/herdr-app/AGENTS.local.md</code></td>
+<td>the shared rules: my setup, how to change things safely, taste and ideas, and a log every agent appends to (Herdr never overwrites it)</td>
+</tr>
+<tr>
+<td><code>~/.codex/AGENTS.md</code>, <code>~/.config/opencode/AGENTS.md</code>, <code>~/.pi/agent/AGENTS.md</code></td>
+<td>one line pointing each agent to <code>~/.config/herdr-app</code> when I ask for a change to the window</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<ul>
+<li>I also wrote two mods for the app.</li>
+<li>Both read local files only, through a small <code>scan.py</code> with a cache in <code>~/.cache/</code>: no network, and never <code>auth.json</code> or credentials.</li>
+</ul>
+<table>
+<thead><tr>
+<th>Mod</th>
+<th>What it does</th>
+</tr></thead>
+<tbody>
+<tr>
+<td><strong>usage-strip</strong></td>
+<td>a 24px bar at the bottom of the window with token use for Claude (current 5h block, today, and 7 days) and the last rate-limit reading for Codex, refreshed every 60 seconds</td>
+</tr>
+<tr>
+<td><strong>session-history</strong></td>
+<td>a <strong>History</strong> button beside <strong>Files</strong> and <strong>Changes</strong> that opens a panel of past Claude Code and Codex sessions, searchable, and resumes one in a new tab in its folder</td>
+</tr>
+</tbody>
+</table>
+<p><br></p>
+<aside class="blog-info" aria-label="JSONL and JSONL trees">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>JSONL and JSONL trees</p>
+<pre><code>
+{&quot;uuid&quot;:&quot;a1&quot;,&quot;parentUuid&quot;:null,&quot;type&quot;:&quot;user&quot;}
+{&quot;uuid&quot;:&quot;b2&quot;,&quot;parentUuid&quot;:&quot;a1&quot;,&quot;type&quot;:&quot;assistant&quot;}
+{&quot;uuid&quot;:&quot;c3&quot;,&quot;parentUuid&quot;:&quot;b2&quot;,&quot;type&quot;:&quot;user&quot;}
+{&quot;uuid&quot;:&quot;c4&quot;,&quot;parentUuid&quot;:&quot;b2&quot;,&quot;type&quot;:&quot;user&quot;}
+</code></pre>
+<p>1️⃣ <strong>JSONL</strong>: one JSON object per line, so a new record is one appended line and the file is never rewritten.<br>2️⃣ <strong>Crash-safe and streamable</strong>: a crash loses at most the last line, and <code>tail -f</code>, <code>grep</code>, <code>wc -l</code>, and <code>jq -c</code> work line by line on files of any size.<br>3️⃣ <strong>Tree</strong>: each line points to its parent (<code>uuid</code> and <code>parentUuid</code> in Claude Code), so the flat log holds a tree of conversations.<br>4️⃣ <strong>Branches</strong>: an edit, retry, or rewind appends new lines under an earlier parent (<code>c3</code> and <code>c4</code> above), and no branch is ever deleted.</p>
+<ul>
+<li>To show one conversation, index the lines by <code>uuid</code>, pick a leaf, and walk the parents back to the root.</li>
+<li>Reading the file top to bottom interleaves the branches, which is the usual surprise when parsing session logs.</li>
+</ul>
+</aside>
+<p><br></p>
+<ul>
+<li>Claude Code keeps no quota percentage locally, so the Claude numbers are estimates from <code>~/.claude/projects/**/*.jsonl</code>, marked with <code>~</code>.</li>
+<li>The Codex numbers are what the server last logged in <code>~/.codex/sessions</code>: % used, reset time, how old the reading is, and the plan.</li>
+<li>Session history resumes with <code>claude --resume &lt;id&gt;</code> or <code>codex --no-daemon resume &lt;id&gt;</code>, and it marks running Claude sessions so they aren&#39;t resumed twice.</li>
+<li>To install, copy both folders into <code>~/.config/herdr-app/mods/</code>, check them, and clone the <code>main</code> layout (never edit <code>main</code> itself):</li>
+</ul>
+<pre><code class="language-bash">
+cp -r herdr-app/mods/usage-strip herdr-app/mods/session-history ~/.config/herdr-app/mods/
+herdr-app check ~/.config/herdr-app/mods/usage-strip
+herdr-app check ~/.config/herdr-app/mods/session-history
+herdr-app do layout.clone &#39;{&quot;name&quot;:&quot;main&quot;,&quot;as&quot;:&quot;main-sessions&quot;}&#39;
+</code></pre>
+<p><br></p>
+<ul>
+<li>Then add the two blocks to the clone: the strip replaces the empty 8px <code>work-bottom</code> spacer in the work column, and the history panel is the last child of the <code>sheet</code> row:</li>
+</ul>
+<pre><code class="language-json">
+{ &quot;id&quot;: &quot;usage&quot;, &quot;type&quot;: &quot;block&quot;, &quot;content&quot;: { &quot;mod&quot;: &quot;usage-strip&quot; }, &quot;size&quot;: { &quot;px&quot;: 24 } }
+
+{ &quot;id&quot;: &quot;history&quot;, &quot;type&quot;: &quot;block&quot;, &quot;content&quot;: { &quot;mod&quot;: &quot;session-history&quot; },
+  &quot;size&quot;: { &quot;px&quot;: 360 }, &quot;min&quot;: 260, &quot;max&quot;: 640, &quot;hidden&quot;: true }
+</code></pre>
+<p><br></p>
+<ul>
+<li>And bind a key to the panel in <code>~/.config/herdr-app/keys.json</code>, under <code>global</code>:</li>
+</ul>
+<pre><code class="language-json">
+&quot;ctrl-shift-h&quot;: &quot;layout.toggle:history&quot;
+</code></pre>
+<p><br></p>
+<ul>
+<li>The mod code is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/future-ai-org/omarchy_stuff/tree/main/herdr-app/mods"><strong>the repo</strong></a>.</li>
+</ul>
+<p><br></p>
+<hr>
+<h2 id="the-scripts">🐑 The Scripts</h2>
+<p><br></p>
+<ul>
+<li>Here is the full code of every script, as it is in <a target="_blank" rel="noopener noreferrer" href="https://github.com/future-ai-org/omarchy_stuff/tree/main/scripts/herdr"><strong>the repo</strong></a>.</li>
+<li>They refuse to run outside Herdr (no <code>HERDR_ENV</code> or <code>HERDR_SOCKET_PATH</code>), the same rule as <code>herdr --skill</code>.</li>
+<li>No <code>--dangerously-*</code> flags anywhere: approvals stay on.</li>
+</ul>
+<p><br></p>
+<ul>
+<li><code>lib.sh</code>: shared helpers, sourced by every other script and never run on its own (<code>start</code>, <code>turn</code>, <code>split</code>, <code>new_tab</code>, and <code>ignore_locally</code> live here).</li>
+</ul>
+<pre><code class="language-bash">
+# shellcheck shell=bash
+# lib.sh: shared helpers for the herdr-* scripts. Sourced, never run.
+#
+# Every script works from two places:
+#   - a normal herdr pane (HERDR_ENV=1, HERDR_PANE_ID is the calling pane)
+#   - a [[keys.command]] popup (HERDR_ACTIVE_PANE_ID / HERDR_ACTIVE_PANE_CWD point at the pane under it)
+
+set -euo pipefail
+
+die()  { printf &#39;\033[31m✗ %s\033[0m\n&#39; &quot;$*&quot; &gt;&amp;2; exit 1; }
+say()  { printf &#39;\033[35m▸\033[0m %s\n&#39; &quot;$*&quot; &gt;&amp;2; }
+ok()   { printf &#39;\033[32m✓\033[0m %s\n&#39; &quot;$*&quot; &gt;&amp;2; }
+
+need() { for c in &quot;$@&quot;; do command -v &quot;$c&quot; &gt;/dev/null || die &quot;missing: $c&quot;; done; }
+need herdr jq
+
+# Refuse to drive a herdr session from outside it (same rule as `herdr --skill`).
+if [[ &quot;${HERDR_ENV:-}&quot; != 1 &amp;&amp; -z &quot;${HERDR_SOCKET_PATH:-}&quot; ]]; then
+  die &quot;not inside herdr: run me from a herdr pane or a herdr key binding&quot;
+fi
+
+# The pane we act next to, and its directory.
+ANCHOR=&quot;${HERDR_ACTIVE_PANE_ID:-${HERDR_PANE_ID:-}}&quot;
+HERE=&quot;${HERDR_ACTIVE_PANE_CWD:-$PWD}&quot;
+
+# Agent kinds I actually have installed, in order of preference.
+installed_kinds() {
+  local k
+  for k in claude codex pi opencode gemini copilot; do
+    command -v &quot;$k&quot; &gt;/dev/null &amp;&amp; printf &#39;%s\n&#39; &quot;$k&quot;
+  done
+  return 0
+}
+
+# Short random id, so names from two runs never collide (agent names: [a-z][a-z0-9_-]{0,31}).
+short_id() { printf &#39;%04x&#39; &quot;$(( (RANDOM &lt;&lt; 15 | RANDOM) % 65536 ))&quot;; }
+
+# Turn free text into a branch/agent-safe slug.
+slugify() {
+  printf &#39;%s&#39; &quot;$1&quot; | tr &#39;[:upper:]&#39; &#39;[:lower:]&#39; | tr -cs &#39;a-z0-9&#39; &#39;-&#39; | sed &#39;s/^-*//; s/-*$//&#39; | cut -c1-24
+}
+
+# herdr returns JSON on stdout; errors are JSON on stderr with exit 1.
+h() { herdr &quot;$@&quot;; }
+
+# split &lt;pane&gt; &lt;right|down&gt; &lt;cwd&gt; -&gt; prints the new pane id
+split() {
+  h pane split &quot;$1&quot; --direction &quot;$2&quot; --cwd &quot;$3&quot; --no-focus | jq -r &#39;.result.pane.pane_id&#39;
+}
+
+# new_tab &lt;label&gt; &lt;cwd&gt; -&gt; prints the root pane id of a new, focused tab
+new_tab() {
+  h tab create --cwd &quot;$2&quot; --label &quot;$1&quot; --focus | jq -r &#39;.result.root_pane.pane_id&#39;
+}
+
+# start &lt;name&gt; &lt;kind&gt; &lt;pane&gt; [agent args...]: start an agent and wait until it takes input
+start() {
+  local name=$1 kind=$2 pane=$3; shift 3
+  say &quot;starting $kind as &#39;$name&#39; in $pane&quot;
+  if ! h agent start &quot;$name&quot; --kind &quot;$kind&quot; --pane &quot;$pane&quot; --timeout 60000 -- &quot;$@&quot; &gt;/dev/null; then
+    # agent_not_ready: usually a trust/login dialog on first run. Hand it to me and wait.
+    h notification show &quot;🙋 $name needs you to start&quot; --body &quot;answer its startup dialog&quot; --sound request &gt;/dev/null || true
+    h agent wait &quot;$name&quot; --until idle --until done &gt;/dev/null
+  fi
+}
+
+# turn &lt;name&gt; &lt;prompt&gt;: one full agent turn. If the agent stops at an approval or question,
+# ping me and keep waiting until it is idle/done again, then return.
+turn() {
+  local name=$1 prompt=$2 status
+  h agent prompt &quot;$name&quot; &quot;$prompt&quot; --wait --timeout &quot;${TURN_TIMEOUT_MS:-2700000}&quot; &gt;/dev/null || true
+  while :; do
+    status=$(h agent get &quot;$name&quot; | jq -r &#39;.result.agent.agent_status&#39;)
+    case $status in
+      idle|done) return 0 ;;
+      blocked)
+        h notification show &quot;🙋 $name is waiting for you&quot; --body &quot;approval or question in its pane&quot; --sound request &gt;/dev/null || true
+        h agent wait &quot;$name&quot; --until idle --until done --until working &gt;/dev/null || true ;;
+      *) h agent wait &quot;$name&quot; &gt;/dev/null || true ;;
+    esac
+  done
+}
+
+# Keep the handoff folder out of git without touching tracked files.
+ignore_locally() {
+  local dir=$1 exclude
+  exclude=$(git -C &quot;$HERE&quot; rev-parse --git-path info/exclude 2&gt;/dev/null) || return 0
+  [[ $exclude = /* ]] || exclude=&quot;$HERE/$exclude&quot;
+  grep -qxF &quot;$dir/&quot; &quot;$exclude&quot; 2&gt;/dev/null || printf &#39;%s/\n&#39; &quot;$dir&quot; &gt;&gt;&quot;$exclude&quot;
+}
+
+notify() { h notification show &quot;$1&quot; --body &quot;${2:-}&quot; --sound &quot;${3:-done}&quot; &gt;/dev/null || true; }
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-hub</code>: the gum menu behind <code>prefix+a</code>.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-hub: one key (prefix+a) for the whole multi-agent setup: a gum menu in a herdr popup.
+# Quick things run right here; long ones (crew, council, fleet) get their own conductor pane
+# below the pane I was in, so the popup closes and I can watch them work.
+#
+# Usage: herdr-hub      (bound to a popup in config.toml)
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+need gum
+bin=$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)
+
+# Run a long command in a new pane under the current one, in the same directory.
+conduct() {
+  local pane
+  pane=$(split &quot;$ANCHOR&quot; down &quot;$HERE&quot;)
+  h pane rename &quot;$pane&quot; &quot;🎼 conductor&quot; &gt;/dev/null || true
+  h pane run &quot;$pane&quot; &quot;$(printf &#39;%q &#39; &quot;$@&quot;)&quot; &gt;/dev/null
+}
+
+# Ask for multi-line text and save it to a file the scripts read (no quoting games).
+# An optional template from templates/ pre-fills the editor; sending it unchanged cancels.
+ask_file() {
+  local f value=&quot;&quot;
+  [[ -n ${3:-} &amp;&amp; -f $bin/templates/$3 ]] &amp;&amp; value=$(&lt;&quot;$bin/templates/$3&quot;)
+  f=$(mktemp --suffix .md &quot;${TMPDIR:-/tmp}/herdr-XXXX&quot;)
+  gum write --width 80 --height 14 --header &quot;$1&quot; --placeholder &quot;$2 (ctrl+d to send, esc to cancel)&quot; \
+    --value &quot;$value&quot; &gt;&quot;$f&quot; || exit 0
+  [[ -s $f &amp;&amp; $(&lt;&quot;$f&quot;) != &quot;$value&quot; ]] || exit 0
+  printf &#39;%s&#39; &quot;$f&quot;
+}
+
+pick=$(gum choose --header &quot;🐑 herdr · $(basename &quot;$HERE&quot;)&quot; \
+  &quot;🔀  jump to an agent&quot; \
+  &quot;🤖  agent beside me&quot; \
+  &quot;🔍  review my diff (second opinion)&quot; \
+  &quot;📝  tplan: plan a goal into crew or fleet tasks&quot; \
+  &quot;🧭  crew: plan → build → review&quot; \
+  &quot;🏛️  council: ask every agent, a judge decides&quot; \
+  &quot;🌳  fleet: one worktree per task&quot;) || exit 0
+
+case $pick in
+  *jump*)    exec &quot;$bin/herdr-switch&quot; ;;
+  *beside*)  kind=$(installed_kinds | gum choose --header &quot;which agent?&quot;) || exit 0
+             exec &quot;$bin/herdr-agent&quot; &quot;$kind&quot; ;;
+  *review*)  exec &quot;$bin/herdr-review&quot; ;;
+  *tplan*)   f=$(ask_file &quot;📝 tplan goal&quot; &quot;what do you want done? the planner splits it&quot;)
+             conduct &quot;$bin/herdr-tplan&quot; -f &quot;$f&quot; ;;
+  *crew*)    f=$(ask_file &quot;🧭 crew task&quot; &quot;what should the crew build?&quot; task.md)
+             conduct &quot;$bin/herdr-crew&quot; -f &quot;$f&quot; ;;
+  *council*) f=$(ask_file &quot;🏛️ council question&quot; &quot;what should the council answer?&quot; question.md)
+             conduct &quot;$bin/herdr-council&quot; -f &quot;$f&quot; ;;
+  *fleet*)   f=$(ask_file &quot;🌳 fleet tasks&quot; &quot;one per line: slug: what to do&quot; TASKS.txt)
+             conduct &quot;$bin/herdr-fleet&quot; -f &quot;$f&quot; --watch ;;
+esac
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-switch</code>: the fzf attention queue behind <code>prefix+j</code>.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-switch: an attention queue of every agent in the session, in fzf.
+# Blocked agents first, then done, working, idle. The preview shows the agent&#39;s screen.
+#   enter   jump to it
+#   ctrl-p  send it a prompt (asks with gum)
+#   ctrl-r  refresh the list
+#
+# Usage: herdr-switch      (bound to a popup in config.toml)
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+need fzf
+
+list() {
+  herdr agent list | jq -r &#39;
+    def rank: {&quot;blocked&quot;:0,&quot;done&quot;:1,&quot;working&quot;:2,&quot;unknown&quot;:3,&quot;idle&quot;:4}[.agent_status] // 5;
+    def icon: {&quot;blocked&quot;:&quot;🙋&quot;,&quot;done&quot;:&quot;✅&quot;,&quot;working&quot;:&quot;⚙️&quot;,&quot;idle&quot;:&quot;💤&quot;,&quot;unknown&quot;:&quot;❔&quot;}[.agent_status] // &quot;·&quot;;
+    .result.agents | sort_by(rank) | .[]
+    | [(.name // .pane_id), icon, .agent_status, (.agent // &quot;?&quot;), .pane_id,
+       ((.title // .terminal_title_stripped // &quot;&quot;) | .[0:50])] | @tsv&#39; \
+  | column -t -s $&#39;\t&#39;
+}
+export -f list
+
+choice=$(list | SHELL=$BASH fzf --reverse --no-sort --header &#39;enter: jump · ctrl-p: prompt · ctrl-r: refresh&#39; \
+  --prompt &#39;🐑 agents › &#39; \
+  --preview &#39;herdr agent read {1} --source recent-unwrapped --lines 60 | jq -r .result.read.text | tail -n &quot;$FZF_PREVIEW_LINES&quot;&#39; \
+  --preview-window &#39;right,60%&#39; \
+  --expect ctrl-p \
+  --bind &#39;ctrl-r:reload(list)&#39;) || exit 0
+
+key=$(sed -n 1p &lt;&lt;&lt;&quot;$choice&quot;)
+target=$(sed -n 2p &lt;&lt;&lt;&quot;$choice&quot; | awk &#39;{print $1}&#39;)
+[[ -n $target ]] || exit 0
+
+if [[ $key == ctrl-p ]]; then
+  need gum
+  text=$(gum write --placeholder &quot;prompt for $target (ctrl+d to send)&quot;) || exit 0
+  [[ -n $text ]] &amp;&amp; h agent prompt &quot;$target&quot; &quot;$text&quot; &gt;/dev/null
+else
+  h agent focus &quot;$target&quot; &gt;/dev/null
+fi
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-agent</code>: an agent beside the focused pane, split right when the pane is wide and down when it is tall.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-agent: start a coding agent in a split beside the focused pane, same directory.
+# Splits right when the pane is wide, down when it is tall. The agent gets a name
+# (claude, claude-2, ...) so scripts and other agents can target it.
+#
+# Usage: herdr-agent [kind] [name]      kind: claude (default), codex, pi, opencode, ...
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+
+kind=${1:-claude}
+[[ -n $ANCHOR ]] || die &quot;no pane to split&quot;
+
+name=${2:-}
+if [[ -z $name ]]; then
+  taken=$(h agent list | jq -r &#39;.result.agents[].name // empty&#39;)
+  name=$kind n=1
+  while grep -qx &quot;$name&quot; &lt;&lt;&lt;&quot;$taken&quot;; do n=$((n + 1)); name=&quot;$kind-$n&quot;; done
+fi
+
+# Terminal cells are ~2x taller than wide: split right when the pane is &quot;landscape&quot;.
+read -r w hgt &lt; &lt;(h pane layout --pane &quot;$ANCHOR&quot; \
+  | jq -r --arg p &quot;$ANCHOR&quot; &#39;.result.layout.panes[] | select(.pane_id == $p) | &quot;\(.rect.width) \(.rect.height)&quot;&#39;)
+dir=down
+(( ${w:-0} &gt; 2 * ${hgt:-0} )) &amp;&amp; dir=right
+
+pane=$(split &quot;$ANCHOR&quot; &quot;$dir&quot; &quot;$HERE&quot;)
+start &quot;$name&quot; &quot;$kind&quot; &quot;$pane&quot;
+ok &quot;$name ($kind) is up in $pane&quot;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-review</code>: a second opinion on the uncommitted diff, from Codex by default.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-review: a second-opinion reviewer beside me, on the current uncommitted diff.
+# Uses a different model family from the one that probably wrote the code (codex by default).
+#
+# Usage: herdr-review [kind]
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+
+kind=${1:-codex}
+git -C &quot;$HERE&quot; rev-parse --git-dir &gt;/dev/null 2&gt;&amp;1 || die &quot;$HERE is not a git repo&quot;
+[[ -n $(git -C &quot;$HERE&quot; status --porcelain) ]] || die &quot;nothing to review: the tree is clean&quot;
+
+name=&quot;review-$(short_id)&quot;
+pane=$(split &quot;$ANCHOR&quot; right &quot;$HERE&quot;)
+start &quot;$name&quot; &quot;$kind&quot; &quot;$pane&quot;
+h agent prompt &quot;$name&quot; &quot;Review the uncommitted changes in this repo (git diff HEAD, plus untracked files). \
+Do not edit anything. Report only actionable findings, most severe first: file:line, what breaks, and a concrete \
+failure scenario. Say plainly if you find nothing worth fixing.&quot; &gt;/dev/null
+ok &quot;$name is reviewing in $pane&quot;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-tplan</code>: the task planner.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-tplan: turn a rough goal into tasks, then hand them to a crew or a fleet.
+# A planner agent beside me reads the goal and the code, decides whether it is one change
+# (a crew task.md) or several independent ones (a fleet TASKS.txt, one &quot;slug: task&quot; per line),
+# and writes exactly one of the two from the templates in templates/. Then I pick: launch,
+# edit it first, or stop. It writes nothing but .tplan/&lt;id&gt;/, which stays out of git.
+#
+# Usage: herdr-tplan &quot;goal&quot;
+#        herdr-tplan -f goal.md
+# Env:   TPLAN_AGENT=claude
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+bin=$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)
+templates=&quot;$bin/templates&quot;
+
+if [[ ${1:-} == -f ]]; then goal=$(&lt;&quot;${2:?usage: herdr-tplan -f FILE}&quot;); else goal=${1:-}; fi
+[[ -n $goal ]] || die &#39;usage: herdr-tplan &quot;goal&quot; | herdr-tplan -f FILE&#39;
+[[ -n $ANCHOR ]] || die &quot;no pane to split&quot;
+
+kind=${TPLAN_AGENT:-claude}
+id=$(short_id)
+dir=&quot;$HERE/.tplan/$id&quot; rel=&quot;.tplan/$id&quot;
+mkdir -p &quot;$dir&quot;
+ignore_locally .tplan
+printf &#39;%s\n&#39; &quot;$goal&quot; &gt;&quot;$dir/goal.md&quot;
+cp &quot;$templates/task.md&quot; &quot;$dir/task.template.md&quot;
+cp &quot;$templates/TASKS.txt&quot; &quot;$dir/TASKS.template.txt&quot;
+say &quot;tplan $id in $HERE (handoff: $rel/)&quot;
+
+name=&quot;tplan-$id&quot;
+pane=$(split &quot;$ANCHOR&quot; right &quot;$HERE&quot;)
+start &quot;$name&quot; &quot;$kind&quot; &quot;$pane&quot;
+
+say &quot;planning…&quot;
+turn &quot;$name&quot; &quot;You are the TASK PLANNER. Read $rel/goal.md, then explore this repo enough to split the goal well. \
+Do not edit any file outside $rel/. Decide: is it ONE change that has to be right (crew) or SEVERAL independent \
+changes that touch different files (fleet)? Then write exactly one file: \
+for a crew, $rel/task.md following $rel/task.template.md (task, context with the real file paths, done when); \
+for a fleet, $rel/TASKS.txt following $rel/TASKS.template.txt: one &#39;slug: what to do&#39; per line, lowercase slugs, \
+each task self-contained (its agent sees only that line), no two tasks touching the same file, 2 to 8 tasks. \
+If the parts depend on each other, choose the crew. Reply with one line: crew or fleet, and why.&quot;
+
+if [[ -s $dir/TASKS.txt ]] &amp;&amp; grep -qv &#39;^\s*\(#\|$\)&#39; &quot;$dir/TASKS.txt&quot;; then
+  mode=fleet file=&quot;$dir/TASKS.txt&quot;
+elif [[ -s $dir/task.md ]]; then
+  mode=crew file=&quot;$dir/task.md&quot;
+else
+  die &quot;the planner wrote neither $rel/task.md nor $rel/TASKS.txt&quot;
+fi
+ok &quot;planned as a $mode: ${file#&quot;$HERE&quot;/}&quot;
+notify &quot;📝 tplan $id: $mode ready&quot; &quot;${file#&quot;$HERE&quot;/}&quot;
+
+while :; do
+  command -v glow &gt;/dev/null &amp;&amp; glow &quot;$file&quot; || cat &quot;$file&quot;
+  if ! command -v gum &gt;/dev/null; then
+    say &quot;launch it with: herdr-$mode -f ${file#&quot;$HERE&quot;/}$([[ $mode == fleet ]] &amp;&amp; printf &#39; --watch&#39;)&quot;
+    exit 0
+  fi
+  pick=$(gum choose --header &quot;📝 tplan $id: $mode&quot; &quot;🚀  launch the $mode&quot; &quot;✏️  edit it first&quot; &quot;🛑  stop here&quot;) || exit 0
+  case $pick in
+    *launch*) if [[ $mode == crew ]]; then exec &quot;$bin/herdr-crew&quot; -f &quot;$file&quot;
+              else exec &quot;$bin/herdr-fleet&quot; -f &quot;$file&quot; --watch; fi ;;
+    *edit*)   &quot;${EDITOR:-nvim}&quot; &quot;$file&quot; ;;
+    *)        say &quot;kept: ${file#&quot;$HERE&quot;/} (the planner $name is still open for questions)&quot;; exit 0 ;;
+  esac
+done
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-crew</code>: planner, builder, and reviewer.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-crew: one task, three agents, one tab: a planner, a builder and a reviewer that loop
+# until the reviewer approves (or the rounds run out). They hand work to each other through
+# files in .crew/&lt;id&gt;/ (plan.md, build-N.md, review-N.md), never by reading each other&#39;s screens.
+#
+#   ┌──────────────┬──────────────┐
+#   │              │ builder      │
+#   │ planner      ├──────────────┤
+#   │              │ reviewer     │
+#   └──────────────┴──────────────┘
+#
+# The script itself is the conductor: run it in a pane and watch it log, or let the
+# herdr-hub key binding open a conductor pane for you. Approvals stay ON: when an agent
+# stops for a permission or a question, herdr pings me and the crew waits.
+#
+# Usage: herdr-crew &quot;task description&quot;
+#        herdr-crew -f task.md
+# Env:   CREW_PLANNER=claude CREW_BUILDER=codex CREW_REVIEWER=claude CREW_ROUNDS=3
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+
+if [[ ${1:-} == -f ]]; then task=$(&lt;&quot;${2:?usage: herdr-crew -f FILE}&quot;); else task=${1:-}; fi
+[[ -n $task ]] || die &#39;usage: herdr-crew &quot;task&quot; | herdr-crew -f FILE&#39;
+
+planner_kind=${CREW_PLANNER:-claude}
+builder_kind=${CREW_BUILDER:-codex}
+reviewer_kind=${CREW_REVIEWER:-claude}
+rounds=${CREW_ROUNDS:-3}
+
+id=$(short_id)
+crew=&quot;$HERE/.crew/$id&quot;
+mkdir -p &quot;$crew&quot;
+ignore_locally .crew
+printf &#39;%s\n&#39; &quot;$task&quot; &gt;&quot;$crew/task.md&quot;
+say &quot;crew $id in $HERE (handoff: .crew/$id/)&quot;
+
+# Layout: a new tab, planner on the left, builder and reviewer stacked on the right.
+plan_pane=$(new_tab &quot;crew:$id&quot; &quot;$HERE&quot;)
+build_pane=$(split &quot;$plan_pane&quot; right &quot;$HERE&quot;)
+review_pane=$(split &quot;$build_pane&quot; down &quot;$HERE&quot;)
+
+P=&quot;plan-$id&quot; B=&quot;build-$id&quot; R=&quot;review-$id&quot;
+start &quot;$P&quot; &quot;$planner_kind&quot; &quot;$plan_pane&quot;
+start &quot;$B&quot; &quot;$builder_kind&quot; &quot;$build_pane&quot;
+start &quot;$R&quot; &quot;$reviewer_kind&quot; &quot;$review_pane&quot;
+
+rel=&quot;.crew/$id&quot;
+
+# 1. Plan
+say &quot;planning…&quot;
+turn &quot;$P&quot; &quot;You are the PLANNER in a three-agent crew (planner, builder, reviewer). Read $rel/task.md. \
+Explore the code you need, but do not edit any file except $rel/plan.md. Write a short, concrete plan there: \
+the goal, the files to change, numbered steps, how to verify (exact test or run commands), and risks. \
+The builder will follow it literally, so be specific. Reply with one line when the file is written.&quot;
+[[ -s $crew/plan.md ]] || die &quot;planner finished without writing $rel/plan.md&quot;
+ok &quot;plan ready: $rel/plan.md&quot;
+
+# 2. Build → review, until approved
+round=1
+feedback=&quot;&quot;
+while (( round &lt;= rounds )); do
+  say &quot;round $round: building…&quot;
+  turn &quot;$B&quot; &quot;You are the BUILDER in a three-agent crew. Implement $rel/plan.md in this repo.$feedback \
+Run the verification commands from the plan. Do not commit. When done, write $rel/build-$round.md: what you \
+changed (files), what you ran and its result, anything you could not do. Reply with one line when it is written.&quot;
+  [[ -s $crew/build-$round.md ]] || die &quot;builder finished without writing $rel/build-$round.md&quot;
+
+  say &quot;round $round: reviewing…&quot;
+  turn &quot;$R&quot; &quot;You are the REVIEWER in a three-agent crew. Compare the uncommitted changes (git diff, plus \
+untracked files) against $rel/task.md and $rel/plan.md, and read $rel/build-$round.md. Do not edit code. \
+Run the tests if that helps you judge. Write $rel/review-$round.md whose FIRST line is exactly \
+&#39;VERDICT: APPROVE&#39; or &#39;VERDICT: CHANGES&#39;, followed by actionable findings only (file:line, what is wrong, \
+what to do), most severe first. Approve when the task is done and nothing important is broken; style nits \
+alone are not a reason to block. Reply with one line when it is written.&quot;
+  review=&quot;$crew/review-$round.md&quot;
+  [[ -s $review ]] || die &quot;reviewer finished without writing $rel/review-$round.md&quot;
+
+  if head -n1 &quot;$review&quot; | grep -q &#39;VERDICT: APPROVE&#39;; then
+    ok &quot;approved in round $round&quot;
+    notify &quot;✅ crew $id: approved&quot; &quot;round $round · see $rel/review-$round.md&quot;
+    say &quot;the diff is waiting for you: git diff · commit when you are happy&quot;
+    exit 0
+  fi
+  say &quot;changes requested: $rel/review-$round.md&quot;
+  feedback=&quot; The reviewer sent round $round back: first read $rel/review-$round.md and fix every finding in it.&quot;
+  round=$((round + 1))
+done
+
+notify &quot;⚠️ crew $id: not approved after $rounds rounds&quot; &quot;last review: $rel/review-$rounds.md&quot; request
+die &quot;no approval after $rounds rounds; read $rel/review-$rounds.md and take it from here&quot;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-council</code>: every agent answers, and a judge decides.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-council: ask the same question to every agent I have installed, side by side in a new
+# tab, then let a judge read all the answers and write one verdict that keeps the disagreements.
+# Read-only by design: council members may read the code but not change it.
+#
+# Usage: herdr-council &quot;question&quot;
+#        herdr-council -f question.md
+# Env:   COUNCIL=&quot;claude codex pi&quot;   (default: every installed kind, up to 4)
+#        COUNCIL_JUDGE=claude
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+
+if [[ ${1:-} == -f ]]; then question=$(&lt;&quot;${2:?usage: herdr-council -f FILE}&quot;); else question=${1:-}; fi
+[[ -n $question ]] || die &#39;usage: herdr-council &quot;question&quot; | herdr-council -f FILE&#39;
+
+read -r -a kinds &lt;&lt;&lt;&quot;${COUNCIL:-$(installed_kinds | head -n4 | tr &#39;\n&#39; &#39; &#39;)}&quot;
+(( ${#kinds[@]} &gt;= 2 )) || die &quot;a council needs at least two agent kinds (have: ${kinds[*]:-none})&quot;
+judge_kind=${COUNCIL_JUDGE:-claude}
+
+id=$(short_id)
+dir=&quot;$HERE/.council/$id&quot; rel=&quot;.council/$id&quot;
+mkdir -p &quot;$dir&quot;
+ignore_locally .council
+printf &#39;%s\n&#39; &quot;$question&quot; &gt;&quot;$dir/question.md&quot;
+say &quot;council $id: ${kinds[*]} (judge: $judge_kind)&quot;
+
+# One column per member; the judge gets a strip along the bottom of the first column.
+panes=(&quot;$(new_tab &quot;council:$id&quot; &quot;$HERE&quot;)&quot;)
+for ((i = 1; i &lt; ${#kinds[@]}; i++)); do
+  panes+=(&quot;$(split &quot;${panes[i - 1]}&quot; right &quot;$HERE&quot;)&quot;)
+done
+judge_pane=$(split &quot;${panes[0]}&quot; down &quot;$HERE&quot;)
+
+names=()
+for i in &quot;${!kinds[@]}&quot;; do
+  names+=(&quot;${kinds[i]}-$id&quot;)
+  start &quot;${names[i]}&quot; &quot;${kinds[i]}&quot; &quot;${panes[i]}&quot;
+done
+
+# Everyone answers at once; each `turn` runs in the background and we wait for all of them.
+for i in &quot;${!kinds[@]}&quot;; do
+  turn &quot;${names[i]}&quot; &quot;Answer the question in $rel/question.md, about this repo. You may read files and run \
+read-only commands, but do not change anything. Think independently: other agents are answering too and you \
+will not see them. Write your answer to $rel/${kinds[i]}.md: a direct answer first, then your reasoning and the \
+evidence (files, lines, commands), then what would change your mind. Reply with one line when it is written.&quot; &amp;
+done
+wait
+for k in &quot;${kinds[@]}&quot;; do [[ -s $dir/$k.md ]] || say &quot;⚠ $k wrote no answer; the judge goes without it&quot;; done
+
+start &quot;judge-$id&quot; &quot;$judge_kind&quot; &quot;$judge_pane&quot;
+turn &quot;judge-$id&quot; &quot;You are the JUDGE of a council of coding agents. Read $rel/question.md and every other \
+.md file in $rel/ (one answer per agent, named after it). Verify the claims that matter against the code. \
+Write $rel/verdict.md: the best answer in a few lines; where the agents agree; where they disagree and who \
+is right, with evidence; anything all of them missed. Do not change any other file. Reply with one line when it is written.&quot;
+
+[[ -s $dir/verdict.md ]] || die &quot;the judge did not write $rel/verdict.md&quot;
+notify &quot;🏛️ council $id has a verdict&quot; &quot;$rel/verdict.md&quot;
+ok &quot;verdict: $rel/verdict.md&quot;
+command -v glow &gt;/dev/null &amp;&amp; glow &quot;$dir/verdict.md&quot; || cat &quot;$dir/verdict.md&quot;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-fleet</code>: one worktree per task.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-fleet: one task = one branch = one git worktree = one herdr workspace = one agent.
+# Starts them all, hands each its task and returns; the herdr sidebar shows who is working,
+# blocked or done. With --watch it stays and pings me as each one finishes.
+#
+# Tasks are &quot;slug: what to do&quot; (or just &quot;slug&quot;), one per argument or one per line in a file.
+#
+# Usage: herdr-fleet &quot;auth-tests: add tests for the login flow&quot; &quot;api-docs: document /v2&quot;
+#        herdr-fleet -f TASKS.txt [--watch]
+# Env:   FLEET_AGENT=claude  FLEET_BASE=main
+source &quot;$(dirname &quot;$(readlink -f &quot;$0&quot;)&quot;)/lib.sh&quot;
+
+watch=0 tasks=()
+while (( $# )); do
+  case $1 in
+    -f) mapfile -t -O &quot;${#tasks[@]}&quot; tasks &lt; &lt;(grep -v &#39;^\s*\(#\|$\)&#39; &quot;${2:?usage: -f FILE}&quot;); shift 2 ;;
+    --watch) watch=1; shift ;;
+    *) tasks+=(&quot;$1&quot;); shift ;;
+  esac
+done
+(( ${#tasks[@]} )) || die &#39;usage: herdr-fleet &quot;slug: task&quot; ... | herdr-fleet -f FILE [--watch]&#39;
+git -C &quot;$HERE&quot; rev-parse --git-dir &gt;/dev/null 2&gt;&amp;1 || die &quot;$HERE is not a git repo&quot;
+
+kind=${FLEET_AGENT:-claude}
+started=()
+for line in &quot;${tasks[@]}&quot;; do
+  slug=$(slugify &quot;${line%%:*}&quot;)
+  what=${line#*:}; [[ $what == &quot;$line&quot; ]] &amp;&amp; what=$slug
+  what=${what# }
+  [[ $slug =~ ^[a-z] ]] || slug=&quot;t-$slug&quot;
+
+  say &quot;worktree agent/$slug&quot;
+  args=(worktree create --cwd &quot;$HERE&quot; --branch &quot;agent/$slug&quot; --label &quot;$slug&quot; --no-focus)
+  [[ -n ${FLEET_BASE:-} ]] &amp;&amp; args+=(--base &quot;$FLEET_BASE&quot;)
+  pane=$(h &quot;${args[@]}&quot; | jq -r &#39;.result.root_pane.pane_id&#39;)
+
+  start &quot;$slug&quot; &quot;$kind&quot; &quot;$pane&quot;
+  prompt=&quot;Your task, on branch agent/$slug in this worktree: $what. \
+Work only in this worktree. Run the relevant tests. When you are done, commit on this branch with a short \
+conventional message and reply with a 3-line summary: what changed, how you verified it, what is left.&quot;
+  if (( watch )); then
+    ( turn &quot;$slug&quot; &quot;$prompt&quot;; notify &quot;🌳 $slug is done&quot; &quot;branch agent/$slug&quot; ) &amp;
+  else
+    h agent prompt &quot;$slug&quot; &quot;$prompt&quot; &gt;/dev/null
+  fi
+  started+=(&quot;$slug&quot;)
+done
+ok &quot;fleet up: ${started[*]}  (prefix+a to jump between them)&quot;
+
+if (( watch )); then
+  wait
+  notify &quot;🌳 fleet done&quot; &quot;${started[*]}&quot;
+fi
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>herdr-status</code>: the agent counts in the tab bar.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# herdr-status: one line for the herdr tab bar: how many agents are blocked / working / done.
+# Prints nothing when no agent is in those states (herdr then hides the entry).
+#
+# Usage: herdr-status      (a { type = &quot;command&quot; } entry in [ui] tab_bar_right)
+set -euo pipefail
+herdr agent list 2&gt;/dev/null | jq -r &#39;
+  .result.agents | group_by(.agent_status) | map({key: .[0].agent_status, value: length}) | from_entries
+  | [ (if .blocked then &quot;🙋 \(.blocked)&quot; else empty end),
+      (if .working then &quot;⚙️ \(.working)&quot; else empty end),
+      (if .done    then &quot;✅ \(.done)&quot;    else empty end) ]
+  | join(&quot;  &quot;)&#39;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>install.sh</code>: links every <code>herdr-*</code> script into <code>~/.local/bin</code>.</li>
+</ul>
+<pre><code class="language-bash">
+#!/usr/bin/env bash
+# install.sh: link the herdr-* scripts into ~/.local/bin (no root, nothing else is touched).
+# The config.toml additions and the agent integrations are manual steps: see stuff/herdr.md.
+#
+# Usage: bash scripts/herdr/install.sh
+set -euo pipefail
+src=$(cd &quot;$(dirname &quot;$0&quot;)&quot; &amp;&amp; pwd)
+mkdir -p &quot;$HOME/.local/bin&quot;
+for f in &quot;$src&quot;/herdr-*; do
+  ln -sfn &quot;$f&quot; &quot;$HOME/.local/bin/$(basename &quot;$f&quot;)&quot;
+  echo &quot;linked ~/.local/bin/$(basename &quot;$f&quot;)&quot;
+done
+for c in jq fzf gum; do command -v &quot;$c&quot; &gt;/dev/null || echo &quot;⚠ install $c: sudo pacman -S $c&quot;; done
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>templates/task.md</code>: the crew template.</li>
+</ul>
+<pre><code class="language-markdown">
+# Task
+&lt;!-- one change, in a sentence or two: what should be true when it is done --&gt;
+
+# Context
+&lt;!-- files, links, error messages, constraints the planner should know --&gt;
+
+# Done when
+&lt;!-- how to check it: a test that passes, a command that works, something I can see --&gt;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>templates/question.md</code>: the council template.</li>
+</ul>
+<pre><code class="language-markdown">
+# Question
+&lt;!-- one question about this repo --&gt;
+
+# What a good answer covers
+&lt;!-- the options to compare, the files to look at, what I will decide with it --&gt;
+</code></pre>
+<p><br></p>
+<ul>
+<li><code>templates/TASKS.txt</code>: the fleet template.</li>
+</ul>
+<pre><code>
+# One task per line: slug: what to do   (a bare slug is its own task)
+# Blank lines and # comments are skipped. Tasks must not touch the same files.
+# auth-tests: add tests for the login flow
+# api-docs: document the v2 endpoints
+</code></pre>
 <p><br></p>
 <hr>
 <h4 id="section">⬛️</h4></div>

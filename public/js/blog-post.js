@@ -194,6 +194,31 @@ function parsePsBlock(lines, start, label) {
   return { html, next: Math.min(i + 1, lines.length) };
 }
 
+/**
+ * An info box sits between a ":::info Title" line and a ":::" line. Its body is ordinary post markdown
+ * (bullets, code, emoji lists), rendered by markdownToHtml; a ":::" inside a code fence does not close it.
+ */
+const INFO_OPEN = /^:::info(?:\s+(.*))?$/;
+
+function parseInfoBlock(lines, start, title) {
+  const body = [];
+  let inCode = false;
+  let i = start + 1;
+  while (i < lines.length && (inCode || lines[i].trim() !== POEM_CLOSE)) {
+    if (lines[i].trim().startsWith("```")) inCode = !inCode;
+    body.push(lines[i]);
+    i += 1;
+  }
+  const label = title ? title.trim() : "Info";
+  const html = [
+    `<aside class="blog-info" aria-label="${escapeHtml(plainHeadingText(label))}">`,
+    `<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>${parseInline(label)}</p>`,
+    markdownToHtml(body.join("\n")),
+    "</aside>",
+  ];
+  return { html, next: Math.min(i + 1, lines.length) };
+}
+
 function markdownToHtml(markdown) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const out = [];
@@ -258,6 +283,14 @@ function markdownToHtml(markdown) {
       const ps = parsePsBlock(lines, i, label);
       out.push(...ps.html);
       i = ps.next;
+      continue;
+    }
+
+    const infoOpen = trimmed.match(INFO_OPEN);
+    if (infoOpen) {
+      const info = parseInfoBlock(lines, i, infoOpen[1]);
+      out.push(...info.html);
+      i = info.next;
       continue;
     }
 

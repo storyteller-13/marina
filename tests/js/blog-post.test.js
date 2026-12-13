@@ -526,3 +526,25 @@ test(":::ps renders the same P.S. markup as the blog list footer", () => {
     '<aside class="blog-ps" aria-label="P.S.">\n<p><span class="blog-ps-label">P.S.</span> one <strong>two</strong> three</p>\n</aside>',
   );
 });
+
+test(":::info renders a titled box whose body is regular markdown, and a ::: inside a code fence does not close it", () => {
+  require("../../public/js/blog-post.js");
+  const { markdownToHtml } = window.MarinaBlogPost;
+
+  const html = markdownToHtml([":::info What is **OSC**?", "- one `a`", "- two", "", "```sh", ":::", "```", ":::", "after"].join("\n"));
+  expect(html).toBe(
+    '<aside class="blog-info" aria-label="What is OSC?">\n' +
+      '<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>What is <strong>OSC</strong>?</p>\n' +
+      "<ul>\n<li>one <code>a</code></li>\n<li>two</li>\n</ul>\n" +
+      '<pre><code class="language-sh">\n:::\n</code></pre>\n' +
+      "</aside>\n<p>after</p>",
+  );
+
+  // Without a title the box is labelled "Info"; an unclosed box runs to the end of the post.
+  expect(markdownToHtml([":::info", "x"].join("\n"))).toBe(
+    '<aside class="blog-info" aria-label="Info">\n<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Info</p>\n<p>x</p>\n</aside>',
+  );
+
+  // A paragraph right above the box is not swallowed into it.
+  expect(markdownToHtml(["text", ":::info", "x", ":::"].join("\n"))).toContain('<p>text</p>\n<aside class="blog-info"');
+});

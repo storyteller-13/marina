@@ -190,7 +190,7 @@
 									<p id="post-date" class="blog-post-meta"><time datetime="2026-12-13">2026; 12; 13</time></p>
 									<h1 id="post-title" class="section-title">🏄‍♀️ REPORT → A Guide to Multi-Agent SWE Straight Outta SF</h1>
 									<p id="post-subtitle" class="blog-post-subtitle">Beginner to Advanced AI Scientists and Engineers | Today&#x27;s word: Together · Zusammen · 一緒 (いっしょ) · יַחַד</p>
-									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><h4 id="today-we-ll-look-through-my-swe-setup-here-in-san-francisco-with-many-agents-at-once-the-patterns-the-tools-what-breaks-and-what-a-sane-setup-looks-like-at-the-end-of-2026-then-we-ll-look-at-rex-i-m-also-a-big-fan-of-herdr-here-s-my-setup-the-new-terminal-and-multiplexer-from-superlogical-which-is-the-most-interesting-multiplayer-piece-i-ve-seen-this-year"><em>Today, we&#39;ll look through my SWE setup here in San Francisco, with <strong>many agents at once</strong>: the patterns, the tools, what breaks, and what a sane setup looks like at the end of 2026. Then we&#39;ll look at <strong><a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex">Rex</a></strong> (I&#39;m also a big fan of Herdr, <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_herding.html">here&#39;s my setup</a>), the new terminal and multiplexer from Superlogical, which is the most interesting multiplayer piece I&#39;ve seen this year.</em></h4>
+									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><h4 id="today-we-ll-look-through-my-swe-setup-here-in-san-francisco-with-many-agents-at-once-the-patterns-the-tools-what-breaks-and-what-a-sane-setup-looks-like-at-the-end-of-2026-then-we-ll-look-at-rex-the-new-terminal-and-multiplexer-from-superlogical-which-is-the-most-interesting-multiplayer-piece-i-ve-seen-this-year-i-m-also-a-big-fan-of-herdr-here-s-my-setup"><em>Today, we&#39;ll look through my SWE setup here in San Francisco, with <strong>many agents at once</strong>: the patterns, the tools, what breaks, and what a sane setup looks like at the end of 2026. Then we&#39;ll look at <strong><a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex">Rex</a></strong>, the new terminal and multiplexer from Superlogical, which is the most interesting multiplayer piece I&#39;ve seen this year (I&#39;m also a big fan of Herdr: <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_herding.html">here&#39;s my setup</a>).</em></h4>
 <p><br></p>
 <p>A year ago, &quot;using AI to code&quot; meant one chat, one agent, one diff. Today, it&#39;s three, five, ten terminals or cards, each with an agent working on its own branch, and a human in the middle reading diffs, answering questions and merging. The interesting engineering problem moved: it&#39;s no longer <em>&quot;can the model write this function?&quot;</em>, it&#39;s <em>&quot;how do I run a small team of agents without losing my mind, my context, or my main branch?&quot;</em></p>
 <p><br></p>
@@ -202,6 +202,7 @@
 <br><br>
 <nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-everyone-went-multi-agent-at-once">🪢 Why Everyone Went Multi-Agent at Once</a><ul><li><a href="#the-five-patterns">The five patterns</a></li></ul></li><li><a href="#the-toolbox">🪢 The Toolbox</a><ul><li><a href="#claude-code">Claude Code</a></li><li><a href="#codex">Codex</a></li><li><a href="#grok-build">Grok Build</a></li><li><a href="#conductor">Conductor</a></li><li><a href="#agent-team-startups">Agent Team Startups</a></li><li><a href="#openai-symphony">OpenAI Symphony</a></li><li><a href="#ramp-inspect">Ramp Inspect</a></li><li><a href="#factory-missions">Factory Missions</a></li><li><a href="#gas-town">Gas Town</a></li><li><a href="#or-just-shell">Or... just shell</a></li></ul></li><li><a href="#rex">🪢 Rex</a><ul><li><a href="#features">Features</a></li><li><a href="#the-primitives">The Primitives</a></li><li><a href="#lua">Lua</a></li></ul></li><li><a href="#my-rex-config">🪢 My Rex Config</a><ul><li><a href="#config-rex-init-lua">~/.config/rex/init.lua</a></li><li><a href="#how-the-pieces-work">How the pieces work</a></li><li><a href="#the-watcher">The watcher</a></li><li><a href="#installing-it-on-omarchy">Installing it on Omarchy</a></li></ul></li><li><a href="#what-i-d-tell-a-friend-starting-tomorrow">🪢 What I&#39;d Tell a Friend Starting Tomorrow</a></li><li><a href="#open-questions">🪢 Open Questions</a></li></ul></nav>
 <br><br>
+<p><br></p>
 <aside class="blog-ps" aria-label="P.S.">
 <p><span class="blog-ps-label">P.S.</span> Tools in this space change every week (one of them changed its <em>name</em> two weeks ago). Everything below was checked against the vendors&#39; own docs and announcements in December 2026.</p>
 </aside>
@@ -210,7 +211,8 @@
 <h1 id="multi-agent-engineering-tl-dr">🪢 Multi-Agent Engineering TL;DR</h1>
 <p><br></p>
 <h4 id="the-unit-of-work-is-now-a-task-not-a-file-one-task-gets-one-branch-one-isolated-checkout-a-git-worktree-or-a-cloud-sandbox-one-agent-and-one-label-you-can-point-at">✨ <em>The unit of work is now a task, not a file: one task gets one branch, one isolated checkout (a git worktree or a cloud sandbox), one agent, and one label you can point at.</em> ✨</h4>
-<h4 id="isolation-is-solved-the-bottleneck-is-human-attention-so-the-winning-setups-spend-their-effort-on-visibility-which-agent-is-working-waiting-or-done-verification-tests-and-reviewers-that-agents-run-themselves-and-durability-sessions-that-survive-a-closed-laptop">✨ <em>Isolation is solved; the bottleneck is human attention, so the winning setups spend their effort on visibility (which agent is working, waiting, or done), verification (tests and reviewers that agents run themselves), and durability (sessions that survive a closed laptop).</em> ✨</h4>
+<h4 id="isolation-is-solved-and-the-bottleneck-is-human-attention">✨ <em>Isolation is solved, and the bottleneck is human attention.</em> ✨</h4>
+<h4 id="the-winning-setups-spend-their-effort-on-visibility-which-agent-is-working-waiting-or-done-verification-tests-and-reviewers-that-agents-run-themselves-and-durability-sessions-that-survive-a-closed-laptop">✨ <em>The winning setups spend their effort on visibility (which agent is working, waiting, or done), verification (tests and reviewers that agents run themselves), and durability (sessions that survive a closed laptop).</em> ✨</h4>
 <h4 id="a-terminal-multiplexer-that-agents-can-script-like-rex-turns-that-into-plain-commands-run-wait-capture-send">✨ <em>A terminal multiplexer that agents can script, like Rex, turns that into plain commands: run, wait, capture, send.</em> ✨</h4>
 <p><br></p>
 <table>
@@ -233,7 +235,7 @@
 <tr>
 <td><strong>Desk</strong></td>
 <td>run and see many agents on one machine</td>
-<td><a target="_blank" rel="noopener noreferrer" href="https://www.conductor.build/docs">Conductor</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.ycombinator.com/companies/paradev">Paradev</a>, <a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/introducing-the-codex-app/">Codex app</a>, <a target="_blank" rel="noopener noreferrer" href="https://unite.ai/spacexsi-unifies-cursor-and-grok-build-around-a-new-agents-window">Grok Build&#39;s Agents Window</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex">Rex</a></td>
+<td><a target="_blank" rel="noopener noreferrer" href="https://www.conductor.build/docs">Conductor</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.ycombinator.com/companies/paradev">Paradev</a>, <a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/introducing-the-codex-app/">Codex app</a>, <a target="_blank" rel="noopener noreferrer" href="https://unite.ai/spacexsi-unifies-cursor-and-grok-build-around-a-new-agents-window">Grok Build&#39;s Agents Window</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex">Rex</a>, <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_herding.html">Herdr</a></td>
 </tr>
 <tr>
 <td><strong>Orchestration</strong></td>
@@ -263,11 +265,13 @@
 <hr>
 <h2 id="why-everyone-went-multi-agent-at-once">🪢 Why Everyone Went Multi-Agent at Once</h2>
 <p><br></p>
-<p>Three things happened in 2026:</p>
 <ul>
-<li>Once a single agent could reliably work for an hour (or a day) on a well-scoped task, the natural move was to start a second one instead of watching the first.</li>
-<li>Git worktrees went from a power-user trick to a built-in button in every serious tool: the <a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/introducing-the-codex-app/">Codex app</a> shipped with them, Claude Code got a <code>--worktree</code> flag, and every &quot;run agents in parallel&quot; startup is, underneath, a very nice UI around <code>git worktree add</code>.</li>
-<li>You can parallelize the work much faster than you can parallelize your attention and your ability to verify it (<a target="_blank" rel="noopener noreferrer" href="https://blog.codacy.com/does-your-engineering-team-have-a-parallelization-strategy-for-ai-coding-agents-2026">Codacy</a>). <a target="_blank" rel="noopener noreferrer" href="https://factory.ai/news/missions-architecture">Factory</a> designed its whole Missions product around exactly that constraint.</li>
+<li>Three things happened in 2026:</li>
+</ul>
+<p>1️⃣ Once a single agent could reliably work for an hour (or a day) on a well-scoped task, the natural move was to start a second one instead of watching the first.<br>2️⃣ Git worktrees went from a power-user trick to a built-in button in every serious tool: the <a target="_blank" rel="noopener noreferrer" href="https://openai.com/index/introducing-the-codex-app/">Codex app</a> shipped with them, Claude Code got a <code>--worktree</code> flag, and every &quot;run agents in parallel&quot; startup is, underneath, a very nice UI around <code>git worktree add</code>.<br>3️⃣ You can parallelize the work much faster than you can parallelize your attention and your ability to verify it (<a target="_blank" rel="noopener noreferrer" href="https://blog.codacy.com/does-your-engineering-team-have-a-parallelization-strategy-for-ai-coding-agents-2026">Codacy</a>).</p>
+<p><br></p>
+<ul>
+<li><a target="_blank" rel="noopener noreferrer" href="https://factory.ai/news/missions-architecture">Factory</a> designed its whole Missions product around exactly that constraint.</li>
 </ul>
 <p><br></p>
 <blockquote><p>💡 <em>Multi-agent engineering is mostly not about agents talking to each other. It&#39;s about one human supervising several independent workers well: having a fast, trustworthy way to check the results.</em></p></blockquote>
@@ -319,12 +323,28 @@
 </tbody>
 </table>
 <p><br></p>
+<aside class="blog-info" aria-label="Trunk-based vs GitFlow">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Trunk-based vs GitFlow</p>
+<ul>
+<li>Both answer one question: how long does code stay away from <code>main</code> before it&#39;s merged?</li>
+</ul>
+<p>1️⃣ <strong>GitFlow</strong> (Vincent Driessen, 2010): long-lived <code>main</code> and <code>develop</code>, plus <code>feature/*</code>, <code>release/*</code>, and <code>hotfix/*</code> branches. Good for planned, versioned releases, but long branches drift into merge hell.<br>2️⃣ <strong>Trunk-based</strong>: one long-lived <code>main</code>, branches that last hours, small PRs merged at least daily, and unfinished work behind feature flags. Tiny conflicts and easy rollbacks, but it needs strong CI and small tasks.</p>
+<ul>
+<li>GitHub Flow (branch, PR, CI, merge, deploy) is trunk-based with PRs, and it&#39;s what most teams actually use.</li>
+<li><strong>When to use which</strong>: trunk-based for services you deploy, and release branches for versioned artifacts like mobile apps, SDKs, and firmware.</li>
+<li>With many agents, trunk-based wins: one small task per short branch, and each agent starts from a fresh <code>main</code>.</li>
+<li>A merge queue tests each PR against <code>main</code> plus the PRs ahead of it, so parallel agents can&#39;t break <code>main</code> together.</li>
+</ul>
+</aside>
+<p><br></p>
 <hr>
 <h2 id="the-toolbox">🪢 The Toolbox</h2>
 <p><br></p>
 <h3 id="claude-code">Claude Code</h3>
 <p><br></p>
-<p>Claude Code gives you three distinct levels of &quot;more than one agent&quot;:</p>
+<ul>
+<li>Claude Code gives you three levels of &quot;more than one agent&quot;:</li>
+</ul>
 <ul>
 <li><strong>Subagents</strong> run <em>inside</em> one session. The lead agent hands a focused job (search the codebase, review this diff, research that API) to a helper with its own context window, and only the summary comes back. Great for keeping the main context clean; the helpers don&#39;t talk to each other.</li>
 <li><strong>Worktree sessions</strong> are fully separate Claude Code sessions, each in its own checkout. <code>claude --worktree &lt;name&gt;</code> (or <code>-w</code>) creates the worktree under <code>.claude/worktrees/&lt;name&gt;/</code> on its own branch and starts a session there, as described in this <a target="_blank" rel="noopener noreferrer" href="https://the-gigi.github.io/gigi-zone/posts/2026/04/cc-deep-dive-14-strength-in-numbers/">deep dive</a>.</li>
@@ -370,8 +390,8 @@ wait
 <h3 id="grok-build">Grok Build</h3>
 <p><br></p>
 <ul>
-<li>The <strong>Agents Window</strong> is built to manage dozens or hundreds of agents in parallel (<a target="_blank" rel="noopener noreferrer" href="https://winbuzzer.com/2026/12/01/cursor-becomes-grok-build-with-a-rebuilt-ai-coding-workspace-xcxwbn/">WinBuzzer</a>, <a target="_blank" rel="noopener noreferrer" href="https://unite.ai/spacexsi-unifies-cursor-and-grok-build-around-a-new-agents-window">Unite.AI</a>).</li>
-<li>The editor, cloud agents, and third-party models carried over.</li>
+<li>Cursor is now Grok Build, rebuilt around an <strong>Agents Window</strong> that manages dozens or hundreds of agents in parallel (<a target="_blank" rel="noopener noreferrer" href="https://winbuzzer.com/2026/12/01/cursor-becomes-grok-build-with-a-rebuilt-ai-coding-workspace-xcxwbn/">WinBuzzer</a>, <a target="_blank" rel="noopener noreferrer" href="https://unite.ai/spacexsi-unifies-cursor-and-grok-build-around-a-new-agents-window">Unite.AI</a>).</li>
+<li>The editor, cloud agents, and third-party models carried over from Cursor.</li>
 <li>Every incoming Linear ticket is automatically handed to an agent that drafts a fix (<a target="_blank" rel="noopener noreferrer" href="https://newsletter.pragmaticengineer.com/p/san-francisco-is-back">Gergely Orosz&#39;s visit</a>).</li>
 <li>A human decides whether to merge it.</li>
 </ul>
@@ -390,8 +410,8 @@ wait
 <h3 id="agent-team-startups">Agent Team Startups</h3>
 <p><br></p>
 <ul>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://www.ycombinator.com/companies/paradev">Paradev</a></strong> (formerly Superset): an open-source, terminal-first IDE for running fleets of coding agents in parallel, with agent management, PR review and remote workspaces built in. It rebranded and raised $11.5M in October.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://agentrelay.com">Agent Relay</a></strong>: shared messaging, session history and tool access (GitHub, Linear, Slack) so Claude Code, Codex, OpenCode and custom agents can work as a team.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://www.ycombinator.com/companies/paradev">Paradev</a></strong> (formerly Superset): an open-source, terminal-first IDE for running fleets of coding agents in parallel, with agent management, PR review, and remote workspaces built in. It rebranded and raised $11.5M in October.</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://agentrelay.com">Agent Relay</a></strong>: shared messaging, session history, and tool access (GitHub, Linear, Slack) so Claude Code, Codex, OpenCode, and custom agents can work as a team.</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://linzumi.com">Linzumi</a></strong>: a chat app your engineering team uses to direct dozens of coding agents.</li>
 </ul>
 <p><br></p>
@@ -436,11 +456,57 @@ wait
 <li>Every&#39;s <a target="_blank" rel="noopener noreferrer" href="https://every.to/context-window/inside-the-100-agent-software-factory">review</a> summarizes the lesson nicely: one pet you talk to, many cattle that do the work.</li>
 </ul>
 <p><br></p>
+<aside class="blog-info" aria-label="Where the project lives">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Where the project lives</p>
+<ul>
+<li>Agents have no memory, so the project&#39;s state lives in files and git, never in an agent&#39;s context.</li>
+<li>All of it is versioned in the repo, next to the code:</li>
+</ul>
+<pre><code>
+CLAUDE.md / AGENTS.md   how to work here: build, test, conventions
+docs/spec/              what and why: PRD + design doc
+docs/adr/               one decision per file
+docs/plan/PLAN.md       ordered milestones
+docs/plan/tasks.json    machine-readable tasks, with status
+docs/plan/PROGRESS.md   append-only handoff log
+scripts/verify.sh       one command: is the repo healthy?
+</code></pre>
+<p>1️⃣ <strong>PRD</strong>: the product requirements.<br>2️⃣ <strong>Design doc / RFC</strong>: how you&#39;ll build it.<br>3️⃣ <strong>ADR</strong> (Architecture Decision Record): one decision and its consequences, in a page.</p>
+</aside>
+<p><br></p>
+<aside class="blog-info" aria-label="Writing the spec and the plan">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Writing the spec and the plan</p>
+<p>1️⃣ <strong>Spec</strong>: problem and goals, non-goals, users and key flows, architecture, acceptance criteria, risks and open questions, alternatives, and rollout and testing.<br>2️⃣ <strong>Non-goals</strong>: the most underrated section, because agents expand scope.<br>3️⃣ <strong>Interfaces first</strong>: pin down the contracts, so agents can work in parallel safely.<br>4️⃣ <strong>Acceptance criteria</strong>: each one is a command (&quot;p95 &lt; 200ms on <code>bench/load.sh</code>&quot;, not &quot;fast&quot;).<br>5️⃣ <strong>Plan</strong>: vertical slices (thin end-to-end pieces, not layers), each task sized for one agent session, with an id, dependencies, owned files, a verify command, and a status.<br>6️⃣ <strong>Parallelism</strong>: tasks with no dependencies between them run at once, each in its own files so agents don&#39;t collide.</p>
+<ul>
+<li>If a criterion can&#39;t be checked automatically, an agent will eventually claim it&#39;s done when it isn&#39;t.</li>
+<li>The pattern: an initializer agent writes the feature list, the init script, and the progress file.</li>
+<li>Every later session reads the progress and the git log, takes <em>one</em> task, and leaves the repo committed with the notes updated.</li>
+</ul>
+</aside>
+<p><br></p>
 <h3 id="or-just-shell">Or... just shell</h3>
 <p><br></p>
 <blockquote><p><em><strong>&quot;<code>git worktree add</code> is king.&quot;</strong></em></p></blockquote>
 <p><br></p>
-<p>The most common setup: worktrees, a terminal multiplexer, and a few scripts.</p>
+<aside class="blog-info" aria-label="Git trees and worktrees">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Git trees and worktrees</p>
+<pre><code>
+commit ──► tree (root)
+             ├── blob  README.md
+             └── tree  src/
+                   └── blob  lib.rs
+</code></pre>
+<p>1️⃣ <strong>Commit</strong>: a snapshot of the whole project, plus who, when, why, and a pointer to its parent. Branches are just movable labels on commits.<br>2️⃣ <strong>Tree</strong>: a directory listing, where each name points to a <strong>blob</strong> (a file&#39;s bytes) or another tree (a subfolder).<br>3️⃣ Everything is named by the hash of its content, so a file that didn&#39;t change is shared between snapshots, not copied.<br>4️⃣ <strong>Worktree</strong>: an extra checkout folder of the same repo. Each folder has its own branch, and they all share one history and one object store.</p>
+<ul>
+<li>Peek inside: <code>git cat-file -p HEAD</code>, then <code>git ls-tree -r HEAD</code>.</li>
+<li>One agent per task: <code>git worktree add -b agent/foo ../app-foo</code>, then <code>git worktree list</code> and <code>git worktree remove ../app-foo</code>.</li>
+<li>No re-clone, no stash, and two agents never fight over the same files.</li>
+</ul>
+</aside>
+<p><br></p>
+<ul>
+<li>The most common setup: worktrees, a terminal multiplexer, and a few scripts.</li>
+</ul>
 <pre><code class="language-bash">
 # new-agent &lt;task&gt; [agent]: one task = one branch = one worktree = one session
 new-agent() {
@@ -456,21 +522,19 @@ new-agent() {
 <p><br></p>
 <ul>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex">Rex</a></strong> is a terminal and a multiplexer, from Superlogical, the new company co-founded by Mitchell Hashimoto (HashiCorp, Ghostty).</li>
-<li>It&#39;s built on libghostty, and the company describes it as the first step toward &quot;a multiplexer for all work&quot;.</li>
+<li>It&#39;s built on <a target="_blank" rel="noopener noreferrer" href="https://github.com/ghostty-org/ghostty">libghostty</a>, and the company describes it as the first step toward &quot;a multiplexer for all work&quot;.</li>
 <li>It opened to everyone on December 3 after a two-month public beta.</li>
 <li>It&#39;s free, it needs no account, and it collects no telemetry (<a target="_blank" rel="noopener noreferrer" href="https://emergent.sh/news/superlogical-opens-rex-terminal-coding-agents">announcement coverage</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/security/privacy">privacy docs</a>).</li>
-</ul>
-<ul>
 <li>The shape is the important part:</li>
 </ul>
-<p>1️⃣ <strong>A server</strong> (local or remote) owns your sessions. They keep running when you disconnect, and any device you open picks them up where they were. Native clients exist for macOS, iPhone, iPad, and Windows; servers run on Linux, FreeBSD, and Windows, and the Linux and Android clients are &quot;on the way&quot;.<br>2️⃣ Clients connect over <strong>SSH, Unix sockets, or Tailscale</strong> (built in), with a protocol designed for low latency.<br>3️⃣ Inside a session you have <strong>windows</strong> (tabs) and <strong>blocks</strong> (panes): a terminal is a block of flavor <code>com.superlogical.terminal.shell</code>.<br>4️⃣ 👾 <strong>Everything is scriptable</strong>: a CLI, Lua actions and scripts (<code>rex do</code>), an event stream, and open protocols so programs can talk to the terminal directly instead of being screen-scraped.</p>
+<p>1️⃣ <strong>A server</strong> (local or remote) owns your sessions. They keep running when you disconnect, and any device you open picks them up where they were. Native clients exist for macOS, iPhone, iPad, and Windows; servers run on Linux, FreeBSD, and Windows.<br>2️⃣ Clients connect over <strong>SSH, Unix sockets, or <a target="_blank" rel="noopener noreferrer" href="https://tailscale.com">Tailscale</a></strong> (built in), with a protocol designed for low latency.<br>3️⃣ Inside a session you have <strong>windows</strong> (tabs) and <strong>blocks</strong> (panes): a terminal is a block of flavor <code>com.superlogical.terminal.shell</code>.<br>4️⃣ 👾 <strong>Everything is scriptable</strong>: a CLI, Lua actions and scripts (<code>rex do</code>), an event stream, and open protocols so programs can talk to the terminal directly instead of being screen-scraped.</p>
 <p><br></p>
 <h3 id="features">Features</h3>
 <p><br></p>
-<p>1️⃣ <strong>Program status.</strong> Programs report whether they&#39;re <code>working</code>, <code>blocked</code> (waiting on you, with a kind like <code>permission</code> or <code>question</code>), <code>done</code> or <code>error</code>. Rex shows it on tabs and in the session picker, sorting sessions into <em>working</em>, <em>waiting on you</em> and <em>done</em>, and flags blocked agents. That&#39;s the attention problem, solved at the terminal layer. The <a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/build/program-status">Program Status Protocol</a> is just an escape sequence (<code>OSC 7501 ; state=blocked:kind=permission:... ST</code>), so any tool can speak it.</p>
-<p>2️⃣ <strong>Automatic restarts.</strong> Programs tell Rex the command that resumes them, and after a server update, crash or reboot, Rex brings them back. Which commands it&#39;s <em>allowed</em> to run is up to your <strong>resume rules</strong>, with built-in rules for Claude Code, Codex, Copilot, Crush, Gemini, OpenCode and Pi. (This is a security boundary, and the docs treat it like one.)</p>
-<p>3️⃣ <strong>Agents can drive the terminal.</strong> <code>rex skill setup</code> installs a skill into Claude Code, Codex, OpenCode and Pi (plus a session-start hook for Claude Code and Codex), so an agent knows it&#39;s in Rex, which session and terminal it&#39;s in (<code>REX_BLOCK</code>), and how to open tabs, split panes, type into another terminal and read its screen (<a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/automate/agent-skill">docs</a>). &quot;Run the tests beside you and fix whatever fails&quot; becomes a thing you can just say.</p>
-<p>4️⃣ <strong>Labels and plain verbs.</strong> Every block can have a label, and the CLI speaks in verbs: <code>run</code>, <code>wait</code>, <code>capture</code>, <code>send</code>, <code>events</code>. Agents start, watch and message other agents on any host with the same five commands you&#39;d use.</p>
+<p>1️⃣ <strong>Program status.</strong> Programs report whether they&#39;re <code>working</code>, <code>blocked</code> (waiting on you, with a kind like <code>permission</code> or <code>question</code>), <code>done</code>, or <code>error</code>. Rex shows it on tabs and in the session picker, sorting sessions into <em>working</em>, <em>waiting on you</em>, and <em>done</em>, and flags blocked agents. That&#39;s the attention problem, solved at the terminal layer. The <a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/build/program-status">Program Status Protocol</a> is just an escape sequence (<code>OSC 7501 ; state=blocked:kind=permission:... ST</code>), so any tool can speak it.</p>
+<p>2️⃣ <strong>Automatic restarts.</strong> Programs tell Rex the command that resumes them, and after a server update, crash or reboot, Rex brings them back. Which commands it&#39;s <em>allowed</em> to run is up to your <strong>resume rules</strong>, with built-in rules for Claude Code, Codex, Copilot, Crush, Gemini, OpenCode, and Pi. (This is a security boundary, and the docs treat it like one.)</p>
+<p>3️⃣ <strong>Agents can drive the terminal.</strong> <code>rex skill setup</code> installs a skill into Claude Code, Codex, OpenCode, and Pi (plus a session-start hook for Claude Code and Codex), so an agent knows it&#39;s in Rex, which session and terminal it&#39;s in (<code>REX_BLOCK</code>), and how to open tabs, split panes, type into another terminal, and read its screen (<a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/automate/agent-skill">docs</a>). &quot;Run the tests beside you and fix whatever fails&quot; becomes a thing you can just say.</p>
+<p>4️⃣ <strong>Labels and plain verbs.</strong> Every block can have a label, and the CLI speaks in verbs: <code>run</code>, <code>wait</code>, <code>capture</code>, <code>send</code>, <code>events</code>. Agents start, watch, and message other agents on any host with the same five commands you&#39;d use.</p>
 <p><br></p>
 <h3 id="the-primitives">The Primitives</h3>
 <p><br></p>
@@ -820,8 +884,8 @@ rex.set(&quot;resume.trust.nvim&quot;, {
 <ul>
 <li><strong>Key sequences.</strong> <code>rex.bind(&quot;ctrl+b&gt;v&quot;, ...)</code> binds a two-key sequence; Escape cancels one halfway. A key either runs an action or starts a sequence, never both, so the prefix hides the client&#39;s own <code>ctrl+b</code> shortcut, which is what I want.</li>
 <li><strong>Modes.</strong> A mode exists as soon as a key is bound in it (<code>&quot;resize/h&quot;</code>). <code>exclusive = true</code> means keys the mode doesn&#39;t bind do nothing, so a stray <code>q</code> in resize mode doesn&#39;t get typed into an agent&#39;s prompt. <code>once = true</code> on <code>client.mode.enter</code> leaves the mode after one shortcut: <code>ctrl+b a c</code> is &quot;agents → Claude&quot; and you&#39;re back to normal.</li>
-<li><strong><code>here(ctx)</code>.</strong> Actions get a <code>ctx</code> with the session, block and client ids. Running <code>pwd</code> through <code>rex.exec.session</code> with <code>block = ctx.block_id</code> gives the focused terminal&#39;s directory on the session&#39;s host, which is how a new agent lands in the right repo even when the server is remote.</li>
-<li><strong><code>agent.worktree</code> and <code>agent.fleet</code>.</strong> The heart of it: <code>git worktree add -b agent/&lt;task&gt;</code> next to the repo, then <code>rex run --label &lt;task&gt; -c &lt;worktree&gt; -- claude</code>. The label is the API: <code>rex capture -b &lt;task&gt;</code>, <code>rex wait &lt;task&gt;</code>, <code>rex send -b &lt;task&gt;</code>. <code>agent.fleet</code> just calls <code>rex.invoke(&quot;agent.worktree&quot;, ...)</code> per task, so <code>rex do agent.fleet tasks=auth-tests,api-docs,flaky-ci</code> starts three agents from one command (or one prompt, if you leave <code>tasks</code> out).</li>
+<li><strong><code>here(ctx)</code>.</strong> Actions get a <code>ctx</code> with the session, block, and client ids. Running <code>pwd</code> through <code>rex.exec.session</code> with <code>block = ctx.block_id</code> gives the focused terminal&#39;s directory on the session&#39;s host, which is how a new agent lands in the right repo even when the server is remote.</li>
+<li><strong><code>agent.worktree</code> and <code>agent.fleet</code>.</strong> <code>git worktree add -b agent/&lt;task&gt;</code> next to the repo, then <code>rex run --label &lt;task&gt; -c &lt;worktree&gt; -- claude</code>. The label is the API: <code>rex capture -b &lt;task&gt;</code>, <code>rex wait &lt;task&gt;</code>, <code>rex send -b &lt;task&gt;</code>. <code>agent.fleet</code> just calls <code>rex.invoke(&quot;agent.worktree&quot;, ...)</code> per task, so <code>rex do agent.fleet tasks=auth-tests,api-docs,flaky-ci</code> starts three agents from one command (or one prompt, if you leave <code>tasks</code> out).</li>
 <li><strong><code>dev.tests</code>.</strong> The homepage example as an action, with <code>--keep-open</code> so the output stays around after the process exits, for me or an agent to read.</li>
 <li><strong>Resume rules.</strong> <code>resume.trust.claude.dir</code> limits where Claude Code sessions may be resumed. <code>resume.trust.&lt;name&gt;.flags.&lt;flag&gt; = &quot;drop&quot;</code> resumes the session <em>without</em> that flag (<code>&quot;refuse&quot;</code> would refuse to resume it at all). The <code>ssh</code> rule uses <code>detect = true</code> and <code>rex.match.any</code>, because ssh can&#39;t report its own resume command; with no <code>flags</code> listed, only <code>ssh &lt;host&gt;</code> with nothing after it is trusted. The <code>nvim</code> rule trusts <code>nvim -S</code> only for session files under one directory, so a resume can&#39;t be used to run arbitrary files.</li>
 <li><strong>Errors are local.</strong> A bad <code>rex.*</code> call is skipped and the rest loads; a Lua syntax error fails the whole load, but on reload the server keeps the previous working config. Always <code>rex config check</code> first.</li>
@@ -830,7 +894,7 @@ rex.set(&quot;resume.trust.nvim&quot;, {
 <h3 id="the-watcher">The watcher</h3>
 <p><br></p>
 <ul>
-<li>Event handlers can&#39;t live in <code>init.lua</code>, so this is a separate long-lived script.</li>
+<li>The watcher is a separate long-lived script, because event handlers can&#39;t live in <code>init.lua</code>.</li>
 <li>On Omarchy, <code>notify-send</code> lands in mako.</li>
 <li>That means a blocked agent pops up on my desktop even if the Rex window is buried under six workspaces.</li>
 </ul>
@@ -877,7 +941,9 @@ rex.on(&quot;terminal.bell&quot;, function(ctx)
 end)
 </code></pre>
 <p><br></p>
-<p>Run it once, or keep it alive with a systemd user unit:</p>
+<ul>
+<li>Run it once, or keep it alive with a systemd user unit:</li>
+</ul>
 <pre><code class="language-ini">
 # ~/.config/systemd/user/rex-agents-watch.service
 [Unit]
@@ -937,11 +1003,45 @@ rex -S ssh://me@spaceship ls
 <li><strong>Start with two agents, not ten.</strong> Every practitioner I trust says the same: learn the rhythm with two or three, then grow. The ceiling is your review bandwidth, not the tool.</li>
 <li><strong>One task, one branch, one worktree, one label.</strong> Never let two agents share a working directory. Name everything, because names are how you (and other agents) address work.</li>
 <li>✨ <strong>Make &quot;done&quot; mean &quot;tested&quot;.</strong> The agent should run the tests itself, in a pane you can read (<code>rex wait tests</code>), before it tells you it&#39;s finished. Reviewer agents are cheap; use them before you spend your own attention.</li>
-<li>A dashboard that tells you which agent is blocked on a permission prompt saves more time than a smarter agent. Program status, notifications and a session picker sorted by &quot;waiting on you&quot; are underrated.</li>
-<li>Anything that restarts commands on your behalf is a security boundary. Keep resume rules narrow, and never auto-resume with permission checks disabled.</li>
+</ul>
+<p><br></p>
+<aside class="blog-info" aria-label="Who writes ADRs?">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Who writes ADRs?</p>
+<ul>
+<li>Usually whoever drives the decision, not a dedicated architect: the engineer proposing &quot;bring in Kafka&quot; or &quot;split the service&quot; drafts it.</li>
+<li>It&#39;s reviewed like code: opened as a PR, discussed in comments, and merging it means the decision is accepted.</li>
+<li>The tech lead or architect owns the practice (makes sure ADRs get written, often approves them) but doesn&#39;t write them all.</li>
+<li>The usual format is Michael Nygard&#39;s (2011): Title, Status, Context, Decision, and Consequences.</li>
+<li>Status goes from proposed to accepted, and later to superseded or deprecated.</li>
+<li>Old ADRs are never edited: a newer one replaces them, so the history of <em>why</em> stays intact.</li>
+<li>An agent can draft one (context, options, and tradeoffs), but a human makes and accepts the decision.</li>
+<li>Agents can write the documents, but the decisions belong to people.</li>
+</ul>
+</aside>
+<p><br></p>
+<ul>
+<li><strong>Invest in visibility.</strong> A dashboard that tells you which agent is blocked on a permission prompt saves more time than a smarter agent. Program status, notifications and a session picker sorted by &quot;waiting on you&quot; are underrated.</li>
+<li><strong>Treat resume as a security boundary.</strong> Anything that restarts commands on your behalf is one. Keep resume rules narrow, and never auto-resume with permission checks disabled.</li>
 <li><strong>Tickets are a great orchestrator.</strong> If your team already lives in Linear, the Symphony pattern (ticket state as the state machine) gets you most of the way with very little new machinery.</li>
 <li><strong>Watch the bill.</strong> Ten agents means ten agents&#39; worth of tokens. Subagents for reading and summarizing, full sessions only for writing.</li>
 </ul>
+<p><br></p>
+<aside class="blog-info" aria-label="When the plan is wrong">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>When the plan is wrong</p>
+<ul>
+<li>A classic interview question: &quot;Tell me about a time a plan was wrong. What did you do?&quot;</li>
+<li>Answer it with STAR: Situation, Task, Action, and Result.</li>
+<li><strong>Situation and task</strong>: about 20 tasks run in parallel, and a third of the way in, two &quot;independent&quot; slices both need the same data model, so agents keep undoing each other&#39;s work.</li>
+<li><strong>Action</strong>:</li>
+</ul>
+<p>1️⃣ <strong>Pause</strong>: stop the parallel work instead of pushing on.<br>2️⃣ <strong>Decide</strong>: write a short ADR that fixes the shared model, as one task that blocks the others.<br>3️⃣ <strong>Re-split</strong>: give each remaining task its own files.<br>4️⃣ <strong>Enforce</strong>: add a CI check that flags changes outside a task&#39;s declared files.</p>
+<ul>
+<li><strong>Result</strong>: the conflicts stop, and the rest runs mostly hands-off.</li>
+<li><strong>Lesson</strong>: pin down shared contracts before you parallelize, and revise the plan instead of defending it.</li>
+<li>Interviewers check that you noticed early, owned it without blame, changed the system instead of patching the symptom, and learned something general.</li>
+<li>Use a true story, because &quot;what exactly did you change?&quot; breaks invented details.</li>
+</ul>
+</aside>
 <p><br></p>
 <hr>
 <h2 id="open-questions">🪢 Open Questions</h2>
@@ -949,13 +1049,33 @@ rex -S ssh://me@spaceship ls
 <ul>
 <li>Do agents need to talk to each other at all, or is a shared task list plus good isolation enough for 90% of the work?</li>
 <li>Where should merge conflicts between agents get resolved: by a refinery agent, by the orchestrator re-planning, or by a human?</li>
-<li><strong>Escape sequence</strong> (<a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/build/program-status">OSC 7501</a>): in-band on the PTY, <code>ESC ] 7501 ; state=blocked:kind=permission:… ESC \</code>, a flat list of <code>key=value</code> pairs with feature detection via <code>OSC 7501 ; ? ST</code>. No dependencies and harness-agnostic, but only the terminal emulator sees it, and it only exists while the program owns a TTY.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/specification/latest">MCP</a></strong>: JSON-RPC between a host and its servers. <a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/specification/latest/client/elicitation">Elicitation</a> lets a server pause a tool call and ask the user for structured input, which models &quot;blocked on a question&quot; well, but the signal stays inside the host; a multiplexer or a phone never sees it unless the host relays it.</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://code.claude.com/docs/en/hooks">Hooks</a></strong>: out-of-band commands the harness runs on lifecycle events. In Claude Code, <code>Notification</code> fires with types like <code>permission_prompt</code>, <code>idle_prompt</code>, and <code>agent_needs_input</code>, and <code>Stop</code> fires when a turn ends. Hooks are trivial to wire to <code>notify-send</code>, but event names and payloads differ per harness.</li>
-<li>Claude Code hooks run without a controlling terminal, and their <code>terminalSequence</code> output only allows OSC <code>0</code>/<code>1</code>/<code>2</code>/<code>9</code>/<code>99</code>/<code>777</code> and BEL, so a hook can&#39;t emit OSC 7501 itself. Today the terminal has to learn the state from the harness, or the harness has to speak the terminal&#39;s protocol natively.</li>
-<li>How should resume and permission rules be shared across a team, when the same agent runs on laptops, build boxes and cloud sandboxes?</li>
-<li>When the session layer (Rex), the desk (Conductor, the Codex app, Grok Build) and the orchestrator (Symphony, Missions) all start doing each other&#39;s jobs, which one becomes the place we actually live?</li>
+<li>How should resume and permission rules be shared across a team, when the same agent runs on laptops, build boxes, and cloud sandboxes?</li>
+<li>When the session layer (Rex), the desk (Conductor, the Codex app, Grok Build), and the orchestrator (Symphony, Missions) all start doing each other&#39;s jobs, which one becomes the place we actually live?</li>
+<li>How should an agent tell the world it&#39;s blocked? Today there are three channels, and none of them covers everything:</li>
 </ul>
+<p>1️⃣ <strong>Escape sequence</strong> (<a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/build/program-status">OSC 7501</a>): in-band on the PTY, with no dependencies and harness-agnostic, but only the terminal emulator sees it, and it only exists while the program owns a TTY.<br>2️⃣ <strong><a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/specification/latest">MCP</a></strong>: JSON-RPC between a host and its servers. <a target="_blank" rel="noopener noreferrer" href="https://modelcontextprotocol.io/specification/latest/client/elicitation">Elicitation</a> lets a server pause a tool call and ask the user for structured input, which models &quot;blocked on a question&quot; well, but the signal stays inside the host; a multiplexer or a phone never sees it unless the host relays it.<br>3️⃣ <strong><a target="_blank" rel="noopener noreferrer" href="https://code.claude.com/docs/en/hooks">Hooks</a></strong>: out-of-band commands the harness runs on lifecycle events. In Claude Code, <code>Notification</code> fires with types like <code>permission_prompt</code>, <code>idle_prompt</code>, and <code>agent_needs_input</code>, and <code>Stop</code> fires when a turn ends. Hooks are trivial to wire to <code>notify-send</code>, but event names and payloads differ per harness.</p>
+<p><br></p>
+<ul>
+<li>Claude Code hooks run without a controlling terminal, and their <code>terminalSequence</code> output only allows OSC <code>0</code>/<code>1</code>/<code>2</code>/<code>9</code>/<code>99</code>/<code>777</code> and BEL, so a hook can&#39;t emit OSC 7501 itself.</li>
+<li>Today the terminal has to learn the state from the harness, or the harness has to speak the terminal&#39;s protocol natively.</li>
+</ul>
+<p><br></p>
+<aside class="blog-info" aria-label="Reading OSC 7501, byte by byte">
+<p class="blog-info-title"><span class="blog-info-icon" aria-hidden="true">🔎</span>Reading OSC 7501, byte by byte</p>
+<pre><code>
+ESC ] 7501 ; state=blocked:kind=permission ESC \
+</code></pre>
+<p>1️⃣ <strong><code>ESC ]</code></strong> opens an <em>Operating System Command</em> (OSC), the same family terminals use for window titles (OSC 0/2), the working directory (OSC 7), hyperlinks (OSC 8), and notifications (OSC 9/777).<br>2️⃣ <strong><code>7501</code></strong> picks the handler; a terminal that doesn&#39;t know the number drops the sequence, so emitting it blindly is harmless.<br>3️⃣ <strong><code>state=blocked:kind=permission</code></strong> is a flat list of <code>key=value</code> pairs joined by <code>:</code>: &quot;I&#39;m blocked, and it&#39;s a permission prompt.&quot;<br>4️⃣ <strong><code>ESC \</code></strong> is the <em>String Terminator</em> (ST); many terminals also accept BEL.</p>
+<ul>
+<li>Feature detection: the program sends <code>OSC 7501 ; ? ST</code>, a supporting terminal answers on stdin (like a color query), and silence after a short timeout means no support.</li>
+<li>In shell, it&#39;s one line: <code>printf &#39;\e]7501;state=blocked:kind=permission\e\\&#39;</code>.</li>
+<li>The upside is that it rides the program&#39;s own output: no socket, side file, or dependency, and any agent can speak it to any terminal.</li>
+<li>The catch is that only the terminal emulator sees it, and multiplexers like tmux swallow unknown OSCs unless passthrough is on.</li>
+<li>It needs a live TTY, so headless runs, piped output, CI, and cloud agents have nowhere to send it.</li>
+<li>It&#39;s an event, not stored state: a terminal that attaches later missed it unless the program re-emits it.</li>
+<li>That&#39;s why it pairs well with an out-of-band channel (hooks, a state file, or a socket) for anything outside the terminal.</li>
+</ul>
+</aside>
 <p><br></p>
 <hr>
 <h4 id="section">⬛️</h4></div>
