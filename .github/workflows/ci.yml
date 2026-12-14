@@ -15,10 +15,12 @@ jobs:
   test-and-lint:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
 
       - name: Set up Python
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5.6.0
         with:
           python-version: "3.12"
 
@@ -26,7 +28,7 @@ jobs:
         run: pip install -r requirements-dev.txt
 
       - name: Set up Node (for tests, coverage, ESLint, Stylelint)
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4.4.0
         with:
           node-version: "24"
           cache: npm
@@ -39,3 +41,43 @@ jobs:
 
       - name: Check generated blog artifacts are current
         run: make check-generated
+
+  smoke:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4.4.0
+        with:
+          persist-credentials: false
+
+      - name: Serve public/ (make server) and check key pages
+        run: |
+          set -euo pipefail
+          port=8037
+          base="http://127.0.0.1:$port"
+          make server PORT="$port" > server.log 2>&1 &
+          pid=$!
+          trap 'pkill -P "$pid" 2>/dev/null || true; kill "$pid" 2>/dev/null || true' EXIT
+          for _ in $(seq 1 50); do
+            curl -fs -o /dev/null "$base/" && break
+            sleep 0.2
+          done
+          check() {
+            local path="$1" want_code="$2" want_text="$3" body code
+            body="$(mktemp)"
+            code="$(curl -sS --max-time 10 -o "$body" -w '%{http_code}' "$base$path")"
+            if [ "$code" != "$want_code" ] || ! grep -qF -- "$want_text" "$body"; then
+              echo "::error::$path: got HTTP $code, wanted $want_code containing '$want_text'"
+              cat server.log
+              exit 1
+            fi
+            echo "ok   $path -> $code, contains '$want_text'"
+          }
+          slug="$(python3 -c 'import json; print(json.load(open("public/blog/posts.json"))[0]["slug"])')"
+          check /                    200 '<title>Marina von Steinkirch'
+          check /pages/blog.html     200 '<title>Marina von Steinkirch'
+          check /pages/qa.html       200 '<title>Marina von Steinkirch'
+          check /blog/posts.json     200 '"slug"'
+          check "/blog/$slug.html"   200 '<title>'
+          check /index.xml           200 '<rss'
+          check /llms.txt            200 '# Marina von Steinkirch'
