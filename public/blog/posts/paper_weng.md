@@ -44,10 +44,10 @@ In the second part of the article, Weng discusses five directions for harness op
 #### 0️⃣ Context engineering: treating context as an evolving playbook rather than an increasingly lengthening prompt, through the concepts of i) a generator (produces tasks trajectories), ii) a reflector (insights from successful and failed trajectories), and iii) a curator (updates the structured context with incremental, itemized entries)
 
 - Meta context engineering separates the mechanism from the artifact content.
-- A MCE skill defines a context function that maps: 1) static components: prompts, knowledge bases, code libraries; 2) dynamic operators: search, selection, filtering, formatting.
+- An MCE skill defines a context function that maps: 1) static components: prompts, knowledge bases, code libraries; 2) dynamic operators: search, selection, filtering, formatting.
 - A meta-level agent performs agentic crossover over prior skills to create a new skill given a task.
 - A base-level context engineer executes the skill.
-- Meta harness: a harness for optimizing harness (a dictionary in the file system containing source code, scores, rollout trajectories, and state updates).
+- Meta harness: a harness for optimizing harnesses (a directory in the file system containing source code, scores, rollout trajectories, and state updates).
 
 <br>
 
@@ -223,7 +223,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 <br>
 
-> *Reward hacking occurs when a RL agent exploits flaws or ambiguities in the reward function to achieve high rewards, without genuinely learning or completing the intended task (e.g., when the model learns to modify unit tests or the response contain biases that mimic a user's preference)*.
+> *Reward hacking occurs when an RL agent exploits flaws or ambiguities in the reward function to achieve high rewards, without genuinely learning or completing the intended task (e.g., when the model learns to modify unit tests or the response contain biases that mimic a user's preference)*.
 
 <br>
 
@@ -324,7 +324,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 - RAGs are a very common approach to provide grounding information. RARR (Retrofit Attribution using Research and Revision, 2022) is a framework of retroactively enabling LLMs to support attributions to external evidence.
 - FAVA (Factuality Verification with Augmented Knowledge, 2024) also retrieves relevant documents and then edits the model output to avoid hallucination errors.
 - Ranking with retrieval (2022) methods relies on retrieval of relevant external knowledge but with no additional editing (based on decomposed CoT prompting).
-- Self-RAG (2024) trains a LM e2e to learn to reflect on its own generation by outputting both task output and special reflection tokens.
+- Self-RAG (2024) trains an LM e2e to learn to reflect on its own generation by outputting both task output and special reflection tokens.
 
 <br>
 
@@ -494,7 +494,7 @@ Weng finalizes the paper reviewing  possible case studies, such as scientific di
 
 <br>
 
-Also known as In-Context-Prompting, it refers to empirical methods for how communication with a LLM steer its behavior for desired outcomes without updating the model weights.
+Also known as In-Context-Prompting, it refers to empirical methods for how communication with an LLM steers its behavior for desired outcomes without updating the model weights.
 
 <br>
 
@@ -505,7 +505,7 @@ Also known as In-Context-Prompting, it refers to empirical methods for how commu
 #### Zero-Shot Prompting
 
 - Zero-shot learning is feeding the task text to the model and ask for results.
-- Few-shot learning represents a set of high-quality demonstrations, each consisting of both input and desired output, on the target task. It leads to better performance but cost more tokens (and it may hit the context length limit).
+- Few-shot learning represents a set of high-quality demonstrations, each consisting of both input and desired output, on the target task. It leads to better performance but costs more tokens (and it may hit the context length limit).
 - Weng then goes over a few examples of selection and ordering of prompts.
 
 <br>
@@ -525,7 +525,7 @@ Also known as In-Context-Prompting, it refers to empirical methods for how commu
 
 #### Chain-of-Thoughts (CoT) Prompting
 
-- Generates a sequence of short sentences to describe reasoning logics step by step, known as reasonings chains or rationales, to eventually lead to the final answer.
+- Generates a sequence of short sentences to describe reasoning logics step by step, known as reasoning chains or rationales, to eventually lead to the final answer.
 - The benefits are seem on complicated reasoning tasks with large models (< 50B).
 - Self-Ask (2022) repeatedly prompt the model to ask following-up questions to construct the thought iteratively.
 - Tree of Thoughts (2023) extends CoT by exploring multiple reasoning possibilities at each step. It decomposes the problem into multiple thought steps and generates multiple thoughts per step, creating a tree structure. The search can be BFS or DFS while each state is evaluated by a classifier or majority vote.

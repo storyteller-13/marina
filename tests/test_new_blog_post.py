@@ -144,7 +144,7 @@ def test_collective_intelligence_series_metadata_and_numbering(tmp_path: Path) -
     assert path.name == "paper_intel_5.md"
     assert "title: ❓ PAPER → Collective Intelligence 5️⃣ of ♾️: Harness RSI" in content
     assert "subtitle: Beginner to Advanced AI Scientists and Engineers | Today's word: Flourish" in content
-    assert content.rstrip().endswith("### ⬛️")
+    assert content.rstrip().endswith("#### ⬛️")
     assert "Collective Intelligence 5️⃣ of ♾️: Harness RSI TL;DR" in content
 
 
@@ -313,7 +313,7 @@ def test_main_creates_numbered_collective_intelligence_paper(tmp_path: Path, mon
 
     content = (tmp_path / "paper_intel_2.md").read_text(encoding="utf-8")
     assert "title: ❓ PAPER → Collective Intelligence 2️⃣ of ♾️: Harness RSI" in content
-    assert content.rstrip().endswith("### ⬛️")
+    assert content.rstrip().endswith("#### ⬛️")
 
 
 def test_main_reports_missing_series_subtitles(tmp_path: Path, monkeypatch, capsys) -> None:

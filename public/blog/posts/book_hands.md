@@ -148,7 +148,7 @@ vector = model.encode("Best movie ever!")
 
 * The LM head is a simple neural network layer itself. It is one of multiple possible “heads” to attach to a stack of Transformer blocks to build different kinds of systems. Other kinds of Transformer heads include sequence classification heads and token classification heads.
 
-* Each Transformer blocks includes an attention layer and a feedforward neural network (also known as an mlp or multilevel perceptron).
+* Each Transformer block includes an attention layer and a feedforward neural network (also known as an MLP or multilayer perceptron).
 
 * The easiest decoding strategy would be to always pick the token with the highest probability score (greedy decoding, when you set the temperature parameter to zero). In practice, this doesn’t tend to lead to the best outputs for most use cases. A better approach is to add some randomness and sometimes choose the second or third highest probability token. -> sample from the probability distribution based on the probability score.
 

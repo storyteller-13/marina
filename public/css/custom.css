@@ -678,6 +678,53 @@ p.journey-footnote {
     transform: translateX(18px) scale(1.05);
 }
 
+/* Light mode: a tight glow that hugs the pill. The wide dark-mode halo reads as a pale square on white. */
+[data-color-mode=light] .neon-toggle-track,
+[data-color-mode=light] .neon-toggle-thumb {
+    border-radius: 999px;
+}
+
+[data-color-mode=light] .neon-toggle-track {
+    box-shadow: 0 0 3px rgba(191, 0, 255, 0.55), 0 0 8px rgba(191, 0, 255, 0.25);
+    animation: neon-toggle-glow-light 2s infinite alternate;
+}
+
+[data-color-mode=light] .neon-toggle-thumb {
+    box-shadow: 0 0 4px rgba(191, 0, 255, 0.5), 0 0 10px rgba(191, 0, 255, 0.25);
+    animation: neon-toggle-glow-light 2s infinite alternate;
+}
+
+[data-color-mode=light] .neon-toggle:hover .neon-toggle-track,
+[data-color-mode=light] .neon-toggle:hover .neon-toggle-thumb {
+    box-shadow: 0 0 5px rgba(191, 0, 255, 0.7), 0 0 12px rgba(191, 0, 255, 0.35);
+    animation: none;
+}
+
+@keyframes neon-toggle-glow-light {
+    0%, 19%, 21%, 23%, 25%, 54%, 56%, 100% {
+        box-shadow: 0 0 3px rgba(191, 0, 255, 0.55), 0 0 8px rgba(191, 0, 255, 0.25);
+    }
+    20%, 24%, 55% {
+        box-shadow: 0 0 2px rgba(191, 0, 255, 0.35), 0 0 5px rgba(191, 0, 255, 0.15);
+    }
+}
+
+/* The awake dog wags its tail */
+.dog-tail {
+    transform-box: fill-box;
+    transform-origin: 0% 100%;
+    animation: dog-tail-wag 0.9s ease-in-out 4s infinite alternate;
+}
+
+@keyframes dog-tail-wag {
+    from { transform: rotate(-8deg); }
+    to { transform: rotate(10deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .dog-tail { animation: none; }
+}
+
 /* Theme toggle in the phone nav bar */
 .profile-color-modes-toggle.mobile-theme-toggle {
     position: relative;
@@ -1159,6 +1206,55 @@ body.error-404 {
     line-height: 1.7;
 }
 
+/* Spacers ("<br>" on its own line): one fixed gap, so the rhythm between blocks is the same everywhere.
+   Two in a row count as one; right under a heading the gap is smaller, so the heading stays with its text. */
+.blog-post-page .blog-post-content .blog-spacer {
+    height: 0.9rem;
+}
+
+.blog-post-page .blog-post-content .blog-spacer + .blog-spacer {
+    display: none;
+}
+
+.blog-post-page .blog-post-content :is(h1, h2, h3) + .blog-spacer {
+    height: 0.15rem;
+}
+
+/* Inline code: a lighter pill whose padding doesn't read as a space before punctuation */
+.blog-post-page .blog-post-content :not(pre) > code {
+    padding: 0.1em 0.25em;
+    border-radius: 4px;
+}
+
+/* Emoji lists (1️⃣ 2️⃣ ... lines): the number in its own column, wrapped lines aligned with the text */
+.blog-post-page .blog-post-content ol.emoji-list {
+    margin: 0 0 1rem;
+    padding-left: 0;
+    list-style: none;
+}
+
+.blog-post-page .blog-post-content ol.emoji-list > li {
+    display: grid;
+    grid-template-columns: 1.6em minmax(0, 1fr);
+    column-gap: 0.45em;
+    align-items: baseline;
+    line-height: 1.65;
+}
+
+.blog-post-page .blog-post-content ol.emoji-list > li + li {
+    margin-top: 0.45rem;
+}
+
+.blog-post-page .blog-post-content .emoji-list-num {
+    line-height: 1;
+}
+
+/* Under the bullet that leads into it, the list lines up with that bullet's text, and closes up to it */
+.blog-post-page .blog-post-content ol.emoji-list--nested {
+    margin-top: -0.4rem;
+    padding-left: 2em;
+}
+
 /* Quotes (markdown "> "): a soft card with the site's purple accent bar */
 .blog-post-page .blog-post-content blockquote {
     margin: 1rem 0;
@@ -1233,14 +1329,13 @@ body.error-404 {
     padding-top: 0;
 }
 
-/* Info boxes (":::info Title" ... ":::"): a card with a header band; the body is regular post markdown, set smaller in the system UI font */
+/* Info boxes (":::info Title" ... ":::"): a card with a header band; the body is regular post markdown in the post's font, a step smaller */
 .blog-post-page .blog-post-content .blog-info {
     margin: 1.25rem 0;
     padding: 0 1.15rem 0.6rem;
     overflow: hidden;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
-    font-size: 0.78rem;
-    line-height: 1.55;
+    font-size: 0.92em;
+    line-height: 1.65;
     border: 1px solid rgba(148, 97, 199, 0.35);
     border-radius: 10px;
     background: rgba(148, 97, 199, 0.04);
@@ -1555,6 +1650,46 @@ body.error-404 {
     margin-left: auto;
     margin-right: auto;
     max-width: 900px;
+}
+
+.blog-year-heading {
+    margin: 5rem 0 2rem;
+    text-align: right;
+    border: none !important;
+}
+
+.blog-shell p.page-intro {
+    margin-bottom: 1.5rem;
+}
+
+.blog-year-heading .section-title {
+    display: inline-block;
+    font-size: 1.35rem;
+    margin: 0;
+    padding: 0.45rem 1rem;
+    border: none !important;
+    border-radius: 0.5rem;
+    box-shadow: 0 0 12px rgba(191, 0, 255, 0.5), 0 0 26px rgba(191, 0, 255, 0.3), inset 0 0 12px rgba(191, 0, 255, 0.1);
+    animation: blog-year-neon-glow 2s infinite alternate;
+}
+
+@keyframes blog-year-neon-glow {
+    from {
+        box-shadow: 0 0 10px rgba(191, 0, 255, 0.35), 0 0 20px rgba(191, 0, 255, 0.2), inset 0 0 8px rgba(191, 0, 255, 0.08);
+    }
+    to {
+        box-shadow: 0 0 20px rgba(191, 0, 255, 0.6), 0 0 40px rgba(191, 0, 255, 0.35), inset 0 0 16px rgba(191, 0, 255, 0.15);
+    }
+}
+
+.blog-year-empty {
+    color: var(--color-fg-muted, #656d76);
+    font-size: 0.88rem;
+    margin: 0 0 3rem;
+}
+
+.blog-year-posts:has(.blog-line) {
+    margin-bottom: 3rem;
 }
 
 .blog-line {

@@ -394,7 +394,7 @@ function GRAPH-SEARCH(problem) returns a solution, or failure
 
 * Recursive best-first search (RBFS) is a simple recursive algorithm that attempts to mimic the operation of standard best-first search, but using only linear space. Its optimal algorithm if the heuristic function h(n) is admissible. Its space complexity is linear in the depth of the deepest optimal solution, but its time complexity is rather difficult to characterize.
 
-* RBFS (recursive best-first search) and SMA* (simplified memory-bounded A*)are robust, optimal search algorithms that use limited amounts of memory; given enough time, they can solve problems that A cannot solve because it runs out of memory.
+* RBFS (recursive best-first search) and SMA* (simplified memory-bounded A*) are robust, optimal search algorithms that use limited amounts of memory; given enough time, they can solve problems that A* cannot solve because it runs out of memory.
 
 <br>
 
@@ -703,7 +703,7 @@ function MIN-VALUE(state) returns a utility value
 
 <br>
 
-> *A example is map/graph coloring (and, a long time ago, I studied [its correlation with Quantum Computing](https://www.astro.sunysb.edu/steinkirch/reviews/potts_model_paper.pdf)).*
+> *An example is map/graph coloring (and, a long time ago, I studied [its correlation with Quantum Computing](https://www.astro.sunysb.edu/steinkirch/reviews/potts_model_paper.pdf)).*
 
 <br>
 

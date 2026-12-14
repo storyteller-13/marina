@@ -89,16 +89,17 @@ I can't wait to show you what I've been creating!
 
 <br>
 
-### I. PleiadesOS:MAIA
+### I. PleiadesOS:MAIA → The Minimal Harness
 
 <br>
 
 - **[Harness Engineering](https://marina.nullstar.fun/blog/book_harness_eng.html)**
 - **[Harness Engineering II](https://marina.nullstar.fun/blog/report_harness.html)**
+- **[Building Maia](https://marina.nullstar.fun/blog/idea_building_maia.html)**
 
 <br>
 
-### II. PleiadesOS:ELECTRA
+### II. PleiadesOS:ELECTRA → Short and Long Memory
 
 <br>
 
@@ -107,7 +108,7 @@ I can't wait to show you what I've been creating!
 
 <br>
 
-### III. PleiadesOS:TAYGETE
+### III. PleiadesOS:TAYGETE → Secondary Harness Wrapper
 
 <br>
 
@@ -117,7 +118,7 @@ I can't wait to show you what I've been creating!
 
 <br>
 
-### IV. PleiadesOS:ALCYONE
+### IV. PleiadesOS:ALCYONE → Evals, Benchmarks, and Observability
 
 <br>
 
@@ -126,7 +127,7 @@ I can't wait to show you what I've been creating!
 
 <br>
 
-### V. PleiadesOS:CELAENO
+### V. PleiadesOS:CELAENO → Orchestration
 
 <br>
 
@@ -139,7 +140,7 @@ I can't wait to show you what I've been creating!
 
 <br>
 
-### VI. PleiadesOS:STEROPE
+### VI. PleiadesOS:STEROPE → Game Engines
 
 <br>
 
@@ -148,7 +149,7 @@ I can't wait to show you what I've been creating!
 
 <br>
 
-### VII. PleiadesOS:MEROPE
+### VII. PleiadesOS:MEROPE → NPC Brain
 
 <br>
 
@@ -166,3 +167,13 @@ I can't wait to show you what I've been creating!
 <br>
 
 * **[The Future is about Friendship](https://matrix.nullstar.fun/?note=friendship)**
+
+<br>
+
+### NULLSTAR: Our SWE Internals
+
+<br>
+
+- **[A Guide to Multi-Agent SWE Straight Outta SF](https://marina.nullstar.fun/blog/report_multi_agents.html)**
+- **[My Ever-Evolving Omarchy Security Journey](https://marina.nullstar.fun/blog/idea_omarchy_security.html)**
+- **[Herding My Coding Agents on Omarchy](https://marina.nullstar.fun/blog/idea_herding.html)**

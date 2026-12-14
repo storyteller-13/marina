@@ -81,7 +81,7 @@
 	font-weight: 900;
 	line-height: 1.55;
 	margin: 0;
-	font-size: 1.38rem !important;
+	font-size: 1.3rem !important;
 	color: #1cffb3;
 }
 .qa-answer {
@@ -128,13 +128,19 @@
 	line-height: 1.6;
 	text-align: center;
 }
-/* Routine lists (☀️ / 🌙): as wide as their text, centered in the answer */
+
+/* The blog introduction can span more of the wide post list below it. */
+.blog-shell p.page-intro {
+	max-width: 62rem;
+}
+/* Routine lists (☀️ / 🌙): one shared width for both boxes, centered in the answer */
 .markdown-body .qa-routine {
 	list-style: none;
 	margin: 0.85rem auto 1.25rem;
 	padding: 0.2rem 1rem;
-	width: fit-content;
-	max-width: 100%;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: 30rem;
 	background: rgba(191, 0, 255, 0.07);
 	border: 1px solid rgba(191, 0, 255, 0.16);
 	border-radius: 10px;
@@ -247,7 +253,7 @@
 		height: 16px;
 	}
 	.qa-question-text {
-		font-size: 1.15rem !important;
+		font-size: 1.1rem !important;
 		line-height: 1.4;
 	}
 	.markdown-body .qa-routine {

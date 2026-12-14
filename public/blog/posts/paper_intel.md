@@ -103,11 +103,11 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * By training with randomized agent pools, the conductor effectively adapts to arbitrary sets of open and closed source agents. -> allowing the conductor to select itself as a worker gives rise to recursive topologies, elevating performance with a new form of dynamic test-time scaling through online iterative adaptation.
 
-* RL conductor -> a new kind of reasoning model trained with RL to dynamically divide challeging problems, delete targeted subtasks, design communication topologies for a set of worker LLM agents -> our model itself is a LLM tasked to output a sequence of workflow steps, each defined by a natural language instruction focusing on some aspect of the overall task.
+* RL conductor -> a new kind of reasoning model trained with RL to dynamically divide challenging problems, delegate targeted subtasks, design communication topologies for a set of worker LLM agents -> our model itself is an LLM tasked to output a sequence of workflow steps, each defined by a natural language instruction focusing on some aspect of the overall task.
 
 * Extend the framework by finetuning the pre-trained conductor with two additional techniques: 1) by training with randomized agent pools at each step, 2) by allowing the conductor to specify itself as a worker LLM (giving rise to a new kind of recursive topology).
 
-* RL conductor -> a language model trained through e2e RL to divide challeging problems, delegate targeted subtasks, and design communication topologies for a set of worker LLMs.
+* RL conductor -> a language model trained through e2e RL to divide challenging problems, delegate targeted subtasks, and design communication topologies for a set of worker LLMs.
 
 * RL reasoning paradigm (introduced by DeepSeek R1) -> optimize an LLM policy using a custom system prompt, by making it generate its own completions on a set of verifiable problems -> the reward ri for each output of the model are determined by two conditions: 1) the format condition, setting ri to -1 for any model that does not adhere to <think>/<solution>, 2) the correctness, setting ri to 1 in case the model's correctly formatted outputs match the solution si and to -0.5. 
 

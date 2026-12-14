@@ -3780,6 +3780,6 @@ Around that record, a spec would mirror OpenTelemetry's layers:
 
 ### That's it for today. I hope you had as much fun reading as I had conducting this research. Thank you for reading, and until next time, my anon friend!
 
-### ⬛️
+#### ⬛️
 
 

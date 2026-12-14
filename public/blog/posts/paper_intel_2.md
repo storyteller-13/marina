@@ -340,5 +340,5 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 ### We are now ready for [chapter 3️⃣ of this series](https://marina.nullstar.fun/blog/paper_intel_3.html), where we can connect these ideas to current developments. Thank you to all these brilliant minds for proving that humankind can be truly marvelous. Until next time!
 
-### ⬛️
+#### ⬛️
 

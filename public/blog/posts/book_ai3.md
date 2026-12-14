@@ -251,7 +251,7 @@ function BACK-PROP-LEARNING(examples, network) returns a neural network
 
 * Locally weighted regression gives us the advantages of nearest neighbors, without the discontinuities. The idea of locally weighted regression is that at each query point `xq`, the examples that are close to `xq` are weighted heavily, and the examples that are farther away are weighted less heavily or not at all. The decrease in weight over distance is always gradual, not sudden.
 
-* Kernel: how much to weight each example. A kernel function looks like a bump. Gaussians, have been used for kernels. Latest research suggests that the choice of shape doesn’t matter much, but we do need to be careful about the width of the kernel.
+* Kernel: how much to weight each example. A kernel function looks like a bump. Gaussians have been used for kernels. Latest research suggests that the choice of shape doesn’t matter much, but we do need to be careful about the width of the kernel.
 
 * Most nonparametric models have the advantage that it is easy to do leave-one-out cross-validation without having to recompute everything. With a `k`-nearest-neighbors model, for instance, when given a test example `(x,y)` we retrieve the `k` nearest neighbors once, compute the per-example loss `L(y,h(x))` from them, and record that as the leave-one-out result for every example that is not one of the neighbors. Then we retrieve the `k + 1` nearest neighbors and record distinct results for leaving out each of the `k` neighbors. With `N` examples the whole process is `O(k)`, not `O(kN)`.
 

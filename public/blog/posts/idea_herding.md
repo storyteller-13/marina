@@ -4,18 +4,18 @@ subtitle: Intermediate to Advanced AI Engineers | Today's word: Herd · Herde ·
 date: 2026; 12; 11
 ---
 
-#### *Today, we'll walk through the multi-agent setup I now run on [my Omarchy box](https://marina.nullstar.fun/blog/idea_omarchy_security.html) with **[Herdr](https://herdr.dev)**, another nice terminal workspace manager for coding agents. The source is in [**my Omarchy repo**](https://github.com/future-ai-org/omarchy_stuff/blob/main/stuff/herdr.md).*
+![](/blog/assets/thiebaud.webp)
 
 <br>
 
-In [**my last report on multi-agent SWE**](https://marina.nullstar.fun/blog/report_multi_agents.html), I argued that isolation is solved and that the bottleneck is now human attention: knowing which agent is working, which one is waiting for you, and which one is done. This post is the sequel to those thoughts.
+#### *Today, we'll walk through the multi-agent setup I now run on [my Omarchy box](https://marina.nullstar.fun/blog/idea_omarchy_security.html) with **[Herdr](https://herdr.dev)**, another nice terminal workspace manager for coding agents. The source is in [**my Omarchy repo**](https://github.com/future-ai-org/omarchy_stuff/blob/main/stuff/herdr.md).*
+
+#### *In [**my last report on multi-agent SWE**](https://marina.nullstar.fun/blog/report_multi_agents.html), I argued that isolation is solved and that the bottleneck is now human attention: knowing which agent is working, which one is waiting for you, and which one is done. This post is a continuation of those thoughts.*
 
 <br>
 
 As always, please remember our rules:
 
-**🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
-**🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
 **🤖 If these notes look cool to you, it's your ✦moral duty✦ to read the original resources.**
 **🤖 Just another blog, but not your usual blog: they're living notes that I change as I fancy.**
 
@@ -35,11 +35,9 @@ Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api sch
 
 #### ✨ *Herdr detects Claude Code, Codex, Pi, OpenCode, and friends inside panes, tracks whether each is working, blocked, done, or idle, and answers in `JSON`.* ✨
 
-#### ✨ *So a serious multi-agent setup doesn't need a framework, just shell scripts that call `herdr agent start`, `herdr agent prompt --wait`, and `herdr worktree create`.* ✨
+#### ✨ *Agents hand work to each other through files, never by reading each other's screens, and approvals stay on, so every "blocked" agent turns into a notification for a human.* ✨
 
-<br>
-
-- Agents hand work to each other through files, never by reading each other's screens, and approvals stay on, so every "blocked" agent turns into a notification for a human.
+#### ✨ *A serious multi-agent setup doesn't need a framework, just shell scripts that call `herdr agent start`, `herdr agent prompt --wait`, and `herdr worktree create`.* ✨
 
 <br>
 
@@ -58,8 +56,9 @@ Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api sch
 
 <br>
 
-- The hub is only a menu, not a pattern.
-- Crew, council, and fleet are the three shapes of multi-agent work, and they differ in how the agents share the job:
+#### ✨ *The hub is only a menu, not a pattern: crew, council, and fleet are the three shapes of multi-agent work, and they differ in how the agents share the job.* ✨
+
+<br>
 
 | | Agents | Work | What I get back |
 | :--- | :--- | :--- | :--- |
@@ -69,7 +68,11 @@ Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api sch
 
 <br>
 
-- In short, the crew is several agents on one thing in sequence and gives me code.
+### In short
+
+<br>
+
+- The crew is several agents on one thing in sequence and gives me code.
 - The council is several agents on one question in parallel and gives me a decision.
 - The fleet gives each agent its own task in parallel and gives me branches.
 
@@ -84,11 +87,11 @@ Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api sch
 - Herdr looks like [tmux](https://singularity.nullstar.fun/tmux-shortcuts-cheatsheet.html) at first glance (workspaces, tabs, panes, a prefix key), and Omarchy's default config even maps tmux's sessions, windows and panes onto it one to one.
 - The difference is that it is built around the agents living in the panes:
 
-1️⃣ 👾 **It knows the state of every agent.** The sidebar shows each agent as working, blocked (an approval or a question), done or idle, and with the official hooks installed (`herdr integration install claude`, `codex`, `pi`, `opencode`) those states come straight from the agent instead of being guessed from the screen.
-2️⃣ 👾 **Everything is a CLI call that returns JSON.** `herdr agent list`, `herdr pane split --direction right --no-focus`, `herdr agent read <name> --source recent-unwrapped`. Agents get stable names (`plan-ab12`), so scripts and other agents can target them.
-3️⃣ 👾 **`agent prompt --wait` is the whole orchestration primitive.** It types the prompt, presses enter, and returns when the agent settles back to idle, done or blocked. If the agent never starts working, it says so (`agent_prompt_stalled`) instead of hanging.
-4️⃣ 👾 **Worktrees are first-class.** `herdr worktree create --branch agent/<task>` makes the checkout *and* a workspace for it, and hands back the pane to start an agent in.
-5️⃣ 👾 **It ships a skill for agents.** `herdr --skill` prints the instructions an agent needs to drive Herdr itself, including the safety rules (never close what you didn't create, never answer a dialog without asking).
+1️⃣ **It knows the state of every agent.** The sidebar shows each agent as working, blocked (an approval or a question), done or idle, and with the official hooks installed (`herdr integration install claude`, `codex`, `pi`, `opencode`) those states come straight from the agent instead of being guessed from the screen.
+2️⃣ **Everything is a CLI call that returns JSON.** `herdr agent list`, `herdr pane split --direction right --no-focus`, `herdr agent read <name> --source recent-unwrapped`. Agents get stable names (`plan-ab12`), so scripts and other agents can target them.
+3️⃣ **`agent prompt --wait` is the whole orchestration primitive.** It types the prompt, presses enter, and returns when the agent settles back to idle, done or blocked. If the agent never starts working, it says so (`agent_prompt_stalled`) instead of hanging.
+4️⃣ **Worktrees are first-class.** `herdr worktree create --branch agent/<task>` makes the checkout *and* a workspace for it, and hands back the pane to start an agent in.
+5️⃣ **It ships a skill for agents.** `herdr --skill` prints the instructions an agent needs to drive Herdr itself, including the safety rules (never close what you didn't create, never answer a dialog without asking).
 
 <br>
 
@@ -118,11 +121,7 @@ Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api sch
 - Tplan, crew, council, and fleet first open an editor for the goal, task, or question (`ctrl+d` sends, `esc` cancels).
 - Crew, council, and fleet pre-fill that editor with their template (`task.md`, `question.md`, `TASKS.txt`), and sending a template unchanged cancels.
 - Then the job runs in a new `🎼 conductor` pane under the one I was in, and the popup closes so I can watch the agents work.
-
-<br>
-
-- The switch (`prefix+j`) is the piece I use the most.
-- It's an fzf list built from `herdr agent list`, sorted as an attention queue: 🙋 blocked first, then ✅ done, ⚙️ working, and 💤 idle.
+- The switch (`prefix+j`) is an fzf list built from `herdr agent list`, sorted as an attention queue: 🙋 blocked first, then ✅ done, ⚙️ working, and 💤 idle.
 - The preview pane shows the last 60 lines of the selected agent's screen (`herdr agent read`).
 - `enter` jumps to it, and `ctrl-p` sends it a prompt without leaving the list:
 
@@ -187,13 +186,10 @@ turn() {
 
 - Each agent writes a named Markdown file (`.crew/<id>/plan.md`, `review-2.md`).
 - The reviewer's file must start with `VERDICT: APPROVE` or `VERDICT: CHANGES`, which is the whole control flow: `head -n1 | grep -q 'VERDICT: APPROVE'`.
-
-<br>
-
 - The script is the conductor, so I can read its log while the three agents work in their tab.
 - After every step, it checks that the file it asked for exists and isn't empty.
 - An agent that "finishes" without writing its file stops the crew, instead of handing the next agent nothing.
-- 👾 The planner may explore the whole repo but may only write `plan.md`: the goal, the files to change, numbered steps, the exact commands to verify, and the risks.
+- The planner may explore the whole repo but may only write `plan.md`: the goal, the files to change, numbered steps, the exact commands to verify, and the risks.
 - The builder follows the plan literally, so the plan is where the thinking goes.
 - The builder never commits.
 - The reviewer never edits code, and style nits alone are no reason to block.
@@ -220,13 +216,6 @@ turn() {
 2️⃣ **`plan.md`**: the planner's plan, which the builder follows literally, so it's the first file to read when a crew goes wrong.
 3️⃣ **`build-N.md`**: what the builder changed, ran, and couldn't do in round N, while the real work is the uncommitted diff.
 4️⃣ **`review-N.md`**: the verdict on the first line, then findings as `file:line`, what's wrong, and what to do.
-
-- Each run gets a random 4-character id, which also names its tab (`crew:a3f9`) and its agents (`plan-a3f9`, `build-a3f9`, `review-a3f9`).
-- The first run in a repo adds `.crew/` to `.git/info/exclude`, a local `.gitignore` that is never committed.
-- When it's done, `git diff` shows the work, and `git add -p` keeps it, or `git restore .` throws it away.
-- Nothing cleans up the notes, so `rm -rf .crew/a3f9` is mine to run.
-- The agents stay open in the crew tab for follow-ups, like `herdr agent prompt review-a3f9 "why line 42?"`.
-- `.council/<id>/` and `.tplan/<id>/` work the same way.
 :::
 
 <br>
@@ -237,8 +226,7 @@ turn() {
 
 <br>
 
-- The parallel part is bash.
-- Every `turn` goes to the background and `wait` collects them.
+- The parallel part is bash: every `turn` goes to the background and `wait` collects them.
 
 ```bash
 for i in "${!kinds[@]}"; do
@@ -251,18 +239,13 @@ wait
 
 - Every member gets its own column and answers at the same time.
 - Members may read files and run read-only commands, but they may not change anything.
-- 👾 Each one is told that the others are answering too and that it won't see them, so the answers stay independent.
-- Each answer ends with what would change the agent's mind.
+- Each one is told that the others are answering too and that it won't see them, so the answers stay independent, and each answer ends with what would change the agent's mind.
 - Then the judge checks the claims that matter against the code and writes `verdict.md`:
 
 1️⃣ **Best answer**: the answer in a few lines.
 2️⃣ **Agreement**: where the agents agree.
 3️⃣ **Disagreement**: where they disagree and who is right, with evidence.
 4️⃣ **Blind spots**: what all of them missed.
-
-<br>
-
-- By default, the council is every installed agent (up to four), with Claude as the judge (`COUNCIL` and `COUNCIL_JUDGE` override both).
 
 <br>
 
@@ -317,7 +300,7 @@ herdr-fleet -f TASKS.txt --watch
 
 <br>
 
-- 👾 Each fleet line has to be self-contained, because each fleet agent sees only its own line.
+- Each fleet line has to be self-contained, because each fleet agent sees only its own line.
 - Then it pings me, shows the file, and asks: 🚀 launch it, ✏️ edit it first in `$EDITOR`, or 🛑 stop here (the planner stays open for questions).
 
 ```bash
@@ -388,9 +371,7 @@ directory = "~/.herdr/worktrees"
 
 <br>
 
----
-
-## 🐑 Install
+#### Install
 
 <br>
 
@@ -427,7 +408,7 @@ herdr integration status
 - To use them from the app, I run `herdr` in a free app pane, from inside the project folder, and then use `prefix+a` or the scripts inside it.
 - The Herdr desktop app (`herdr-app`) is a different thing: it redraws its whole window from files in `~/.config/herdr-app/`.
 - On every start, it writes an `AGENTS.md` there that explains all of those files, and it tells any agent to read `AGENTS.local.md` too.
-- 👾 So my rules for changing the window live in that local file, every agent gets the same ones, and my repos don't carry a 95 KB guide around:
+- So my rules for changing the window live in that local file, every agent gets the same ones, and my repos don't carry a 95 KB guide around:
 
 | File | What it does |
 | :--- | :--- |
@@ -465,9 +446,6 @@ herdr integration status
 
 <br>
 
-- Claude Code keeps no quota percentage locally, so the Claude numbers are estimates from `~/.claude/projects/**/*.jsonl`, marked with `~`.
-- The Codex numbers are what the server last logged in `~/.codex/sessions`: % used, reset time, how old the reading is, and the plan.
-- Session history resumes with `claude --resume <id>` or `codex --no-daemon resume <id>`, and it marks running Claude sessions so they aren't resumed twice.
 - To install, copy both folders into `~/.config/herdr-app/mods/`, check them, and clone the `main` layout (never edit `main` itself):
 
 ```bash
@@ -511,9 +489,6 @@ herdr-app do layout.clone '{"name":"main","as":"main-sessions"}'
 - Here is the full code of every script, as it is in [**the repo**](https://github.com/future-ai-org/omarchy_stuff/tree/main/scripts/herdr).
 - They refuse to run outside Herdr (no `HERDR_ENV` or `HERDR_SOCKET_PATH`), the same rule as `herdr --skill`.
 - No `--dangerously-*` flags anywhere: approvals stay on.
-
-<br>
-
 - `lib.sh`: shared helpers, sourced by every other script and never run on its own (`start`, `turn`, `split`, `new_tab`, and `ignore_locally` live here).
 
 ```bash
@@ -573,7 +548,7 @@ new_tab() {
 }
 
 # start <name> <kind> <pane> [agent args...]: start an agent and wait until it takes input
-start() {
+start() {No --dangerously-* flags anywhere: approvals stay on.
   local name=$1 kind=$2 pane=$3; shift 3
   say "starting $kind as '$name' in $pane"
   if ! h agent start "$name" --kind "$kind" --pane "$pane" --timeout 60000 -- "$@" >/dev/null; then

@@ -1,10 +1,10 @@
 ---
 title: 🧠 IDEA → Towards a SotA Data Layer for Agentic Memory
-subtitle: Beginner to Advanced AI Scientists and Engineers | Today's word: Provenance · Herkunft · 由来 (ゆらい) · מָקוֹר
+subtitle: Intermediate to Advanced AI Scientists and Engineers | Today's word: Provenance · Herkunft · 由来 (ゆらい) · מָקוֹר
 date: 2026; 12; 12
 ---
 
-![](/blog/assets/adl_pipeline.webp)
+![](/blog/assets/bradford.webp)
 
 <br>
 
@@ -30,8 +30,6 @@ The stack we'll be learning about is:
 
 As always, please remember the rules:
 
-**🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
-**🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
 **🤖 If these notes look cool to you, it's your ✦moral duty✦ to read the original resources.**
 **🤖 Just another blog, but not your usual blog: they're living notes that I change as I fancy.**
 
@@ -43,7 +41,11 @@ As always, please remember the rules:
 
 <br>
 
-#### ✨ *Treat the LLM as a parser with a schema, not as a chatbot: force a tool call, slice every file to fit the model's limits, split and retry when the answer is cut off, and never trust a page number you did not check. Resolve what comes out to stable entities, and store every fact as an append-only link with two clocks (when it was true, and when you learned it) plus its evidence. Derive facts by projection (derive, diff, apply), so reprocessing, deletions and out-of-order arrivals are all the same operation. Then give agents four tools: find, walk, timeline, evidence.* ✨
+#### ✨ *Treat the LLM as a parser with a schema, not as a chatbot: force a tool call, slice every file to fit the model's limits, split and retry when the answer is cut off.* ✨
+
+#### ✨ *Resolve what comes out to stable entities, and store every fact as an append-only link with two clocks (when it was true, and when you learned it) plus its evidence.* ✨
+
+#### ✨ *Derive facts by projection (derive, diff, apply), so reprocessing, deletions, and out-of-order arrivals are all the same operation, then give agents four tools: find, walk, timeline, and evidence.* ✨
 
 <br>
 
@@ -69,10 +71,13 @@ As always, please remember the rules:
 
 <br>
 
-- When people first point agents at documents, they usually reach for one of two things:
+- When people first point agents at documents, they usually reach for:
 
-- **Retrieval (RAG)**: chunk, embed, top-k. Great for "find me text about X". Useless for "what was true on date D", because chunks have no identity, no time, and no relationship to the things they describe. Similarity is not a join.
-- **Agent memory**: a store the agent writes to (facts, preferences, summaries of past conversations). Great for personalization. Dangerous as a system of record, because the agent is now the author of the truth it later reads.
+1️⃣ **Retrieval (RAG)**: chunk, embed, top-k. Great for "find me text about X". Useless for "what was true on date D", because chunks have no identity, no time, and no relationship to the things they describe. Similarity is not a join.
+2️⃣ **Agent memory**: a store the agent writes to (facts, preferences, summaries of past conversations). Great for personalization. Dangerous as a system of record, because the agent is now the author of the truth it later reads.
+
+<br>
+
 - A **data layer** is the thing in between, and it should exist *before* memory:
 
 <br>
@@ -87,17 +92,6 @@ As always, please remember the rules:
 2️⃣ **Identity**: everything a fact mentions resolves to a stable entity id.
 3️⃣ **Provenance**: every fact points to a document, a page, a verbatim snippet, and the processing run (model and prompt version) that wrote it.
 4️⃣ **Time**: two clocks per fact, and changes are recorded as new rows, never as overwrites.
-
-<br>
-
-- And six design principles that I'd defend in any architecture review:
-
-1️⃣ **Originals are immutable; everything else is derived.** Raw files are kept forever. Parts, passages, entities and links can all be rebuilt from them with a new prompt or a new model.
-2️⃣ **Facts are append-only.** The only in-place update allowed is stamping `retracted_at`. A correction is a retraction plus a new row.
-3️⃣ **Derivations are projections.** Each derived table is a pure function of its inputs, applied by *derive → diff → apply*. That makes reprocessing idempotent and turns deletions and out-of-order arrivals into non-events.
-4️⃣ **Every fact carries its evidence.** If you can't show the page, you can't make the claim.
-5️⃣ **Identity is resolved once, at write time**, into normalized keys, not guessed at query time by an LLM.
-6️⃣ **Agents read through tools, not tables.** A small, task-shaped tool surface is part of the data layer's contract.
 
 <br>
 
@@ -127,7 +121,7 @@ As always, please remember the rules:
 
 - A few decisions shape everything downstream:
 
-1️⃣ 👾 **Content-addressed documents.** A document's identity is the SHA-256 of its bytes. Uploading the same file twice returns the existing document at zero cost, which matters a lot once each document costs real money in model calls.
+1️⃣ **Content-addressed documents.** A document's identity is the SHA-256 of its bytes. Uploading the same file twice returns the existing document at zero cost, which matters a lot once each document costs real money in model calls.
 2️⃣ **One writer, many readers.** The ingestion side writes; the MCP server only reads. SQLite in WAL mode lets both share one file, and swapping it for Postgres touches only `db.py` and `layer.py`.
 3️⃣ **Failures are data.** If Bedrock throws `AccessDeniedException` because model access was never enabled, the document is marked `failed` with that message. A log line nobody reads is not error handling.
 
@@ -196,7 +190,7 @@ def _pdf_chunk(data: bytes, page_texts: dict[int, str], first: int, last: int) -
 
 <br>
 
-- 👾 **Converse document names have rules.** A document block's `name` only allows letters, digits, single spaces, hyphens, parentheses and brackets, so `Q3 BOM (final)_v2.pdf` is rejected as is. I name blocks after the slice (`pages 1-8`) and put the real filename in the prompt.
+- **Converse document names have rules.** A document block's `name` only allows letters, digits, single spaces, hyphens, parentheses and brackets, so `Q3 BOM (final)_v2.pdf` is rejected as is. I name blocks after the slice (`pages 1-8`) and put the real filename in the prompt.
 - **Text is indexed too.** Each page (or ~1 KB of prose, or 20 spreadsheet rows) also becomes a *passage* in a full-text index, so agents can still find context the extractor didn't turn into a record.
 - **Two text extractions, two jobs.** Plain text feeds passages and page grounding; layout-preserving text (`extraction_mode="layout"`, which keeps table columns apart) is what the model gets when a slice is too large to attach as a PDF.
 
@@ -282,11 +276,11 @@ resp = client.converse(
 
 - The system prompt is short and opinionated, and each rule exists because of a failure I'd rather prevent than repair:
 
-- record *every* part in reading order, and never skip table rows (models love to summarize long tables);
-- copy part numbers exactly as written, dashes and case included (normalization is my job, not the model's);
-- the document's own item number goes in `part_number`, a vendor's number in `manufacturer_part_number`;
-- `effective_date` is the date the facts take effect, and **never a guess**;
-- `is_parts_list` is true only for complete lists (a BOM, a kit list, a change order restating the full list), because *a part missing from it has been removed*. Reports, quotes and invoices are not parts lists.
+1️⃣ Record *every* part in reading order, and never skip table rows (models love to summarize long tables).
+2️⃣ Copy part numbers exactly as written, dashes and case included (normalization is my job, not the model's).
+3️⃣ The document's own item number goes in `part_number`, a vendor's number in `manufacturer_part_number`.
+4️⃣ `effective_date` is the date the facts take effect, and **never a guess**.
+5️⃣ `is_parts_list` is true only for complete lists (a BOM, a kit list, a change order restating the full list), because *a part missing from it has been removed*. Reports, quotes, and invoices are not parts lists.
 
 <br>
 
@@ -435,14 +429,9 @@ vector = json.loads(resp["body"].read())["embedding"]
 
 <br>
 
-### Batch inference and the cost of a million documents
+### Batch inference
 
 <br>
-
-- Back-of-the-envelope for one structured record per document, with a small, fast text model priced around $1 / $5 per million input / output tokens (check current Bedrock pricing for the one you pick), and about 5k tokens in and 600 out per document:
-
-- 5,000 × $1/M + 600 × $5/M ≈ **$0.008 per document**, so **≈ $8k per million documents** on demand;
-- **[Bedrock batch inference](https://docs.aws.amazon.com/bedrock/latest/userguide/batch-inference.html)** runs the same work asynchronously at half the on-demand price: **≈ $4k per million**.
 
 - A batch job reads JSONL records from S3, each holding the chosen model's **native** request body (not the Converse shape, so the exact fields depend on the model family), and writes results back to S3:
 
@@ -550,7 +539,7 @@ CREATE INDEX links_dst ON links(dst, rel) WHERE retracted_at IS NULL;
 
 <br>
 
-- How to read the figure: every fact is a rectangle, with **valid time** across (when it was true in the world) and **transaction time** up (when we believed it).
+- Every fact is a rectangle, with **valid time** across (when it was true in the world) and **transaction time** up (when we believed it).
 - A query is a point, and the facts it sees are the rectangles under it.
 - The dashed rectangle is the old belief: from January 2024 until 14 January 2025, the system thought BP-7 used the Voltaris cells, with no end date.
 - When ECO-23 was processed on 14 January 2025, that row was retracted, and two rows took its place: Voltaris until 2025-01-12, and Kestrel Energy from 2025-01-12 on.
@@ -991,7 +980,7 @@ def test_two_clocks(pipe, samples):
 <br>
 
 :::ps
-👾 A war story from building this shape: on Postgres, dbt replaces a model by renaming it away and running `drop ... cascade`, which locks every downstream view. Two dbt threads doing that for models that share a downstream view can **deadlock** each other. The fix I liked best was surgical: read `run_results.json` after the build and retry the step only when the failure is a deadlock (twice, 30 seconds apart), instead of turning concurrency down for everyone.
+A war story from building this shape: on Postgres, dbt replaces a model by renaming it away and running `drop ... cascade`, which locks every downstream view. Two dbt threads doing that for models that share a downstream view can **deadlock** each other. The fix I liked best was surgical: read `run_results.json` after the build and retry the step only when the failure is a deadlock (twice, 30 seconds apart), instead of turning concurrency down for everyone.
 :::
 
 <br>
@@ -1065,15 +1054,13 @@ def test_two_clocks(pipe, samples):
 
 <br>
 
-- There is no single right stack, so here are the paths I'd compare, with rough one-time costs for 100k documents (fixed monthly costs depend on your environment, so I left them out):
-
-| Path | How data gets in | Stores | Retrieval | Time model | Trade-off |
-| :--- | :--- | :--- | :--- | :--- | :--- |
-| **Postgres-native** | dbt writes link rows; a job embeds new chunks | pgvector, `tsvector`, the link table | GIN full-text, k-NN, recursive SQL | bitemporal columns, hand-built | ≈ $1k + a bigger instance; one database's limits |
-| **AWS-native** | the pipeline pushes chunks and edges after each load | S3 Vectors, OpenSearch, Neptune Analytics | hybrid BM25 + k-NN; openCypher | hand-built on edges | ≈ $1k + 2–3 managed services |
-| **Temporal KG engine** | each arrival sent as an episode; an LLM extracts | Graphiti on Neo4j, FalkorDB or Kuzu | semantic + keyword + graph walk | bi-temporal edges, built in | ≈ $3k (an LLM call per write) + a graph DB; young libraries |
-| **In-house (this PoC)** | arrival → extract → resolve → project | your tables on either of the first two | memory tools: find, walk, timeline, evidence | episodes + two-clock links | $1–3k + infra; the most to build, no lock-in |
-| **Managed retrieval** | a Bedrock Knowledge Base syncs an S3 prefix | Bedrock KB on S3 Vectors or OpenSearch | top-k retrieval, optional graph | none | ≈ $1k + a vector store; RAG-shaped, no time |
+| Path | How data gets in | Stores | Retrieval | Time model |
+| :--- | :--- | :--- | :--- | :--- |
+| **Postgres-native** | dbt writes link rows; a job embeds new chunks | pgvector, `tsvector`, the link table | GIN full-text, k-NN, recursive SQL | bitemporal columns, hand-built |
+| **AWS-native** | the pipeline pushes chunks and edges after each load | S3 Vectors, OpenSearch, Neptune Analytics | hybrid BM25 + k-NN; openCypher | hand-built on edges |
+| **Temporal KG engine** | each arrival sent as an episode; an LLM extracts | Graphiti on Neo4j, FalkorDB or Kuzu | semantic + keyword + graph walk | bi-temporal edges, built in |
+| **In-house (this PoC)** | arrival → extract → resolve → project | your tables on either of the first two | memory tools: find, walk, timeline, evidence | episodes + two-clock links |
+| **Managed retrieval** | a Bedrock Knowledge Base syncs an S3 prefix | Bedrock KB on S3 Vectors or OpenSearch | top-k retrieval, optional graph | none |
 
 <br>
 
@@ -1139,12 +1126,6 @@ make test
 make demo-offline
 cp .env.example .env && make demo
 ```
-
-<br>
-
-1️⃣ `make test` installs everything into `.venv` and runs the tests (Bedrock is faked).
-2️⃣ `make demo-offline` runs the whole flow with no AWS: samples → stub → data layer → MCP.
-3️⃣ `cp .env.example .env && make demo` runs the same flow on Bedrock.
 
 <br>
 

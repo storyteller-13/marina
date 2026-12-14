@@ -107,7 +107,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - A fundamental property of values functions used throughout RL and DP is that they satisfy recursive relationships
 
-- Solving a RL tasks means finding a policy that achieves a lot of reward over the long run. There is always at least one policy that I better than or equal to all other policies (the optimal policy).
+- Solving an RL task means finding a policy that achieves a lot of reward over the long run. There is always at least one policy that is better than or equal to all other policies (the optimal policy).
 
 - The Bellman optimality equation has a unique solution -> It’s a system of equations, one for each state, so if there are n states, then there are n equations and n unknowns. If the dynamics `p` of the environment are known, then one can solve this system of equations using any one of a variety of methods for solving nonlinear equations. 
 
@@ -123,7 +123,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-- Dynamic programming refers to a collection of algorithms that can be used to compute optimal policies given a perfect model of the environment as a MDP. They are of limited utility in RL because of this assumption and because of their computational expense.
+- Dynamic programming refers to a collection of algorithms that can be used to compute optimal policies given a perfect model of the environment as an MDP. They are of limited utility in RL because of this assumption and because of their computational expense.
 
 - A common way of obtaining approximate solutions for tasks with continuous states and actions is to quantize the state and action spaces and then apply finite-state DP methods.
 
@@ -141,7 +141,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - To converge correctly, an asynchronous algorithm must continue to update the values of all the states.
 
-- Policy iteration consists of two simultaneous interacting processes: one making the value function consistent with the current policy (policy evaluation) and other making the policy greedy with respect to the current value function (policy improvement).
+- Policy iteration consists of two simultaneous interacting processes: one making the value function consistent with the current policy (policy evaluation) and the other making the policy greedy with respect to the current value function (policy improvement).
 
 - Generalized policy iteration (GPI) -> letting policy evaluation and policy-improvement processes interact, independent of the granularity and other details of the two processes. If both the evaluation process and the improvement process stabilize (no long produce changes), then the value function and policy must be optimal.
 
@@ -242,7 +242,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 - A mode of the environment is anything that an agent can use to predict how the environment will respond to its action. Given a state and an action, a model produces a prediction of the resultant next state and  next reward. If the model is stochastic, then there are several possible next states and next rewards, each with some probability of occurring. Some models produce a description of all possibilities and their probabilities, called distribution models. Other models produce just one of the possibilities, sampled according to the probabilities, called sample models.
 - State-space planning is a search through the state space for an optimal policy or an optimal path to a goal. Actions cause transitions from state to state, and value functions are computed over states.
 - Plan-space planning is a search through the space of plans. Operators transform one plan into another, and value functions are defined over the space of plans.
-- All state-space planning methods share a common structure: 1) computing value functions as a key intermediate step toward improving the policy, and 2) compute value functions by updates of backup operations applied to simulated experience.
+- All state-space planning methods share a common structure: 1) computing value functions as a key intermediate step toward improving the policy, and 2) computing value functions by updates of backup operations applied to simulated experience.
 - Within a planning agent, there are at least two roles for the real experience: it can be used to improve a model (to make it more accurately match the real environment, model-learning) and it can be used to improve the value function and policy using RL methods (direct reinforcement learning).
 - During planning, the Q-planning algorithm randomly samples only from state-action pairs that have previously been experienced, so the model is never queried with a pair about which it has no information. 
 - We use the term search control to refer to the process that selects the starting states and actions for the simulated experiences generated by the model.

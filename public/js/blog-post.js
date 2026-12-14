@@ -34,6 +34,10 @@ function parseInline(text) {
   return resolve(applyEmphasis(escapeHtml(src)));
 }
 
+/** A line holding only `<br>` tags: a spacer between blocks. */
+const SPACER_LINE = /^(?:<br\s*\/?>\s*)+$/i;
+const SPACER_HTML = '<div class="blog-spacer" aria-hidden="true"></div>';
+
 /** The last line of the "our rules" disclaimer; the post summary goes right after it. */
 const DISCLAIMER_MARKER = "living notes that I change as I fancy";
 
@@ -79,9 +83,9 @@ function renderSummary(headings) {
     .join("");
   const label = escapeHtml("Summary");
   return [
-    "<br><br>",
+    SPACER_HTML,
     `<nav class="post-summary" aria-label="${label}"><p><strong>${label}</strong></p><ul>${items}</ul></nav>`,
-    "<br><br>",
+    SPACER_HTML,
   ].join("\n");
 }
 
@@ -219,6 +223,48 @@ function parseInfoBlock(lines, start, title) {
   return { html, next: Math.min(i + 1, lines.length) };
 }
 
+/** A line that starts with an emoji number: 0️⃣ to 9️⃣ (keycaps) or 🔟. */
+const EMOJI_NUMBER = /^((?:[0-9]️?⃣)|\u{1F51F})\s*(.*)$/u;
+
+/**
+ * Paragraph lines -> HTML blocks. Lines starting with an emoji number become an emoji list
+ * (ol.emoji-list), each item's number in its own column so wrapped text lines up; a line that
+ * follows an item without a number of its own continues that item. Other lines stay a paragraph,
+ * with the author's line breaks kept.
+ */
+function renderParagraphLines(lines, nested) {
+  const blocks = [];
+  let para = [];
+  let items = null;
+  const flushPara = () => {
+    if (para.length) blocks.push(`<p>${parseInline(para.join("\n")).replace(/\n/g, "<br>")}</p>`);
+    para = [];
+  };
+  const flushItems = () => {
+    if (!items) return;
+    const cls = nested && !blocks.length ? "emoji-list emoji-list--nested" : "emoji-list";
+    const lis = items.map(({ num, text }) =>
+      `<li><span class="emoji-list-num">${num}</span><span class="emoji-list-text">${parseInline(text.join("\n")).replace(/\n/g, "<br>")}</span></li>`);
+    blocks.push(`<ol class="${cls}">`, ...lis, "</ol>");
+    items = null;
+  };
+  for (const line of lines) {
+    const m = line.match(EMOJI_NUMBER);
+    if (m) {
+      flushPara();
+      items = items || [];
+      items.push({ num: m[1], text: [m[2]] });
+    } else if (items) {
+      items.at(-1).text.push(line);
+    } else {
+      para.push(line);
+    }
+  }
+  flushPara();
+  flushItems();
+  return blocks;
+}
+
 function markdownToHtml(markdown) {
   const lines = markdown.replace(/\r\n/g, "\n").split("\n");
   const out = [];
@@ -273,6 +319,12 @@ function markdownToHtml(markdown) {
     }
 
     if (!trimmed) {
+      i += 1;
+      continue;
+    }
+
+    if (SPACER_LINE.test(trimmed)) {
+      out.push(SPACER_HTML);
       i += 1;
       continue;
     }
@@ -374,18 +426,21 @@ function markdownToHtml(markdown) {
       continue;
     }
 
+    // An emoji list right under a bullet that leads into it (ends in ":") is indented with that bullet's text.
+    const before = lines.slice(0, i).reverse().find((l) => l.trim());
+    const underLeadIn = Boolean(before && LIST_ITEM.test(before) && before.trim().endsWith(":"));
     const paragraphLines = [trimmed];
     i += 1;
     while (
       i < lines.length &&
       lines[i].trim() &&
+      !SPACER_LINE.test(lines[i].trim()) &&
       !/^(#{1,6}\s+|>\s+|(-|\*)\s+|\d+\.\s+|```|:::|---+$)/.test(lines[i].trim())
     ) {
       paragraphLines.push(lines[i].trim());
       i += 1;
     }
-    // Preserve author line breaks inside paragraphs in rendered posts.
-    out.push(`<p>${parseInline(paragraphLines.join("\n")).replace(/\n/g, "<br>")}</p>`);
+    out.push(...renderParagraphLines(paragraphLines, underLeadIn));
     if (summaryAt === -1 && paragraphLines.some((l) => l.includes(DISCLAIMER_MARKER))) {
       summaryAt = out.length;
     }

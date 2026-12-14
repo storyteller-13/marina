@@ -21,3 +21,6 @@ htmlcov/
 # pre-commit (local env cache when running outside CI)
 .pre-commit-cache/
 
+public/blog/posts/WORKING_ON/
+Claude*
+CLAUDE*

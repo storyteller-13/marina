@@ -434,7 +434,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 #### Thank you, Dr. Legg, for a very good day of wondering logic!
 
-### ⬛️
+#### ⬛️
 
 <br>
 

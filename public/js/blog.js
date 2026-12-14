@@ -62,13 +62,21 @@ async function loadBlog() {
       };
     });
 
+    rendered.sort((a, b) => b.date.localeCompare(a.date));
+
     rendered.forEach((post) => {
+      const year = post.date.match(/^(\d{4})/u)?.[1] || "2026";
+      const yearRoot = document.getElementById(`blog-post-list-${year}`) || listRoot;
+      if (year === "2027") {
+        const emptyMessage = listRoot.querySelector(".blog-year-empty");
+        if (emptyMessage) emptyMessage.remove();
+      }
       const line = document.createElement("p");
       line.className = "blog-line";
       const safeDate = escapeHtml(post.date);
       const safeTitle = titleWithKind(post.title);
       line.innerHTML = `<a class="blog-line-link" href="/blog/${post.safeSlug}.html"><span class="blog-line-date">${safeDate}</span>; ${safeTitle}</a>`;
-      listRoot.appendChild(line);
+      yearRoot.appendChild(line);
     });
   } catch (error) {
     listRoot.innerHTML = `<p class="blog-error">${escapeHtml(error.message)}</p>`;

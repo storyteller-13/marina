@@ -1177,7 +1177,7 @@ probs = softmax(scaled_logits)
 - The time that passed since the user hit the Submit button (or Enter) and then (TTFT) and the moment they receive the first word.
 - The length of TTFT is impacted by many elements, the key ones being the computation of the prefill stage (pre-processing the prompt) and whether the request got its processing immediately upon user request received or whether it had to wait in the queue.
 - It’s important to observe that TTFT w/o a load on a server can be very different from when a server is under a heavy load.
-- If normally the server sends the first token in 1 sec, if the server is already busy processing all the requests it can handle at once and there is a queue, the effective TTFT other than for the first few requests, could easily be much much longer. 
+- If normally the server sends the first token in 1 sec, if the server is already busy processing all the requests it can handle at once and there is a queue, the effective TTFT, other than for the first few requests, could easily be much, much longer. 
 - So usually one should measure an average TTFT and report it together with the number of concurrent requests sent during the benchmark.
 
 <br>
@@ -1306,5 +1306,5 @@ probs = softmax(scaled_logits)
 
 ### Thank you, Stas, for sharing your experience with us! Until next time, my anon friend!
 
-### ⬛️
+#### ⬛️
 

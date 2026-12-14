@@ -102,6 +102,9 @@ House style for anything you write or edit in a post:
    but propose any rewording or new prose first and save it once she approves. Never invent ratings, quotes,
    dates or sources.
 3. After any change under `public/blog/`: `make blog`, and commit the regenerated files with the source.
+   When a post is published (new file in `public/blog/posts/`, or a published title or date changes), also
+   update the monthly TIP in her GitHub profile READMEs with the
+   [profile TIP sync skill](.agents/skills/profile-tip-sync/SKILL.md), without waiting to be asked.
 4. Verify: `make test` and `make lint` for code or HTML; `make check-generated` before committing;
    `make grammar` is advice only. For layout changes, `make server` and look at it (light and dark mode, phone width).
 5. Report in one or two lines: what changed and the URL to see it.
@@ -151,3 +154,16 @@ House style for anything you write or edit in a post:
 
   The final amend changes only the committer date, so skipping the hook there is fine; the first commit
   still runs it.
+
+## README style for Marina
+
+When editing a README for Marina's public projects or profiles, use these conventions while preserving project meaning, required notices, and generated or upstream content:
+
+- Put one fitting emoji in the top-level title, alongside the project or page name.
+- Add a useful index near the top with links to the main sections, and keep it in sync with headings.
+- Separate major sections with a horizontal rule (`---`).
+- Use `<br>` for intentional spacing throughout, including around callouts, examples, and section transitions. Do not put it inside code blocks or where it breaks lists, tables, or badges.
+- Use GitHub callouts such as `> [!NOTE]`, `> [!IMPORTANT]`, `> [!WARNING]`, and `> [!TIP]` when useful. Keep them concise.
+- Keep headings descriptive, relative links valid, and code fences labeled with their language when known.
+- Apply the style to README edits; do not rewrite large or upstream READMEs wholesale unless Marina asks.
+

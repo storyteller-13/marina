@@ -119,11 +119,11 @@ test("adds a summary of the main sections right below the disclaimer", () => {
 
   const [before, after] = html.split("living notes that I change as I fancy.</strong></p>");
   expect(before).not.toContain("post-summary");
-  expect(after.startsWith('\n<br><br>\n<nav class="post-summary" aria-label="Summary">')).toBe(true);
+  expect(after.startsWith('\n<div class="blog-spacer" aria-hidden="true"></div>\n<nav class="post-summary" aria-label="Summary">')).toBe(true);
   expect(after).toContain(
     '<ul><li><a href="#part-i-the-wire">👻 Part I — The Wire</a><ul><li><a href="#detail">detail</a></li></ul></li>'
     + '<li><a href="#part-ii-more">Part II &amp; more</a><ul><li><a href="#detail-2">detail</a></li></ul></li></ul></nav>'
-    + '\n<br><br>\n<p><br></p>',
+    + '\n<div class="blog-spacer" aria-hidden="true"></div>\n<div class="blog-spacer" aria-hidden="true"></div>',
   );
   // repeated headings get unique ids, and every summary link has a target
   expect(after).toContain('<h2 id="detail">');
@@ -547,4 +547,35 @@ test(":::info renders a titled box whose body is regular markdown, and a ::: ins
 
   // A paragraph right above the box is not swallowed into it.
   expect(markdownToHtml(["text", ":::info", "x", ":::"].join("\n"))).toContain('<p>text</p>\n<aside class="blog-info"');
+});
+
+test("emoji-numbered lines render as an emoji list; a following line without a number continues the item", () => {
+  require("../../public/js/blog-post.js");
+  const { markdownToHtml } = window.MarinaBlogPost;
+
+  expect(markdownToHtml(["1️⃣ **One**: a", "more of one", "🔟 ten"].join("\n"))).toBe(
+    '<ol class="emoji-list">\n' +
+      '<li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text"><strong>One</strong>: a<br>more of one</span></li>\n' +
+      '<li><span class="emoji-list-num">🔟</span><span class="emoji-list-text">ten</span></li>\n</ol>',
+  );
+
+  // Lines above the first number stay a paragraph.
+  expect(markdownToHtml(["intro", "2️⃣ two"].join("\n"))).toBe(
+    '<p>intro</p>\n<ol class="emoji-list">\n<li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text">two</span></li>\n</ol>',
+  );
+
+  // Under a bullet that leads into it, the list is nested; otherwise it is not.
+  expect(markdownToHtml(["- Steps:", "", "1️⃣ a"].join("\n"))).toContain('<ol class="emoji-list emoji-list--nested">');
+  expect(markdownToHtml(["- Steps.", "", "1️⃣ a"].join("\n"))).toContain('<ol class="emoji-list">');
+  expect(markdownToHtml(["Steps:", "", "1️⃣ a"].join("\n"))).toContain('<ol class="emoji-list">');
+});
+
+test("a line of <br> is a spacer block, also right after a paragraph line", () => {
+  require("../../public/js/blog-post.js");
+  const { markdownToHtml } = window.MarinaBlogPost;
+  const spacer = '<div class="blog-spacer" aria-hidden="true"></div>';
+  expect(markdownToHtml(["a", "", "<br>", "", "b"].join("\n"))).toBe(`<p>a</p>\n${spacer}\n<p>b</p>`);
+  expect(markdownToHtml(["a", "<br>", "b"].join("\n"))).toBe(`<p>a</p>\n${spacer}\n<p>b</p>`);
+  // An inline <br> inside a line is still a line break.
+  expect(markdownToHtml("a<br>b")).toBe("<p>a<br>b</p>");
 });

@@ -125,8 +125,6 @@ date: {post_date.year}; {post_date.month:02}; {post_date.day:02}
 
 <br>
 
-#### *Hello there, my anon friend!*
-
 #### *Today, we'll explore **{title}**. [Introduce the topic and explain what this post covers.]*
 
 <br>
@@ -178,7 +176,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - [Add the original resources consulted.]
 
-### ⬛️
+#### ⬛️
 """
 
 

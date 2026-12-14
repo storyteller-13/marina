@@ -917,7 +917,7 @@ memory-assisted input = current task + retrieved relevant memories
 - What causes agents to perform poorly sometimes? The LLM messes up: 1) incomplete or short system messages, 2) vague user input, 3) not having access to the right tools, 4) poor tool descriptions, 5) not passing in the right context, 6) poorly formatted tool responses.
 - Most agentic frameworks are neither declarative or imperative orchestration frameworks, but rather just a set of agent abstractions.
 
-- LangGraph is best thought of as a orchestration framework (with both declarative and imperative APIs), with a series of agent abstractions built on top. It is an event-driven framework for building agentic systems. The two most common ways of using it are through: a declarative, graph-based syntax, and agent abstractions (built on top of the lower level framework).
+- LangGraph is best thought of as an orchestration framework (with both declarative and imperative APIs), with a series of agent abstractions built on top. It is an event-driven framework for building agentic systems. The two most common ways of using it are through: a declarative, graph-based syntax, and agent abstractions (built on top of the lower level framework).
 
 - Agentic systems can be represented as nodes and edges. Nodes represent units of work, while edges represent transitions. Nodes and edges are nothing more than normal Python or TypeScript code - so while the structure of the graph is represented in a declarative manner, the inner functioning of the graph’s logic is normal, imperative code. Edges can be either fixed or conditional. So while the structure of the graph is declarative, the path through the graph can be completely dynamic.
 
@@ -1965,7 +1965,7 @@ Any team building production AI agents can benefit:
 
 - Everything is a plugin. The agent is a Bevy app; its tools, commands, sessions, sign-in and terminal view are each a plugin listed in plugins.toml, so any of them can be removed, replaced or added to.
 
-- It rebuilds itself. `/reload` rebuilds the agent with your plugin changes and restarts it in the same session,aand keeps the old build running if the new one does not compile.
+- It rebuilds itself. `/reload` rebuilds the agent with your plugin changes and restarts it in the same session, and keeps the old build running if the new one does not compile.
 
 - Subagents and checkpoints of what shell changed are optional plugins, and the tools work on remote hosts over ssh or any command.
 
@@ -3515,5 +3515,5 @@ Stores memory in `~/.openclaw/workspace/`:
 
 ### That's it for today. I hope you had as much fun reading as I had conducting this research. Thank you for reading, and until next time, my anon friend!
 
-### ⬛️
+#### ⬛️
 

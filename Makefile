@@ -1,10 +1,11 @@
 .PHONY: install server test lint grammar blog new-post check-generated check clean
 
 PORT ?= 8037
-PYTHON := python3
+# Prefer the mise Python when there is one (the system python3 has no dev tools and refuses pip installs).
+PYTHON ?= $(shell mise which python3 2>/dev/null || command -v python3)
 
 install:
-	python3 -m pip install -r requirements-dev.txt
+	$(PYTHON) -m pip install -r requirements-dev.txt
 	npm install
 	pre-commit install
 
@@ -13,7 +14,7 @@ server:
 	cd public && $(PYTHON) -m http.server $(PORT) --bind 127.0.0.1
 
 test:
-	python3 -m pytest tests/ -v
+	$(PYTHON) -m pytest tests/ -v
 	npm test
 
 lint:
@@ -27,10 +28,10 @@ grammar:
 	node scripts/check-grammar.js
 
 blog:
-	python3 scripts/sync-blog-posts.py
+	$(PYTHON) scripts/sync-blog-posts.py
 
 new-post:
-	python3 scripts/new_blog_post.py
+	$(PYTHON) scripts/new_blog_post.py
 
 check-generated:
 	@set -eu; \

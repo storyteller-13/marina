@@ -100,7 +100,7 @@ Therefore, for this report, let us narrow our options to three powerful open-sou
 
 <br>
 
-Now, here are some things that would need be implemented (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):
+Now, here are some things that would need to be implemented (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):
 
 ##### Server-authoritative gameplay
 - movement, combat, cooldowns, damage, and interaction rules on the server
@@ -136,7 +136,7 @@ Now, here are some things that would need be implemented (integrated with Pleiad
 
 <br>
 
-In addition, these are the things that would need be implemented for this engine (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):
+In addition, these are the things that would need to be implemented for this engine (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):
 
 ##### Multiplayer networking and replication
 - which ECS components are replicated, which remain server-only, and which are predicted locally
@@ -171,7 +171,7 @@ In addition, these are the things that would need be implemented for this engine
 
 <br>
 
-In addition, here are some things that would need be implemented for this engine (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):
+In addition, here are some things that would need to be implemented for this engine (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):
 
 ##### Network-enabled game entities 
 - using O3DE's auto-component generation where appropriate, then implement the gameplay behavior
@@ -262,7 +262,7 @@ And an *ever-growing* list of very good (but somehow random) resources on buildi
 
 ### Until next time, my anon friend!
 
-### ⬛
+#### ⬛️
 
 <br>
 
