@@ -10,7 +10,7 @@ date: 2026; 12; 13
 
 #### *Today, we'll look through my SWE setup here in San Francisco, with **many agents at once**: the patterns, the tools, what breaks, and what a sane setup looks like at the end of 2026. Then we'll look at **[Rex](https://www.superlogical.com/rex)**, the new terminal and multiplexer from Superlogical, which is the most interesting multiplayer piece I've seen this year (I'm also a big fan of Herdr and I wrote about my setup [here](https://marina.nullstar.fun/blog/idea_herding.html)).*
 
-#### *A year ago, "using AI to code" meant one chat, one agent, one diff. Today, it's three, five, ten terminals or cards, each with an agent working on its own branch, and a human in the middle reading diffs, answering questions and merging. The interesting engineering problem moved: it's no longer **"can the model write this function?"**, it's **"how do I run a small team of agents without losing my mind, my context, or my main branch?"***
+#### *A year ago, "using AI to code" meant one chat, one agent, one diff. Today, it's three, five, ten terminals or cards, each with an agent working on its own branch, and a human in the middle reading diffs, answering questions, and merging. The interesting engineering problem moved: it's no longer **"can the model write this function?"**, it's **"how do I run a small team of agents without losing my mind, my context, or my main branch?"***
 
 <br>
 
@@ -59,7 +59,7 @@ Tools in this space change every week (one of them changed its *name* two weeks 
 | **Desk** | run and see many agents on one machine | [Conductor](https://www.conductor.build/docs), [Paradev](https://www.ycombinator.com/companies/paradev), [Codex app](https://openai.com/index/introducing-the-codex-app/), [Grok Build's Agents Window](https://unite.ai/spacexsi-unifies-cursor-and-grok-build-around-a-new-agents-window), [Antigravity's Agent Manager](https://antigravity.google), [Rex](https://www.superlogical.com/rex), [Herdr](https://marina.nullstar.fun/blog/idea_herding.html) |
 | **Orchestration** | decide who works on what, and restart the stuck | [Symphony](https://openai.com/index/open-source-codex-orchestration-symphony/) + [Linear](https://linear.app), [Factory Missions](https://factory.ai/product/missions), [Gas Town](https://github.com/gastownhall/gastown), plain shell loops |
 | **Background** | agents that run without your laptop | [Ramp Inspect](https://support.ramp.com/inspect-overview), [Codex cloud](https://developers.openai.com/codex/cloud), [Conductor Cloud](https://www.conductor.build/docs/cloud), [Factory Desktop](https://factory.ai/news/factory-desktop), [Devin](https://devin.ai) |
-| **Session layer** | keep terminals alive, scriptable and observable | [Rex](https://www.superlogical.com/rex) (sessions, [program status](https://www.superlogical.com/rex/docs/build/program-status), resume rules), [tmux](https://github.com/tmux/tmux) before it |
+| **Session layer** | keep terminals alive, scriptable, and observable | [Rex](https://www.superlogical.com/rex) (sessions, [program status](https://www.superlogical.com/rex/docs/build/program-status), resume rules), [tmux](https://github.com/tmux/tmux) before it |
 | **Verification** | trust nothing you didn't test | tests in a labeled pane, reviewer agents, CI, humans on the diff |
 
 <br>
@@ -306,7 +306,7 @@ scripts/verify.sh       one command: is the repo healthy?
 - The usual format is Michael Nygard's (2011): Title, Status, Context, Decision, and Consequences.
 - Status goes from proposed to accepted, and later to superseded or deprecated.
 - Old ADRs are never edited: a newer one replaces them, so the history of *why* stays intact.
-- An agent can draft one (context, options, and tradeoffs), but a human makes and accepts the decision.
+- An agent can draft one (context, options, and trade-offs), but a human makes and accepts the decision.
 - Agents can write the documents, but the decisions belong to people.
 :::
 
@@ -380,7 +380,7 @@ commit ──► tree (root)
 
 1️⃣ **Program status.** Programs report whether they're `working`, `blocked` (waiting on you, with a kind like `permission` or `question`), `done`, or `error`. Rex shows it on tabs and in the session picker, sorting sessions into *working*, *waiting on you*, and *done*, and flags blocked agents. That's the attention problem, solved at the terminal layer. The [Program Status Protocol](https://www.superlogical.com/rex/docs/build/program-status) is just an escape sequence (`OSC 7501 ; state=blocked:kind=permission:... ST`), so any tool can speak it.
 
-2️⃣ **Automatic restarts.** Programs tell Rex the command that resumes them, and after a server update, crash or reboot, Rex brings them back. Which commands it's *allowed* to run is up to your **resume rules**, with built-in rules for Claude Code, Codex, Copilot, Crush, Gemini, OpenCode, and Pi. (This is a security boundary, and the docs treat it like one.)
+2️⃣ **Automatic restarts.** Programs tell Rex the command that resumes them, and after a server update, crash, or reboot, Rex brings them back. Which commands it's *allowed* to run is up to your **resume rules**, with built-in rules for Claude Code, Codex, Copilot, Crush, Gemini, OpenCode, and Pi. (This is a security boundary, and the docs treat it like one.)
 
 3️⃣ **Agents can drive the terminal.** `rex skill setup` installs a skill into Claude Code, Codex, OpenCode, and Pi (plus a session-start hook for Claude Code and Codex), so an agent knows it's in Rex, which session and terminal it's in (`REX_BLOCK`), and how to open tabs, split panes, type into another terminal, and read its screen ([docs](https://www.superlogical.com/rex/docs/automate/agent-skill)). "Run the tests beside you and fix whatever fails" becomes a thing you can just say.
 
@@ -887,7 +887,7 @@ rex -S ssh://me@spaceship ls
 - **Start with two agents, not ten.** Every practitioner I trust says the same: learn the rhythm with two or three, then grow. The ceiling is your review bandwidth, not the tool.
 - **One task, one branch, one worktree, one label.** Never let two agents share a working directory. Name everything, because names are how you (and other agents) address work.
 - **Make "done" mean "tested".** The agent should run the tests itself, in a pane you can read (`rex wait tests`), before it tells you it's finished. Reviewer agents are cheap; use them before you spend your own attention.
-- **Invest in visibility.** A dashboard that tells you which agent is blocked on a permission prompt saves more time than a smarter agent. Program status, notifications and a session picker sorted by "waiting on you" are underrated.
+- **Invest in visibility.** A dashboard that tells you which agent is blocked on a permission prompt saves more time than a smarter agent. Program status, notifications, and a session picker sorted by "waiting on you" are underrated.
 - **Treat resume as a security boundary.** Anything that restarts commands on your behalf is one. Keep resume rules narrow, and never auto-resume with permission checks disabled.
 - **Tickets are a great orchestrator.** If your team already lives in Linear, the Symphony pattern (ticket state as the state machine) gets you most of the way with very little new machinery.
 - **Watch the bill.** Ten agents means ten agents' worth of tokens. Subagents for reading and summarizing, full sessions only for writing.
@@ -904,7 +904,7 @@ rex -S ssh://me@spaceship ls
 - Where should merge conflicts between agents get resolved: by a refinery agent, by the orchestrator re-planning, or by a human?
 - How should resume and permission rules be shared across a team, when the same agent runs on laptops, build boxes, and cloud sandboxes?
 - When the session layer (Rex), the desk (Conductor, the Codex app, Grok Build), and the orchestrator (Symphony, Missions) all start doing each other's jobs, which one becomes the place we actually live?
-- Today the terminal has to learn the state from the harness, or the harness has to speak the terminal's protocol natively.
+- Should the terminal keep learning the state from the harness, or should the harness speak the terminal's protocol natively?
 - How should an agent tell the world it's blocked? Today there are three channels, and none of them covers everything:
 
 1️⃣ **Escape sequence** ([OSC 7501](https://www.superlogical.com/rex/docs/build/program-status)): in-band on the PTY, with no dependencies and harness-agnostic, but only the terminal emulator sees it, and it only exists while the program owns a TTY.

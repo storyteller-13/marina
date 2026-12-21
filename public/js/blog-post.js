@@ -9,6 +9,11 @@ function applyEmphasis(html) {
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 }
 
+/** The studio's name, in capitals, gets the NULLSTAR rainbow (`.brand` in custom.css). */
+function applyBrand(html) {
+  return html.replace(/\bNULLSTAR\b/g, '<span class="brand">NULLSTAR</span>');
+}
+
 /**
  * Inline markdown -> HTML. Code spans, images and links are swapped for placeholders before
  * anything else runs, so their contents are never re-parsed: `a*b*` stays literal inside code,
@@ -28,10 +33,10 @@ function parseInline(text) {
   src = src.replace(/!\[([^\]]*)\]\(([^)]+)\)/g, (_, alt, imgSrc) =>
     slot(`<img src="${escapeHtml(imgSrc.trim())}" alt="${escapeHtml(plain(alt))}" loading="lazy" decoding="async">`));
   src = src.replace(/\[([^\]]+)\]\((https?:\/\/[^\s)]+)\)/g, (_, label, href) =>
-    slot(`<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(href)}">${resolve(applyEmphasis(escapeHtml(label)))}</a>`));
+    slot(`<a target="_blank" rel="noopener noreferrer" href="${escapeHtml(href)}">${resolve(applyBrand(applyEmphasis(escapeHtml(label))))}</a>`));
   src = src.replace(/<br\s*\/?>/gi, () => slot("<br>"));
 
-  return resolve(applyEmphasis(escapeHtml(src)));
+  return resolve(applyBrand(applyEmphasis(escapeHtml(src))));
 }
 
 /** A line holding only `<br>` tags: a spacer between blocks. */

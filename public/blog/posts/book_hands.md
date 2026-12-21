@@ -25,7 +25,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 * A step in encoding this text was achieved through recurrent neural networks (RNNs). These are variants of neural networks that can model sequences as an additional input.
 
-* In 2014, a solution called attention was introduced that highly improved upon the original architecture.4 Attention allows a model to focus on parts of the input sequence that are relevant to one another (“attend” to each other) and amplify their signal.
+* In 2014, a solution called attention was introduced that highly improved upon the original architecture. Attention allows a model to focus on parts of the input sequence that are relevant to one another (“attend” to each other) and amplify their signal.
 
 * “Attention is all you need” paper released in 2017: The authors proposed a network architecture called the Transformer, which was solely based on the attention mechanism and removed the recurrence network.
 
@@ -35,7 +35,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 * BERT: encoder blocks are the same as we saw before: self-attention followed by feedforward neural networks. The input contains an additional token, the [CLS] or classification token, which is used as the representation for the entire input. Often, we use this [CLS] token as the input embedding for fine-tuning the model on specific tasks, like classification.
 
-* we refer to encoder-only models as representation models to differentiate them from decoder-only, which we refer to as generative models. Representation models mainly focus on representing language, for instance, by creating embeddings, and typically do not generate text. In contrast, generative models focus primarily on generating text and typically are not trained to generate embeddings.
+* We refer to encoder-only models as representation models to differentiate them from decoder-only, which we refer to as generative models. Representation models mainly focus on representing language, for instance, by creating embeddings, and typically do not generate text. In contrast, generative models focus primarily on generating text and typically are not trained to generate embeddings.
 
 * A vital part of these completion models is something called the context length or context window. The context length represents the maximum number of tokens the model can process.
 
@@ -140,7 +140,7 @@ vector = model.encode("Best movie ever!")
 
 * After each token generation, we tweak the input prompt for the next generation step by appending the output token to the end of the input prompt.
 
-* Autoregressive models: models that consume their earlier predictions to make later predictions (e.g., the model’s first generated token is used to generate the second token). BERT are not autoregressive.
+* Autoregressive models: models that consume their earlier predictions to make later predictions (e.g., the model’s first generated token is used to generate the second token). BERT is not autoregressive.
 
 * The tokenizer is followed by the neural network (a stack of Transformer blocks that do all of the processing) -> That stack is then followed by the LM head, which translates the output of the stack into probability scores for what the most likely next token is. 
 
@@ -220,7 +220,7 @@ lm_head_output = model.lm_head(model_output[0])
 
 <br>
 
-* The confusion matrix describes four types of predictions we can make: 1) Precision measures how many of the items found are relevant, which indicates the accuracy of the relevant results.; 2) Recall refers to how many relevant classes were found, which indicates its ability to find all relevant results. 3) Accuracy refers to how many correct predictions the model makes out of all predictions, which indicates the overall correctness of the model.; 4) The F1 score balances both precision and recall to create a model’s overall performance.
+* The confusion matrix describes four types of predictions we can make: 1) Precision measures how many of the items found are relevant, which indicates the accuracy of the relevant results; 2) Recall refers to how many relevant classes were found, which indicates its ability to find all relevant results; 3) Accuracy refers to how many correct predictions the model makes out of all predictions, which indicates the overall correctness of the model; 4) The F1 score balances both precision and recall to create a model’s overall performance.
 
 * In zero-shot classification, we have no labeled data, only the labels themselves. The zero-shot model decides how the input is related to the candidate labels.
 
@@ -234,7 +234,7 @@ lm_head_output = model.lm_head(model_output[0])
 
 <br>
 
-* Although there are many methods for text clustering, from graph-based neural networks to centroid-based clustering techniques, a common pipeline that has gained popularity involves three steps and algorithms: 1. Convert the input documents to embeddings with an embedding model; 2. Reduce the dimensionality of embeddings with a dimensionality reduction model.; 3. Find groups of semantically similar documents with a cluster model.
+* Although there are many methods for text clustering, from graph-based neural networks to centroid-based clustering techniques, a common pipeline that has gained popularity involves three steps and algorithms: 1. Convert the input documents to embeddings with an embedding model; 2. Reduce the dimensionality of embeddings with a dimensionality reduction model; 3. Find groups of semantically similar documents with a cluster model.
 
 * This idea of finding themes or latent topics in a collection of textual data is often referred to as topic modeling. Traditionally, it involves finding a set of keywords or phrases that best represent and capture the meaning of the topic.
 
@@ -282,7 +282,7 @@ print(prompt)
 
 <br>
 
-* The temperature controls the randomness or creativity of the text generated. It defines how likely it is to choose tokens that are less probable. The underlying idea is that a temperature of 0 generates the same response every time because it always chooses the most likely word.  A  higher temperature (e.g., 0.8) generally results in a more diverse output while a lower temperature (e.g., 0.2) creates a more deterministic output.
+* The temperature controls the randomness or creativity of the text generated. It defines how likely it is to choose tokens that are less probable. The underlying idea is that a temperature of 0 generates the same response every time because it always chooses the most likely word. A higher temperature (e.g., 0.8) generally results in a more diverse output while a lower temperature (e.g., 0.2) creates a more deterministic output.
 
 * top_p, also known as nucleus sampling, is a sampling technique that controls which subset of tokens (the nucleus) the LLM can consider. It will consider tokens until it reaches their cumulative probability. If we set top_p to 0.1, it will consider tokens until it reaches that value. If we set top_p to 1, it will consider all tokens.
 
@@ -419,7 +419,7 @@ rag.invoke('Income generated')
 
 <br>
 
-* There are several additional techniques to improve the performance of RAG systems: Query rewriting, Multi-query RAG, Multi-hop RAG, Query routing, Agentic RA.
+* There are several additional techniques to improve the performance of RAG systems: Query rewriting, Multi-query RAG, Multi-hop RAG, Query routing, Agentic RAG.
 
 * RAG Evaluation: Fluency, Perceived utility, Citation recall, Citation precision, Faithfulness, Answer relevance.
 
@@ -427,19 +427,19 @@ rag.invoke('Income generated')
 
 ----
 
-## Chapter 9. Multimodal Large Language Model
+## Chapter 9. Multimodal Large Language Models
 
 <br>
 
 * Generalize some of the Transformer’s success to the field of computer vision. The method they came up with is called the Vision Transformer (ViT), which has been shown to do well on image recognition tasks compared to the previously default convolutional neural networks (CNNs).
 
-* ViT relies on an important component of the Transformer architecture, namely the encoder ( responsible for converting textual input into numerical representations before being passed to the decoder).
+* ViT relies on an important component of the Transformer architecture, namely the encoder (responsible for converting textual input into numerical representations before being passed to the decoder).
 
 * Just like we are converting text into tokens of text, we are converting an image into patches of images. The flattened input of image patches can be thought of as the tokens in a piece of text. However, unlike tokens, we cannot just assign each patch with an ID since these patches will rarely be found in other images, unlike the vocabulary of a text. Instead, the patches are linearly embedded to create numerical representations, namely embeddings.
 
 * Multimodal embedding models can create embeddings for multiple modalities in the same vector space.
 
-* CLIP is an embedding model that can compute embeddings of both images and texts. The resulting embeddings lie in the same vector space, which means that the embeddings of images can be compared with the embeddings of text.3 This comparison capability makes CLIP, and similar models, usable for tasks such as: Zero-shot classification, Clustering, Search, Generation.
+* CLIP is an embedding model that can compute embeddings of both images and texts. The resulting embeddings lie in the same vector space, which means that the embeddings of images can be compared with the embeddings of text. This comparison capability makes CLIP, and similar models, usable for tasks such as: Zero-shot classification, Clustering, Search, Generation.
 
 * When we start training, the similarity between the image embedding and text embedding will be low as they are not yet optimized to be within the same vector space. During training, we optimize for the similarity between the embeddings and want to maximize them for similar image/caption pairs and minimize them for dissimilar image/caption pairs.
 
@@ -455,7 +455,7 @@ rag.invoke('Income generated')
 
 * The main purpose of such a model is to be as accurate as possible in representing the textual data as an embedding.
 
-*  We want to capture the semantic nature—the meaning— of documents. If we can capture the core of what the document communicates, we hope to have captured what the document is about.
+* We want to capture the semantic nature—the meaning— of documents. If we can capture the core of what the document communicates, we hope to have captured what the document is about.
 
 * While two-dimensional visualization helps illustrate the proximity and similarity of embeddings, these embeddings typically reside in high-dimensional spaces.
 
@@ -508,7 +508,7 @@ evaluator(embedding_model)
 
 * Softmax loss is generally not advised as there are more performant losses: Cosine similarity, Multiple negatives ranking (MNR) loss.
 
-* Multiple negatives ranking (MNR) loss, often referred to as InfoNCE7 orNTXentLoss, is a loss that uses either positive pairs of sentences or triplets that contain a pair of positive sentences and an additional unrelated sentence. This unrelated sentence is called a negative and represents the dissimilarity between the positive sentences.
+* Multiple negatives ranking (MNR) loss, often referred to as InfoNCE or NTXentLoss, is a loss that uses either positive pairs of sentences or triplets that contain a pair of positive sentences and an additional unrelated sentence. This unrelated sentence is called a negative and represents the dissimilarity between the positive sentences.
 
 * After having generated these positive and negative pairs, we calculate their embeddings and apply cosine similarity. These similarity scores are then used to answer the question, are these pairs negative or positive? In other words, it is treated as a classification task and we can use cross-entropy loss to optimize the model.
 
@@ -528,7 +528,7 @@ evaluator(embedding_model)
 
 * SetFit, Efficient Fine-Tuning with Few Training Examples: 1) Sampling training data; 2) Fine-tuning embedding; 3) Training a classifier (Create a classification head on top of the embedding model and train it using the previously generated training data).
 
-* Not only can SetFit perform few-shot classification tasks, but it also has support for when you have no labels at all, also called zero-shot classification. SetFit generates synthetic examples from the label names to resemble the classification task and thenbtrains a SetFit model on them.
+* Not only can SetFit perform few-shot classification tasks, but it also has support for when you have no labels at all, also called zero-shot classification. SetFit generates synthetic examples from the label names to resemble the classification task and then trains a SetFit model on them.
 
 * NER (named-entity recognition): process of fine-tuning a pretrained BERT model where, instead of classifying entire documents, this procedure allows for the classification of individual tokens and/or words, including people and locations. This is especially helpful for de-identification and anonymization tasks when there is sensitive data.
 
@@ -541,7 +541,7 @@ evaluator(embedding_model)
 <br>
 
 * There are three common steps that lead to creating a high-quality LLM:
-1. Base model: creating a high-quality LLM is to pretrain it on one or more massive text datasets.
+1. Base model: the first step in creating a high-quality LLM is to pretrain it on one or more massive text datasets.
 2. Fine-tuning 1 (supervised fine-tuning)
 3. Fine-tuning 2 (preference tuning)
 
@@ -615,7 +615,7 @@ model = get_peft_model(model, peft_config)
 
 * LLM-as-a-judge was introduced: a separate LLM is asked to judge the quality of the LLM to be evaluated. An interesting variant of this method is pairwise comparison. Two different LLMs will generate an answer to a question and a third LLM will be the judge to declare which is better.
 
-* When we use the Hugging Face stack, preference tuning is eerily similar to the instruction tuning: we still be use TinyLlama but this time an instruction-tuned version that was first trained using full fine-tuning and then further aligned with DPO.
+* When we use the Hugging Face stack, preference tuning is eerily similar to the instruction tuning: we still use TinyLlama but this time an instruction-tuned version that was first trained using full fine-tuning and then further aligned with DPO.
 
 <br>
 

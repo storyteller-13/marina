@@ -38,13 +38,6 @@
 .qa-item:target {
 	box-shadow: 0 0 0 2px rgba(28, 255, 179, 0.55), 0 0 18px rgba(197, 132, 219, 0.35);
 }
-.qa-facts {
-	margin-bottom: 3rem;
-}
-.qa-facts-list {
-	list-style: none;
-	padding-left: 0;
-}
 .qa-question {
 	display: flex;
 	font-family: 'Orbitron', monospace;
@@ -191,35 +184,6 @@
 	border-bottom-color: rgba(197, 132, 219, 0.14);
 }
 
-.markdown-body .qa-warning {
-	margin: 0;
-	padding: 1rem 1.15rem;
-	border: 1px solid rgba(255, 68, 68, 0.4);
-	border-left: 4px solid #ff4444;
-	border-radius: 10px;
-	background: rgba(255, 68, 68, 0.09);
-	box-shadow: 0 0 18px rgba(255, 68, 68, 0.16);
-	color: #b42318;
-}
-.markdown-body .qa-warning p {
-	margin: 0 0 0.8rem;
-	font-size: inherit;
-	line-height: 1.7;
-	color: inherit;
-}
-.markdown-body .qa-warning p:last-child {
-	margin-bottom: 0;
-}
-.markdown-body .qa-warning code {
-	color: inherit;
-	background: rgba(255, 68, 68, 0.12);
-}
-[data-color-mode=dark] .markdown-body .qa-warning {
-	background: rgba(255, 68, 68, 0.1);
-	border-color: rgba(255, 68, 68, 0.45);
-	color: #ff8a8a;
-}
-
 /* Phones: smaller badges and padding so the text keeps most of the width */
 @media (max-width: 767.98px) {
 	.qa-page-wrap h1 {
@@ -262,12 +226,6 @@
 }
 
 /* Sidebar "Connect Professionally" title – same pink as newsletter subscription title */
-.Box-header .highlight-text.news-title-center {
-	color: HotPink;
-}
-[data-color-mode=dark] .Box-header .highlight-text.news-title-center {
-	color: #ff9ecd;
-}
 
 /* Highlighted words in answers (was an inline style) */
 .qa-accent {

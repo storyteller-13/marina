@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -200,14 +199,14 @@
 <p><img src="/blog/assets/raphael.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="hello-there-my-anon-friend"><em>Hello there, my anon friend!</em></h4>
-<h4 id="this-is-the-final-installment-of-our-technical-debt-festival-check-out-part-i-here-and-part-ii-here-as-we-continue-our-research-for-nullstar-s-pleiadesos-alcyone-module-we-ll-take-a-deep-dive-into-the-current-landscape-of-agentic-evaluations-and-benchmarks-we-ll-explore-a-selection-of-relevant-articles-while-examining-some-of-the-most-prominent-projects-in-the-field"><em>This is the final installment of our Technical Debt Festival (check out <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_harness.html">Part I here</a> and <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_memory.html">Part II here</a>). As we continue our research for <a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/">NULLSTAR</a>&#39;s <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">PleiadesOS: ALCYONE</a> module, we&#39;ll take a deep dive into the current landscape of agentic evaluations and benchmarks. We&#39;ll explore a selection of relevant articles while examining some of the most prominent projects in the field.</em></h4>
+<h4 id="this-is-the-final-installment-of-our-technical-debt-festival-check-out-part-i-here-and-part-ii-here-as-we-continue-our-research-for-nullstar-s-pleiadesos-alcyone-module-we-ll-take-a-deep-dive-into-the-current-landscape-of-agentic-evaluations-and-benchmarks-we-ll-explore-a-selection-of-relevant-articles-while-examining-some-of-the-most-prominent-projects-in-the-field"><em>This is the final installment of our Technical Debt Festival (check out <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_harness.html">Part I here</a> and <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_memory.html">Part II here</a>). As we continue our research for <a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/"><span class="brand">NULLSTAR</span></a>&#39;s <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">PleiadesOS: ALCYONE</a> module, we&#39;ll take a deep dive into the current landscape of agentic evaluations and benchmarks. We&#39;ll explore a selection of relevant articles while examining some of the most prominent projects in the field.</em></h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/report_evals_3.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
 <p><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#0-agentic-evals-and-benchmarks-tl-dr">0️⃣🦋 Agentic Evals and Benchmarks TL;DR</a><ul><li><a href="#the-pieces-around-a-benchmark">The Pieces Around a Benchmark</a></li><li><a href="#which-eval-answers-which-question">Which Eval Answers Which Question?</a></li><li><a href="#trusting-scores">Trusting Scores</a></li><li><a href="#a-practical-eval-loop">A Practical Eval Loop</a></li></ul></li><li><a href="#1-notable-projects">1️⃣🦋 Notable Projects</a><ul><li><a href="#coordinators-and-standards">Coordinators and Standards</a></li><li><a href="#coding-benchmarks">Coding Benchmarks</a></li><li><a href="#memory-benchmarks">Memory Benchmarks</a></li><li><a href="#other-benchmarks">Other Benchmarks</a></li></ul></li><li><a href="#2-notable-resources">2️⃣🦋 Notable Resources</a><ul><li><a href="#training-datasets">Training Datasets</a></li><li><a href="#notable-tools">Notable Tools</a></li><li><a href="#notable-readings">Notable Readings</a></li><li><a href="#notable-watches">Notable Watches</a></li></ul></li><li><a href="#3-notable-research-papers">3️⃣🦋 Notable Research Papers</a><ul><li><a href="#memory-evaluation">Memory Evaluation</a></li><li><a href="#coding-agents-and-software-engineering">Coding Agents and Software Engineering</a></li><li><a href="#web-computer-and-workplace-agents">Web, Computer and Workplace Agents</a></li><li><a href="#agent-harnesses-and-runtimes">Agent Harnesses and Runtimes</a></li><li><a href="#tools-skills-and-interfaces">Tools, Skills and Interfaces</a></li><li><a href="#observability-and-failure-analysis">Observability and Failure Analysis</a></li><li><a href="#evaluation-methodology-and-reliability">Evaluation Methodology and Reliability</a></li><li><a href="#privacy-and-safety">Privacy and Safety</a></li></ul></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#0-agentic-evals-and-benchmarks-tl-dr">0️⃣🦋 Agentic Evals and Benchmarks TL;DR</a><ul><li><a href="#the-pieces-around-a-benchmark">The Pieces Around a Benchmark</a></li><li><a href="#which-eval-answers-which-question">Which Eval Answers Which Question?</a></li><li><a href="#trusting-scores">Trusting Scores</a></li><li><a href="#a-practical-eval-loop">A Practical Eval Loop</a></li></ul></li><li><a href="#1-notable-projects">1️⃣🦋 Notable Projects</a><ul><li><a href="#coordinators-and-standards">Coordinators and Standards</a></li><li><a href="#coding-benchmarks">Coding Benchmarks</a></li><li><a href="#memory-benchmarks">Memory Benchmarks</a></li><li><a href="#other-benchmarks">Other Benchmarks</a></li></ul></li><li><a href="#2-notable-resources">2️⃣🦋 Notable Resources</a><ul><li><a href="#training-datasets">Training Datasets</a></li><li><a href="#notable-tools">Notable Tools</a></li><li><a href="#notable-readings">Notable Readings</a></li><li><a href="#notable-watches">Notable Watches</a></li></ul></li><li><a href="#3-notable-research-papers">3️⃣🦋 Notable Research Papers</a><ul><li><a href="#memory-evaluation">Memory Evaluation</a></li><li><a href="#coding-agents-and-software-engineering">Coding Agents and Software Engineering</a></li><li><a href="#web-computer-and-workplace-agents">Web, Computer, and Workplace Agents</a></li><li><a href="#agent-harnesses-and-runtimes">Agent Harnesses and Runtimes</a></li><li><a href="#tools-skills-and-interfaces">Tools, Skills, and Interfaces</a></li><li><a href="#observability-and-failure-analysis">Observability and Failure Analysis</a></li><li><a href="#evaluation-methodology-and-reliability">Evaluation Methodology and Reliability</a></li><li><a href="#privacy-and-safety">Privacy and Safety</a></li></ul></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -441,7 +440,7 @@ tests/test.sh ──▶ /logs/verifier/reward.txt ──▶ score
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>The same model can score and cost differently depending on the harness around it. The chart above is from Arena&#39;s <a target="_blank" rel="noopener noreferrer" href="https://arena.ai/blog/coding-agents-harness-tax">coding agents harness tax</a> post.</li>
+<li>The same model can score and cost differently depending on the harness around it, as Arena&#39;s <a target="_blank" rel="noopener noreferrer" href="https://arena.ai/blog/coding-agents-harness-tax">coding agents harness tax</a> post shows.</li>
 <li>Each trial gets a fresh container and a time limit. The reward is whatever <code>tests/test.sh</code> writes to <code>/logs/verifier/reward.txt</code>.</li>
 <li>Most failures in terminal work are environment problems (a missing package, the wrong Python, a path that changed), not reasoning failures. Read the agent&#39;s command log before blaming the model.</li>
 <li>Single runs are noisy. Report the pass rate with the number of attempts per task.</li>
@@ -1639,7 +1638,7 @@ check:  final message reports the missing file  -&gt; pass
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/promptfoo/promptfoo">Promptfoo</a>: A CLI and library for evaluating and red-teaming LLM-based apps. It is used to test prompts and agents and to find security issues before they reach users.</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/EleutherAI/lm-evaluation-harness">EleutherAI LM Evaluation Harness</a>: The widely used harness for running language model benchmarks, with support for many model backends. Recent versions added plugins for custom backends, filters, and metrics, along with a CLI that has subcommands and YAML configuration.</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/NVIDIA-NeMo/Evaluator">NVIDIA NeMo Evaluator</a>: An LLM evaluation framework with benchmark environments, pluggable solvers, an interceptor proxy, and multi-format reporting. It has optional integrations, such as Harbor agents and Inspect AI log export.</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/NVIDIA-NeMo/Gym/tree/main">NVIDIA NeMo Gym</a>: A library for evaluating and improving models and agents using environments. It provides infrastructure to develop environments, run evaluation and training at scale, and includes a collection of popular benchmarks and training environments.</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/NVIDIA-NeMo/Gym/tree/main">NVIDIA NeMo Gym</a>: A library for evaluating and improving models and agents using environments. It provides infrastructure to develop environments and run evaluation and training at scale, and it includes a collection of popular benchmarks and training environments.</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/PrimeIntellect-ai/verifiers">Prime Intellect Verifiers</a>: A library for creating environments to train and evaluate LLMs. It integrates with Prime Intellect&#39;s Environments Hub, its prime-rl training framework, and its hosted training platform.</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/AgentOps-AI/agentops">AgentOps</a>: A platform that helps developers build, evaluate, and monitor AI agents, from prototype to production. The app is open source under the MIT license.</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/Arize-ai/openinference">Arize — OpenInference</a>: A set of conventions and plugins that complement OpenTelemetry to enable tracing of AI applications. It works natively with Arize Phoenix and Arize AX, and with any OpenTelemetry-compatible backend.</li>
@@ -1658,7 +1657,7 @@ check:  final message reports the missing file  -&gt; pass
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/lmnr-ai/lmnr">Laminar</a>: An open-source observability platform built for AI agents, with OpenTelemetry-native tracing and signals that flag behaviors such as loops, described in plain English. It also has an SDK and CLI for running evals locally or in CI/CD.</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://docs.nvidia.com/nemo/relay/latest/about-nemo-relay/overview">NVIDIA — NeMo Relay</a>: NeMo Relay manages scopes, middleware, plugins, and lifecycle events for agent systems. Its documentation covers the overview and how to trace agent harness behavior.</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://github.com/NVIDIA/NeMo-Fabric">NVIDIA — NeMo Fabric</a>: NeMo Fabric gives applications, evaluation systems, and rollout platforms one interface for running agent harnesses and custom agents. It lets you compose runs, validate configurations before execution, switch harnesses, and compare normalized results.</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/benchflow-ai/awesome-evals">Awesome Evals</a>: curated list of evaluation resources</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://github.com/benchflow-ai/awesome-evals">Awesome Evals</a>: A curated list of evaluation resources.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -1738,7 +1737,7 @@ check:  final message reports the missing file  -&gt; pass
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="web-computer-and-workplace-agents">Web, Computer and Workplace Agents</h2>
+<h2 id="web-computer-and-workplace-agents">Web, Computer, and Workplace Agents</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2604.10866">OccuBench: Evaluating AI Agents on Real-World Professional Tasks via Language Environment Simulation</a> — Xiaomeng Hu et al., 2026</li>
@@ -1769,7 +1768,7 @@ check:  final message reports the missing file  -&gt; pass
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="tools-skills-and-interfaces">Tools, Skills and Interfaces</h2>
+<h2 id="tools-skills-and-interfaces">Tools, Skills, and Interfaces</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2603.28815">SkillTester: Benchmarking Utility and Security of Agent Skills</a> — Leye Wang et al., 2026</li>

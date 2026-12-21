@@ -1,13 +1,14 @@
 function switchTheme() {
-  setTheme(currentTheme() === 'light' ? 'dark' : 'light');
+  setTheme(currentTheme() === 'light' ? 'dark' : 'light', true);
 }
 
-function setTheme(style) {
+// Only an explicit toggle is remembered; otherwise the page keeps following the system setting.
+function setTheme(style, remember = false) {
   document.querySelectorAll('.isInitialToggle').forEach(elem => {
     elem.classList.remove('isInitialToggle');
   });
   document.documentElement.setAttribute('data-color-mode', style);
-  localStorage.setItem('data-color-mode', style);
+  if (remember) localStorage.setItem('data-color-mode', style);
   document.querySelectorAll("[data-theme-toggle]").forEach(toggle => {
     toggle.setAttribute("aria-pressed", String(style === "dark"));
   });

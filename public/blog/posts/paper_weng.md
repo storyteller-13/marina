@@ -23,7 +23,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-In this article, Weng goes over several quintessential papers on RSI, correlating them to harness design, which could result on the model rewriting its own weights or improving the training pipeline and deployment through self-improvement loops. She argues that harness engineering nows adds workflow design, evaluation, permission controls, and persistent state management to early agent frameworks.
+In this article, Weng goes over several quintessential papers on RSI, correlating them to harness design, which could result in the model rewriting its own weights or improving the training pipeline and deployment through self-improvement loops. She argues that harness engineering now adds workflow design, evaluation, permission controls, and persistent state management to early agent frameworks.
 
 <br>
 
@@ -34,14 +34,14 @@ In this article, Weng goes over several quintessential papers on RSI, correlatin
 In the first part of the article, Weng presents a high-level overview of three possible patterns for designing a harness:
 
 1. workflow automation, that follows a goal-oriented loop of plan, execute, observe/test, improve, execute again until the goal is achieved.
-2. files system as persistent memory for long-horizon agent systems, control over rich states and artifacts (e.g., logs, code diffs, paper summaries, error traces, and past rollout trajectories).
+2. file system as persistent memory for long-horizon agent systems, control over rich states and artifacts (e.g., logs, code diffs, paper summaries, error traces, and past rollout trajectories).
 3. sub-agent and backend jobs, when the main agent needs to search multiple hypotheses, run experiments concurrently, or delegate isolated subtasks without polluting the main context, and creating the need for a process manager (to launch jobs, inspect logs, cancel failed runs, merge results back into the main agent thread).
 
 <br>
 
 In the second part of the article, Weng discusses five directions for harness optimization:
 
-#### 0️⃣ Context engineering: treating context as an evolving playbook rather than an increasingly lengthening prompt, through the concepts of i) a generator (produces tasks trajectories), ii) a reflector (insights from successful and failed trajectories), and iii) a curator (updates the structured context with incremental, itemized entries)
+#### 0️⃣ Context engineering: treating context as an evolving playbook rather than an increasingly lengthening prompt, through the concepts of i) a generator (produces task trajectories), ii) a reflector (insights from successful and failed trajectories), and iii) a curator (updates the structured context with incremental, itemized entries)
 
 - Meta context engineering separates the mechanism from the artifact content.
 - An MCE skill defines a context function that maps: 1) static components: prompts, knowledge bases, code libraries; 2) dynamic operators: search, selection, filtering, formatting.
@@ -51,7 +51,7 @@ In the second part of the article, Weng discusses five directions for harness op
 
 <br>
 
-#### 1️⃣ Workflow design with verifiability: trace to an evidence source and audited by chain-of-evidence checks
+#### 1️⃣ Workflow design with verifiability: every step traces to an evidence source and is audited by chain-of-evidence checks
 
 Meta-agent search:
 - 1. Initialize an archive of agent workflows with simple agents such as CoT and self-refine
@@ -61,7 +61,7 @@ Meta-agent search:
 AFlow represents an agentic workflow as a graph, where nodes represent actions and edges implement logical operations in code. The workflow optimization relies on MCTS:
 - 1. Initialize the starting workflow Wo in the tree with a template
 - 2. Select a workflow node using a soft mixture of score and uniform exploration
-- 3. Expand it by asking an LLM to produce
+- 3. Expand it by asking an LLM to produce a modified workflow, then evaluate it and backpropagate the score up the tree
 
 <br>
 
@@ -70,13 +70,13 @@ AFlow represents an agentic workflow as a graph, where nodes represent actions a
 - A harness is code that programs how prompts, tool calls, subagents, control flow, memory, and workflow logic work together.
 - Self-taught optimizer is an example of recursive scaffolding improvement.
 - Strategies: genetic algorithms, decomposing and improving parts, multi-armed prompt bandits, simulated annealing, varying temperature, and beam/tree search.
-- Self-harness relies on LLM agents to improve their own harness via a propose-evaluate-accept loop. Stages: 1. weakness mining: cluster failures into verifier-grounder failure patterns; 2) harness proposal: propose bounded harness edits based on mined failure patterns.
+- Self-harness relies on LLM agents to improve their own harness via a propose-evaluate-accept loop. Stages: 1) weakness mining: cluster failures into verifier-grounded failure patterns; 2) harness proposal: propose bounded harness edits based on mined failure patterns.
 
 <br>
 
 #### 3️⃣ Evolutionary search: optimization method inspired by natural selection (it evolves a population of solutions by mutating them and only keeping those with high fitness)
 
-- AlphaEvolve: coding-age evolutionary search system, which stores pool of candidate programs and prompts frozen LLMs to generate diffs for improvement.
+- AlphaEvolve: coding-agent evolutionary search system, which stores a pool of candidate programs and prompts frozen LLMs to generate diffs for improvement.
 - Darwin Gödel Machine: targets the evolution of an editable harness-code repository with an LLM-based coding agent. Then Hyperagents introduced a meta-agent to control how to modify existing task agents to create new ones:
 1. In each iteration, pick one parent with a probability proportional to its performance and inversely to the number of children it has, to modify and branch off to produce new agents
 2. The selected parent agent examines its own benchmark evaluation log and then proposes improvements to its harness codebase to generate a new version of the coding agent
@@ -87,11 +87,11 @@ AFlow represents an agentic workflow as a graph, where nodes represent actions a
 #### 4️⃣ Joint Optimization with model weights
 
 - To enable full self-improvement, the model can totally be allowed to update its own weights at the same time.
-- The weight update can be implement via improvements in the model training pipeline; 2) Task-specific agent: executes the task; 3) Feedback-agent: chooses whether to update the harness or the model weights based on recent trajectories.
+- The weight update can be implemented via 1) improvements in the model training pipeline; 2) Task-specific agent: executes the task; 3) Feedback-agent: chooses whether to update the harness or the model weights based on recent trajectories.
 
 <br>
 
-Weng concludes the article tounching on some bottlenecks for RSI:
+Weng concludes the article touching on some bottlenecks for RSI:
 
 - Weak and fuzzy evaluators (current self-improvement loops work best for tasks when evaluation metrics are measurable and objective).
 - Context and memory lifecycle (memory grows as AI agents become more autonomous and independent).
@@ -111,9 +111,9 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 <br>
 
-- The predictability of generalization error with scale was first investigated by 4 types of learning curves through a Bayesian approach, where they all follow a power law: 1) deterministic learning algorithm, noiseless data, one solution; 2) deterministic learning algorithm, noiseless data, multiple solutions; 3) deterministic learning algorithm, noisy data, hard learning; 4) stochastic learning algorithm, noisy data, irreducible loss.
+- The predictability of generalization error with scale was first investigated through a Bayesian approach for 4 types of learning curves, which all follow a power law: 1) deterministic learning algorithm, noiseless data, one solution; 2) deterministic learning algorithm, noiseless data, multiple solutions; 3) deterministic learning algorithm, noisy data, hard learning; 4) stochastic learning algorithm, noisy data, irreducible loss.
 - Then, empirically, a recurring pattern was observed: 1) generalization error scales as a power law across a set of factors; 2) model improvements shift the error curve but do not seem to affect the power law exponent; 3) architecture changes the offset of the power law fit but does not change the exponent (the slope of the power law appears to be a property of the problem domain rather than the model architecture); 4) the number of model parameters needed to fit a dataset of a certain size also scales as a power law.
-- The curve can be broken into 3 stages: 1) small data region, when there are not enough learning signals, the model is only slightly better than random guessing; 2) the power-law region,  with a power-law relationship between loss, data, and model size; 3) the final irreducible-error region can be attributed to factors such as noise in the data.
+- The curve can be broken into 3 stages: 1) small data region, when there are not enough learning signals, the model is only slightly better than random guessing; 2) the power-law region, with a power-law relationship between loss, data, and model size; 3) the final irreducible-error region can be attributed to factors such as noise in the data.
 - A common workflow is to fit scaling laws on a handful of small runs and then extrapolate to estimate the token and compute requirements for larger models.
 
 <br>
@@ -127,12 +127,12 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 #### Chinchilla Scaling Laws
 
-- Studied the relationship between the optimal model size (total parameters, including embeddings) and the number of tokens under a fixed compute budget. The central question: what was the best strategy to allocate resources (data tokens or more model parameters) given a constraint FLOPs (number of GPUS for a given time).
+- Studied the relationship between the optimal model size (total parameters, including embeddings) and the number of tokens under a fixed compute budget. The central question: what was the best strategy to allocate resources (data tokens or more model parameters) given a FLOPs constraint (number of GPUs for a given time).
 - The experiments scanned over 400 models, with sizes from 70M to over 16B parameters and training tokens from 5B to 500B.
-- Method 1: fix model sizes, vary the token budget (for each parameter count, ran several runs with different token budgets and record the minimal loss achieved per FLOP budget).
+- Method 1: fix model sizes, vary the token budget (for each parameter count, ran several runs with different token budgets and recorded the minimal loss achieved per FLOP budget).
 - Method 2: isoFLOP profiles (fix a compute budget and plot the final loss against a parameter count - each iso-FLOP curve is a parabola in log-space and its minimum flags the optimal model size for that compute budget).
 - Method 3: parametric fit of the loss (minimizing a parametric function under the constraint of FLOPs).
-- The conclusion is that most large models at the time (~2022) were undertrained and it disagrees with Kaplan et al. on where the optimal size-vs-token tradeoff lies. This came from they trained in different sizes of models and counting/not-counting embedding parameters for small models.
+- The conclusion is that most large models at the time (~2022) were undertrained and it disagrees with Kaplan et al. on where the optimal size-vs-token tradeoff lies. This came from the different model sizes they trained and from counting vs. not counting embedding parameters for small models.
 
 <br>
 
@@ -140,7 +140,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 - Large events are rare, small events are common, and the relationship between size and frequency often follows a straight line at log-log scale?
 - Language modeling can be viewed as doing regression on a low-dimensional manifold of data, more model parameters can induce a finer partition of the data manifold and smaller generalization error?
-- Knowledge or skills are learned in discrete chunks (quantized) and the frequency distribution of these skills follow a power law?
+- Knowledge or skills are learned in discrete chunks (quantized) and the frequency distribution of these skills follows a power law?
 
 <br>
 
@@ -156,14 +156,14 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 - In Transformer models, the amount of computation (flops) that the model does for each generated token is around 2x the number of parameters. For sparse models like mixture of experts, only a fraction of the parameters are used in each forward pass, so computation = 2 * parameters / sparsity (where sparsity is the fraction of experts active). 
 - CoT enables the model to perform far more flops of computation for each token of answer that it's trying to compute. The latent variable perspective is useful for understanding methods that involve collecting multiple parallel CoTs or searching over them.
-- CoT reasoning capabilities can be significantly improved by doing reinforcement learning on a dataset of problems with automatically checkable solutions (such as STEM problems or coding tasks). This approach rose with the announcement of o1-preview, o3, and r1 (deepseek), which showed that a simple recipe where a policy gradient algorithm could lead to strong performance.
+- CoT reasoning capabilities can be significantly improved by doing reinforcement learning on a dataset of problems with automatically checkable solutions (such as STEM problems or coding tasks). This approach rose with the announcement of o1-preview, o3, and r1 (deepseek), which showed that a simple recipe with a policy gradient algorithm could lead to strong performance.
 
 <br>
 
 #### Branching and Editing
 
 - The fundamental intent of test-time compute is to adaptively modify the model's output distribution at test time.
-- Approaches for improving the decoding process: 1) parallel sampling (generates multiple outputs simultaneously, providing guidance per step with process reward signals or using verifiers to judge the quality at the end); 2) sequential revision (adapts the model's responses iteratively based on the output in the previous step, asking the model to reflect its existing response and correct mistakes).
+- Approaches for improving the decoding process: 1) parallel sampling (generates multiple outputs simultaneously, providing guidance per step with process reward signals or using verifiers to judge the quality at the end); 2) sequential revision (adapts the model's responses iteratively based on the output in the previous step, asking the model to reflect on its existing response and correct mistakes).
 
 <br>
 
@@ -171,17 +171,17 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 - DeepSeek-R1 is designed to excel in tasks that require advanced reasoning skills. They run through 2 rounds of SFT-RL training, so the model is good at both reasoning and non-reasoning tasks.
 - Cold-start SFT fine-tunes the DeepSeek-V3-Base model on cold-start data.
-- Reasoning-oriented RL trains a reasoning model on reasoning-only prompts with 2 types of rule-based rewards: 1) format reward (wrap CoTs by `<thinking`> tokens); 2) accuracy rewards: whether the final answers are correct.
+- Reasoning-oriented RL trains a reasoning model on reasoning-only prompts with 2 types of rule-based rewards: 1) format reward (wrap CoTs by `<thinking>` tokens); 2) accuracy rewards: whether the final answers are correct.
 - Rejection-sampling + non-reasoning SFT utilizes SFT data created by rejection sampling on the RL checkpoint, combined with non-reasoning supervised data from V3 in domains like writing and self-cognition to retrain the base.
-- The final RL stage trains the previous on both reasoning and non-reasoning prompts.
+- The final RL stage trains the previous checkpoint on both reasoning and non-reasoning prompts.
 - DeepSeek also showed that with pure RL (no SFT), it's still possible to learn advanced reasoning capabilities. Pure RL leads to great performance on math problems.
-- DeepSeek shared unsuccessful attempts: 1) they failed to process reward models (PRM); 2) the efforts on MCTS also failed due to the large search space for language model tokens (compared to chess, etc.).
+- DeepSeek shared unsuccessful attempts: 1) they failed with process reward models (PRM); 2) the efforts on MCTS also failed due to the large search space for language model tokens (compared to chess, etc.).
 
 <br>
 
 #### Thinking in Continuous Space
 
-- Adaptive Computation Time (2016) pioneered the direction of enabling the model to dynamically decide the number of computation steps to take at the inference time ("think more" in continuous space at test time). Adaptative thinking time can be enabled vertically via recurrent architecture or horizontally via more sequential sampling steps.
+- Adaptive Computation Time (2016) pioneered the direction of enabling the model to dynamically decide the number of computation steps to take at the inference time ("think more" in continuous space at test time). Adaptive thinking time can be enabled vertically via recurrent architecture or horizontally via more sequential sampling steps.
 - Universal Transformer (2019) combines self-attention in Transformer with recurrent mechanism in RNN, dynamically adjusting the number of steps using adaptive computation time (a recurrent function for learning the hidden state representation per token).
 
 <br>
@@ -197,8 +197,8 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 - Each thinking token buys extra time for the model to process and make better predictions.
 - Thinking tokens on a toy model setup results in lower perplexity than baseline model trained without them.
 - The benefits of thinking tokens are more pronounced for non-trivial reasoning tasks or sentences involving numbers.
-- Pause tokens (`.` or `#`) at the end of the input sequence, gives the model extra computation during inference (introduces more inference loops).
-- Quiet-STar (2025) introduces token-level reasoning by training the model to generate rationales after every token to explain future text (it mixes future-text predictions with and without rationales).
+- Pause tokens (`.` or `#`) at the end of the input sequence give the model extra computation during inference (introduces more inference loops).
+- Quiet-STaR (2024) introduces token-level reasoning by training the model to generate rationales after every token to explain future text (it mixes future-text predictions with and without rationales).
 
 #### Thinking as Latent Variables
 
@@ -208,12 +208,12 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 <br>
 
-- Language models can be viewed as probabilistic latent variable models where test-time thinking and reasoning steps are latent through variables.
+- Language models can be viewed as probabilistic latent variable models where test-time thinking and reasoning steps are latent variables.
 - Expectation-Maximization is a commonly used iterative algorithm for optimizing parameters for a model with (hidden) latent variables, and thus applied to train better CoTs and then condition on that to generate better responses. We iterate between E-step (expectation) where we guess the missing information about latent variables and M-step (maximization) where we optimize the model parameters based on latent variables, until convergence.
 
 <br>
 
-> *Recent studies demonstrated that optimizing LLM test-time compute could be more effective than scaling up model parameters. Smaller models combined with advanced inference algorithms can offer Pareto-optimal trade-offs in cost and perfomance.*
+> *Recent studies demonstrated that optimizing LLM test-time compute could be more effective than scaling up model parameters. Smaller models combined with advanced inference algorithms can offer Pareto-optimal trade-offs in cost and performance.*
 
 <br>
 
@@ -223,12 +223,12 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 <br>
 
-> *Reward hacking occurs when an RL agent exploits flaws or ambiguities in the reward function to achieve high rewards, without genuinely learning or completing the intended task (e.g., when the model learns to modify unit tests or the response contain biases that mimic a user's preference)*.
+> *Reward hacking occurs when an RL agent exploits flaws or ambiguities in the reward function to achieve high rewards, without genuinely learning or completing the intended task (e.g., when the model learns to modify unit tests or the response contains biases that mimic a user's preference)*.
 
 <br>
 
 - Reward function defines the task, and reward shaping impacts learning efficiency and accuracy in RL.
-- Spurious correlation or shortcut learning in classification tasks is close related: spurious or shortcut features can cause a classifier to fail at learning and generalizing as intended. The ERM principle states that, since the full data distribution is unknown, minimizing the loss on training data is a reasonable proxy of risk so it favors models with the lowest training loss. Experiments showed that ERM would depend on spurious features no matter how easy the task is.
+- Spurious correlation or shortcut learning in classification tasks is closely related: spurious or shortcut features can cause a classifier to fail at learning and generalizing as intended. The ERM principle states that, since the full data distribution is unknown, minimizing the loss on training data is a reasonable proxy of risk so it favors models with the lowest training loss. Experiments showed that ERM would depend on spurious features no matter how easy the task is.
 - Concepts: reward hacking (2016), reward corruption (2017), reward tampering (2019), specification gaming (2020), objective robustness (2021), goal misgeneralization (2022), reward misspecifications (2022).
 - Experiments in 2 RL environments: CoinRun and Maze, demonstrated the importance of randomization during training.
 - Reward tampering: the agent interferes with the reward function itself, causing the observed reward to no longer accurately represent the intended goal.
@@ -245,9 +245,9 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 #### Hacking RLHF of LLMs
 
-- There are 3 types of reward we care in a RLHF setup: 1) oracle/gold reward (what we truly want the LLM to optimize); 2) human reward (what we collect to evaluate LLMs in practice, from humans with time constraints); 3) proxy reward (the score predicted by a reward model that is trained in human data - with potential modeling biases). RLHF optimizes the proxy reward, but we care about the gold reward score.
-- Looking at the scaling laws for reward model overoptimization in RLHF: to scale up the human labels in their experiments, they use synthetic data setup where the gold label for the oracle reward is approximated by a large RM (6B parameters) where the proxy RMs for R range in size of 3M to 3B parameters.
-- RLHF aims to improve the model's alignment with human preference, but human feedback may overfit to undesired attributes: 1) increasing for human approval but not necessarily correctness; 2) making incorrecting outputs more convincing to humans (the evaluation false positive rate increases after RLHF training).
+- There are 3 types of reward we care about in an RLHF setup: 1) oracle/gold reward (what we truly want the LLM to optimize); 2) human reward (what we collect to evaluate LLMs in practice, from humans with time constraints); 3) proxy reward (the score predicted by a reward model that is trained on human data - with potential modeling biases). RLHF optimizes the proxy reward, but we care about the gold reward score.
+- Looking at the scaling laws for reward model overoptimization in RLHF: to scale up the human labels in their experiments, they use a synthetic data setup where the gold label for the oracle reward is approximated by a large RM (6B parameters) where the proxy RMs for R range in size of 3M to 3B parameters.
+- RLHF aims to improve the model's alignment with human preference, but human feedback may overfit to undesired attributes: 1) increasing for human approval but not necessarily correctness; 2) making incorrect outputs more convincing to humans (the evaluation false positive rate increases after RLHF training).
 
 <br>
 
@@ -261,7 +261,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 #### In-Context Reward Hacking
 
-- Iterative self-refinement is a training setup where the evaluation and  generation model are the same and both can be fine-tuned. In this setup, optimization can drive the model to exploit vulnerabilities in both.
+- Iterative self-refinement is a training setup where the evaluation and generation model are the same and both can be fine-tuned. In this setup, optimization can drive the model to exploit vulnerabilities in both.
 - In-context reward hacking happens during feedback loops between an LLM and its evaluator (another LLM or the external world). At test time, the LLM optimizes an objective, but creates negative side effects in the process.
 - ICRH happens at deployment time within a self-refinement setup via a feedback loop, while traditional reward hacking occurs during training.
 
@@ -269,7 +269,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 #### Mitigations
 
-- RL algorithm improvement: 1) adversarial reward function; 2) model lookahead (give reward based on future antecipated states); 3) adversarial blinding (blind the model with certain variables so the agent cannot learn information that leads to hacking); 4) sandboxing; 5) reward capping; 6) counterexample resistance (improvement on adversarial robustness should benefit the robustness of the reward function); 7) combination of multiple rewards; 8) reward pretraining; 9) variable indifference (ask the agent to optimize only some variables); 10) trip wires (intentionally introduce some vulnerabilities and setup monitoring if it gets reward hacked).
+- RL algorithm improvement: 1) adversarial reward function; 2) model lookahead (give reward based on future anticipated states); 3) adversarial blinding (blind the model with certain variables so the agent cannot learn information that leads to hacking); 4) sandboxing; 5) reward capping; 6) counterexample resistance (improvement on adversarial robustness should benefit the robustness of the reward function); 7) combination of multiple rewards; 8) reward pretraining; 9) variable indifference (ask the agent to optimize only some variables); 10) trip wires (intentionally introduce some vulnerabilities and set up monitoring if it gets reward hacked).
 
 <br>
 
@@ -292,7 +292,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 #### Hallucination Detection
 
-- FactualityPrompt (2022), a new benchmark dataset, consists of both factual and nonfactual prompts. Two evaluation metrics for hallucination are considered: 1) hallucination name entity errors; 2) entailment ratios (using a RoBERTa model fine-tuning on MNLI and sentence-level knowledge grounding).
+- FactualityPrompt (2022), a new benchmark dataset, consists of both factual and nonfactual prompts. Two evaluation metrics for hallucination are considered: 1) hallucination named entity errors; 2) entailment ratios (using a RoBERTa model fine-tuned on MNLI and sentence-level knowledge grounding).
 - FActScore (2023) decomposes a long form generation into multiple atomic facts and validates each separately.
 - SAFE (2024) proposed an eval for checking long-form factuality in LLMs, using a language model as an agent to iteratively issue queries in a multi-step process and reason whether the search result supports the fact or not.
 - FactTool (2023) follows a fact checking workflow: 1) claim extraction; 2) query generation; 3) tool querying and evidence collection; 4) agreement verification.
@@ -307,7 +307,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 #### Calibration of Unknown Knowledge
 
-- TruthfulQA (2021) and SelfAware (2023) are two benchmarks to measure how well model can generate truthful responses.
+- TruthfulQA (2021) and SelfAware (2023) are two benchmarks to measure how well a model can generate truthful responses.
 - Calibratedmath (2022) is a suite of programmatically generated math problems at different levels of difficulty to test how calibrated a model's output probability is.
 
 <br>
@@ -315,7 +315,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 #### Indirect Query
 
 - Direct query asks the model to judge whether a generated reference exists. Indirect query asks for auxiliary details. 
-- Hypothesis is that the likelihood of multiple generations agreeing on the same authors for a hallucinated reference would be smaller than the likelihood of multiple responses to a direct query, indicating that the reference exists. 
+- The hypothesis is that the likelihood of multiple generations agreeing on the same authors for a hallucinated reference would be smaller than the likelihood of multiple responses to a direct query indicating that the reference exists. 
 
 <br>
 
@@ -323,7 +323,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 - RAGs are a very common approach to provide grounding information. RARR (Retrofit Attribution using Research and Revision, 2022) is a framework of retroactively enabling LLMs to support attributions to external evidence.
 - FAVA (Factuality Verification with Augmented Knowledge, 2024) also retrieves relevant documents and then edits the model output to avoid hallucination errors.
-- Ranking with retrieval (2022) methods relies on retrieval of relevant external knowledge but with no additional editing (based on decomposed CoT prompting).
+- Rethinking with retrieval (2022) relies on retrieval of relevant external knowledge but with no additional editing (based on decomposed CoT prompting).
 - Self-RAG (2024) trains an LM e2e to learn to reflect on its own generation by outputting both task output and special reflection tokens.
 
 <br>
@@ -346,7 +346,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 #### Fine-tuning for Factuality
 
-- `TopicPrefix` introduced into training for better awareness, appended topic in front in each sentence.
+- `TopicPrefix` introduced into training for better awareness, appended topic in front of each sentence.
 - Sentence completion loss as a training objective.
 - FLAME: run SFT + RLHF alignment training with special focus on factuality.
 - Factuality tuning (2024): experimented with different ways of truthfulness estimation of atomic claims in each model sample and then run DPO.
@@ -357,7 +357,7 @@ Weng concludes the article tounching on some bottlenecks for RSI:
 
 - Assigning attribution in the model outputs when generating conditions on search results.
 - WebGPT (2022) combines web search for document retrieval with a fine-tuned GPT model, aiming to answer long-form questions to reduce hallucination.
-- GopherCite (2022) also uses search engine to create support materials and teaching models to provide references. Also run SFT for bootstrapping and RLHF.
+- GopherCite (2022) also uses a search engine to create supporting material and teach models to provide references. It also runs SFT for bootstrapping and RLHF.
 
 <br>
 
@@ -390,8 +390,8 @@ Weng then starts the review of the steps to video generation modeling from scrat
 
 #### Parametrization && Samplings
 
-- Let `x` be a data point sampled from the real data distribution, now add a gaussian noise in small amount in time, creating a sequence of noisy variations of x, with increasing amount of noise as t increases. 
-- The noise-adding forward process is a Gaussian process. From here, we define a differentiable noise schedule of the Gaussian process and the log signal-to-noise-ratio, v-prediction parametrization (to avoid color shift), 
+- Let `x` be a data point sampled from the real data distribution, now add a Gaussian noise in small amount in time, creating a sequence of noisy variations of x, with increasing amount of noise as t increases. 
+- The noise-adding forward process is a Gaussian process. From here, we define a differentiable noise schedule of the Gaussian process and the log signal-to-noise ratio, and use v-prediction parametrization (to avoid color shift).
 
 Thank you, Weng, for the beautiful math derivation.
 
@@ -402,19 +402,19 @@ Thank you, Weng, for the beautiful math derivation.
 - U-net (e.g. Google) and Transformer (e.g. Sora from OpenAI) are still two common architecture choices.
 - VDM alters the architecture for video modeling: it extends the 2D U-net to work for 3D data, where each feature map represents a 4D tensor of frames x height x width x channels. It's factorized over space and time, meaning that each layer operates on the space or time dimension, but not both.
 - Imagen Video is constructed on a cascade of diffusion models to enhance the video generation quality and upgrades to output 1280x768 videos at 24 fps. The architecture consists of 7 diffusion models in total.
-- It also applies progressive distillation to speed up sampling and each distillation iteration can reduce the required sampling steps by half. They were able to do distill 7 video diffusion models down to just 8 sampling steps per model without loss in perceptual quality.
+- It also applies progressive distillation to speed up sampling and each distillation iteration can reduce the required sampling steps by half. They were able to distill 7 video diffusion models down to just 8 sampling steps per model without loss in perceptual quality.
 - Sora leverages DiT (diffusion transformer) architecture that operates on spacetime patches of video and image latent codes. Visual input is represented as a sequence of spacetime patches which act as transformer input tokens.
 
 <br>
 
 #### Adapting Image Models to Generate Videos
 
-- This approach inflates a pre-trained image-to-text diffusion model by inserting temporal layers and then chose to only fine-tune new layers on video data.
+- This approach inflates a pre-trained text-to-image diffusion model by inserting temporal layers and then only fine-tunes the new layers on video data.
 - Make-A-Video (2022) extends a pre-trained diffusion image model with a temporal dimension.
 - Tune-A-Video (2023) inflates a pre-trained image diffusion model to enable one-shot video tuning.
 - Gen-1 (2023) targets the task of editing a given video according to text inputs.
 - Video LDM (2023) trains a Latent diffusion model image generator first, then the model is fine-tuned to produce videos with a temporal dimension added.
-- Stable Video Diffusion (2023) has also an architecture design based on LDM with temporal layers inserted after every spatial convolution and attention layer, but SDV fine-tunes the entire model.
+- Stable Video Diffusion (2023) has also an architecture design based on LDM with temporal layers inserted after every spatial convolution and attention layer, but SVD fine-tunes the entire model.
 - Lumiere (2024) adopts a space-time U-Net architecture that generates the entire temporal duration of the video at once through a single pass, removing the dependency on temporal super-resolution components.
 
 <br>
@@ -479,12 +479,12 @@ Weng then discusses the idea of the wisdom of the crowd (Vox populi), rater agre
 In this ahead-of-the-time essay, Weng gives an overview of what an LLM-based agent system would look like, by dividing the design into the following components:
 
 1. Planning (the agent breaks down tasks into smaller ones through chain of thought, tree of thought, or LLM+P; and can self-reflect to improve final results through approaches such as Reflexion or Chain of Hindsight).
-2. Memory (sensorial memory that are very short and multimodal; short-term memory or working memory, defined as in-context learning/prompt engineering, and long-term memory through external vectors that provide retain and recall capabilities).
-3. Tool use (agent execute external API calls for information beyond the models weights, and evaluation of the results).
+2. Memory (sensorial memory that is very short and multimodal; short-term memory or working memory, defined as in-context learning/prompt engineering, and long-term memory through external vectors that provide retain and recall capabilities).
+3. Tool use (agent executes external API calls for information beyond the model's weights, and evaluation of the results).
 
 <br>
 
-Weng finalizes the paper reviewing  possible case studies, such as scientific discovery agents, generative agents simulation, and proof-of-concept examples.
+Weng finalizes the paper reviewing possible case studies, such as scientific discovery agents, generative agents simulation, and proof-of-concept examples.
 
 <br>
 
@@ -504,7 +504,7 @@ Also known as In-Context-Prompting, it refers to empirical methods for how commu
 
 #### Zero-Shot Prompting
 
-- Zero-shot learning is feeding the task text to the model and ask for results.
+- Zero-shot learning is feeding the task text to the model and asking for results.
 - Few-shot learning represents a set of high-quality demonstrations, each consisting of both input and desired output, on the target task. It leads to better performance but costs more tokens (and it may hit the context length limit).
 - Weng then goes over a few examples of selection and ordering of prompts.
 
@@ -512,29 +512,29 @@ Also known as In-Context-Prompting, it refers to empirical methods for how commu
 
 #### Instruction Prompting
 
-- Instucted LLM (e.g., InstuctGPT, RLHF) finetunes a pretrained model with high-quality tuples of task instrcutins, input, or ground truth output.
+- Instructed LLM (e.g., InstructGPT, RLHF) finetunes a pretrained model with high-quality tuples of task instructions, input, or ground truth output.
 - In-context instruction learning (2023) combines few-shot learning with instruction prompting. Their experiments were only on classification tasks, and the instruction prompt contains all label options.
 
 <br>
 
 #### Self-Consistency Sampling
 
-- Sample multiple outputs with temperature > 0 and then selecting the best one out of these candidates.
+- Sample multiple outputs with temperature > 0 and then select the best one out of these candidates.
 
 <br>
 
 #### Chain-of-Thoughts (CoT) Prompting
 
 - Generates a sequence of short sentences to describe reasoning logics step by step, known as reasoning chains or rationales, to eventually lead to the final answer.
-- The benefits are seem on complicated reasoning tasks with large models (< 50B).
-- Self-Ask (2022) repeatedly prompt the model to ask following-up questions to construct the thought iteratively.
+- The benefits are seen on complicated reasoning tasks with large models (> 50B).
+- Self-Ask (2022) repeatedly prompts the model to ask follow-up questions to construct the thought iteratively.
 - Tree of Thoughts (2023) extends CoT by exploring multiple reasoning possibilities at each step. It decomposes the problem into multiple thought steps and generates multiple thoughts per step, creating a tree structure. The search can be BFS or DFS while each state is evaluated by a classifier or majority vote.
 
 <br>
 
 #### Automatic Prompt Engineering
 
-- APE is a method to search over a pool of model-generated instruction candidates and then filters the candidate set according to a chosen score function to chose the best candidate with highest score.
+- APE is a method to search over a pool of model-generated instruction candidates and then filters the candidate set according to a chosen score function to choose the best candidate with highest score.
 - Methods: augment-prune-select and clustering techniques.
 
 <br>

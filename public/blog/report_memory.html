@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -202,7 +201,7 @@
 <p><img src="/blog/assets/dali.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="hello-there-my-anon-friend"><em>Hello there, my anon friend!</em></h4>
-<h4 id="this-is-part-ii-of-iii-of-our-technical-debt-festival-check-out-part-i-here-continuing-our-research-for-nullstar-s-pleiadesos-electra-module-today-we-ll-take-a-deep-dive-into-the-current-landscape-of-agentic-memory-we-ll-be-reading-a-selection-of-research-and-industry-articles-and-examining-the-code-of-some-of-the-most-prominent-projects"><em>This is Part II of III of our technical debt festival (check out <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_harness.html">Part I here</a></strong>). Continuing our research for <strong><a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/">NULLSTAR</a></strong>&#39;s <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">PleiadesOS:ELECTRA</a></strong> module, today we&#39;ll take a deep dive into the current landscape of agentic memory. We&#39;ll be reading a selection of research and industry articles and examining the code of some of the most prominent projects.</em></h4>
+<h4 id="this-is-part-ii-of-iii-of-our-technical-debt-festival-check-out-part-i-here-continuing-our-research-for-nullstar-s-pleiadesos-electra-module-today-we-ll-take-a-deep-dive-into-the-current-landscape-of-agentic-memory-we-ll-be-reading-a-selection-of-research-and-industry-articles-and-examining-the-code-of-some-of-the-most-prominent-projects"><em>This is Part II of III of our technical debt festival (check out <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_harness.html">Part I here</a></strong>). Continuing our research for <strong><a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/"><span class="brand">NULLSTAR</span></a></strong>&#39;s <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">PleiadesOS:ELECTRA</a></strong> module, today we&#39;ll take a deep dive into the current landscape of agentic memory. We&#39;ll be reading a selection of research and industry articles and examining the code of some of the most prominent projects.</em></h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/report_mem_00.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -211,7 +210,7 @@
 <p>As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
 <p><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#0-open-source-ai-agentic-memory-tl-dr">0️⃣🪄 Open-Source AI Agentic Memory TL;DR</a></li><li><a href="#1-open-source-production-memory-systems">1️⃣🪄 Open-Source Production Memory Systems</a><ul><li><a href="#mem0-python-a-memory-api-with-configurable-storage">🟪 Mem0 (Python) (A Memory API with Configurable Storage)</a></li><li><a href="#cognee-python-typescript-rust-graph-and-vector-memory-over-configurable-storage">🟪 Cognee (Python, TypeScript, Rust) (Graph and Vector Memory over Configurable Storage)</a></li><li><a href="#zep-python-typescript-go-temporal-memory-for-evolving-facts">🟪 Zep (Python, TypeScript, Go) (Temporal Memory for Evolving Facts)</a></li><li><a href="#letta-python-typescript-memory-built-into-the-agent-runtime">🟪 Letta (Python, TypeScript) (Memory Built into the Agent Runtime)</a></li><li><a href="#hindsight-python-agent-memory-focused-on-making-agents-learn-over-time-across-sessions">🟪 Hindsight (Python) (Agent memory focused on making agents learn over time across sessions)</a></li><li><a href="#supermemory-typescript-python-context-engine-that-automatically-extracts-profiles-and-manages-memory">🟪 Supermemory (TypeScript, Python) (Context Engine that Automatically Extracts Profiles and Manages Memory)</a></li><li><a href="#honcho-python-typescript-memory-framework-that-helps-agents-build-evolving-understanding-of-people">🟪 Honcho (Python, TypeScript) (Memory Framework that Helps Agents Build Evolving Understanding of People)</a></li><li><a href="#openviking-python-self-evolving-context-filesystem-unifying-memory-knowledge-rag-and-skills">🟪 OpenViking (Python) (Self-Evolving Context Filesystem Unifying Memory, Knowledge RAG, and Skills)</a></li></ul></li><li><a href="#2-how-leading-ai-projects-think-about-memory">2️⃣🪄  How Leading AI Projects Think About Memory</a><ul><li><a href="#a-quick-review-of-hermes-agent-holographic-memory-mvs-hindsight-2026">A Quick Review of Hermes Agent Holographic Memory (MvS + Hindsight, 2026)</a></li><li><a href="#agent-swarms-are-a-distributed-systems-problem-chroma-2026">Agent Swarms are a Distributed Systems Problem (Chroma, 2026)</a></li><li><a href="#dreaming-improving-memory-openai-2026">Dreaming: Improving Memory (OpenAI, 2026)</a></li><li><a href="#how-we-built-agent-builder-s-memory-system-langchain-2026">How We Built Agent Builder’s Memory System (LangChain, 2026)</a></li><li><a href="#autonomous-context-compression-langchain-2026">Autonomous Context Compression (LangChain, 2026)</a></li><li><a href="#organizing-context-in-a-multi-agent-harness-langchain-2026">Organizing Context in a Multi-Agent Harness (LangChain, 2026)</a></li><li><a href="#ai-memory-systems-with-mongodb-atlas-aws-and-claude-mongodb-2025">AI Memory Systems with MongoDB Atlas, AWS and Claude (MongoDB, 2025)</a></li><li><a href="#powering-long-term-memory-for-agents-with-langgraph-mongodb-2026">Powering Long-Term Memory for Agents With LangGraph (MongoDB, 2026)</a></li><li><a href="#building-an-agentic-memory-system-github-2026">Building an Agentic Memory System (Github, 2026)</a></li><li><a href="#architecting-memory-for-ai-agents-red-hat-2026">Architecting Memory for AI agents (Red Hat, 2026)</a></li><li><a href="#amazon-bedrock-agentcore-memory-building-context-aware-agents-amazon-2025">Amazon Bedrock AgentCore Memory: Building context-aware agents (Amazon, 2025)</a></li><li><a href="#titans-miras-helping-ai-have-long-term-memory-google-2025">Titans + MIRAS: Helping AI have long-term memory (Google, 2025)</a></li><li><a href="#the-sleep-framework-google-2026">The Sleep Framework (Google, 2026)</a></li><li><a href="#memory-scaling-for-ai-agents-databricks-2026">Memory scaling for AI agents (Databricks, 2026)</a></li><li><a href="#self-improving-memory-for-agents-perplexity-2026">Self-improving Memory for Agents (Perplexity, 2026)</a></li><li><a href="#context-engineering-for-ai-agents-manus-2025">Context Engineering for AI Agents (Manus, 2025)</a></li><li><a href="#effective-context-engineering-for-ai-agents-anthropic-2025">Effective Context Engineering for AI agents (Anthropic, 2025)</a></li><li><a href="#the-components-of-agent-memory-anthropic-2026">The Components of Agent Memory (Anthropic, 2026)</a></li><li><a href="#agent-memory-needs-its-opentelemetry-moment-lorekit-io-2026">Agent memory needs its OpenTelemetry moment (lorekit.io, 2026)</a></li></ul></li><li><a href="#3-notable-research-papers-on-agentic-memory">3️⃣🪄 Notable Research Papers on Agentic Memory</a><ul><li><a href="#a-survey-of-agent-memory-in-the-second-half-w-huang-et-al-2026">A Survey of Agent Memory in the Second Half (W. Huang et al., 2026)</a></li><li><a href="#from-continuous-thought-to-continuous-memory-sakana-ai-2026">From Continuous Thought to Continuous Memory (Sakana AI, 2026)</a></li><li><a href="#in-the-backlog-for-the-future">In the Backlog for the Future...</a></li></ul></li><li><a href="#4-notable-open-source-projects-on-agentic-memory">4️⃣🪄 Notable Open-Source Projects on Agentic Memory</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#0-open-source-ai-agentic-memory-tl-dr">0️⃣🪄 Open-Source AI Agentic Memory TL;DR</a></li><li><a href="#1-open-source-production-memory-systems">1️⃣🪄 Open-Source Production Memory Systems</a><ul><li><a href="#mem0-python-a-memory-api-with-configurable-storage">🟪 Mem0 (Python) (A Memory API with Configurable Storage)</a></li><li><a href="#cognee-python-typescript-rust-graph-and-vector-memory-over-configurable-storage">🟪 Cognee (Python, TypeScript, Rust) (Graph and Vector Memory over Configurable Storage)</a></li><li><a href="#zep-python-typescript-go-temporal-memory-for-evolving-facts">🟪 Zep (Python, TypeScript, Go) (Temporal Memory for Evolving Facts)</a></li><li><a href="#letta-python-typescript-memory-built-into-the-agent-runtime">🟪 Letta (Python, TypeScript) (Memory Built into the Agent Runtime)</a></li><li><a href="#hindsight-python-agent-memory-focused-on-making-agents-learn-over-time-across-sessions">🟪 Hindsight (Python) (Agent memory focused on making agents learn over time across sessions)</a></li><li><a href="#supermemory-typescript-python-context-engine-that-automatically-extracts-profiles-and-manages-memory">🟪 Supermemory (TypeScript, Python) (Context Engine that Automatically Extracts Profiles and Manages Memory)</a></li><li><a href="#honcho-python-typescript-memory-framework-that-helps-agents-build-evolving-understanding-of-people">🟪 Honcho (Python, TypeScript) (Memory Framework that Helps Agents Build Evolving Understanding of People)</a></li><li><a href="#openviking-python-self-evolving-context-filesystem-unifying-memory-knowledge-rag-and-skills">🟪 OpenViking (Python) (Self-Evolving Context Filesystem Unifying Memory, Knowledge RAG, and Skills)</a></li></ul></li><li><a href="#2-how-leading-ai-projects-think-about-memory">2️⃣🪄  How Leading AI Projects Think About Memory</a><ul><li><a href="#a-quick-review-of-hermes-agent-holographic-memory-mvs-hindsight-2026">A Quick Review of Hermes Agent Holographic Memory (MvS + Hindsight, 2026)</a></li><li><a href="#agent-swarms-are-a-distributed-systems-problem-chroma-2026">Agent Swarms are a Distributed Systems Problem (Chroma, 2026)</a></li><li><a href="#dreaming-improving-memory-openai-2026">Dreaming: Improving Memory (OpenAI, 2026)</a></li><li><a href="#how-we-built-agent-builder-s-memory-system-langchain-2026">How We Built Agent Builder’s Memory System (LangChain, 2026)</a></li><li><a href="#autonomous-context-compression-langchain-2026">Autonomous Context Compression (LangChain, 2026)</a></li><li><a href="#organizing-context-in-a-multi-agent-harness-langchain-2026">Organizing Context in a Multi-Agent Harness (LangChain, 2026)</a></li><li><a href="#ai-memory-systems-with-mongodb-atlas-aws-and-claude-mongodb-2025">AI Memory Systems with MongoDB Atlas, AWS and Claude (MongoDB, 2025)</a></li><li><a href="#powering-long-term-memory-for-agents-with-langgraph-mongodb-2026">Powering Long-Term Memory for Agents With LangGraph (MongoDB, 2026)</a></li><li><a href="#building-an-agentic-memory-system-github-2026">Building an Agentic Memory System (GitHub, 2026)</a></li><li><a href="#architecting-memory-for-ai-agents-red-hat-2026">Architecting Memory for AI agents (Red Hat, 2026)</a></li><li><a href="#amazon-bedrock-agentcore-memory-building-context-aware-agents-amazon-2025">Amazon Bedrock AgentCore Memory: Building context-aware agents (Amazon, 2025)</a></li><li><a href="#titans-miras-helping-ai-have-long-term-memory-google-2025">Titans + MIRAS: Helping AI have long-term memory (Google, 2025)</a></li><li><a href="#the-sleep-framework-google-2026">The Sleep Framework (Google, 2026)</a></li><li><a href="#memory-scaling-for-ai-agents-databricks-2026">Memory scaling for AI agents (Databricks, 2026)</a></li><li><a href="#self-improving-memory-for-agents-perplexity-2026">Self-improving Memory for Agents (Perplexity, 2026)</a></li><li><a href="#context-engineering-for-ai-agents-manus-2025">Context Engineering for AI Agents (Manus, 2025)</a></li><li><a href="#effective-context-engineering-for-ai-agents-anthropic-2025">Effective Context Engineering for AI agents (Anthropic, 2025)</a></li><li><a href="#the-components-of-agent-memory-anthropic-2026">The Components of Agent Memory (Anthropic, 2026)</a></li><li><a href="#agent-memory-needs-its-opentelemetry-moment-lorekit-io-2026">Agent memory needs its OpenTelemetry moment (lorekit.io, 2026)</a></li></ul></li><li><a href="#3-notable-research-papers-on-agentic-memory">3️⃣🪄 Notable Research Papers on Agentic Memory</a><ul><li><a href="#a-survey-of-agent-memory-in-the-second-half-w-huang-et-al-2026">A Survey of Agent Memory in the Second Half (W. Huang et al., 2026)</a></li><li><a href="#from-continuous-thought-to-continuous-memory-sakana-ai-2026">From Continuous Thought to Continuous Memory (Sakana AI, 2026)</a></li><li><a href="#in-the-backlog-for-the-future">In the Backlog for the Future...</a></li></ul></li><li><a href="#4-notable-open-source-projects-on-agentic-memory">4️⃣🪄 Notable Open-Source Projects on Agentic Memory</a></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -950,10 +949,10 @@ def route_memory(content: str, user_id: str, session_id: str) -&gt; str:
 <li>A context query is any user input where the correct response depends on prior interactions, user state, or historical data, and not just the current message.</li>
 </ul>
 <ul>
-<li>From the agent&#39;s perspective, these queries require: 1) Detecting that the user expects continuity with the past., 2) Locating the right memory slice that satisfies this expectation., 3) Providing that memory to the model in a structured way.</li>
+<li>From the agent&#39;s perspective, these queries require: 1) Detecting that the user expects continuity with the past, 2) Locating the right memory slice that satisfies this expectation, 3) Providing that memory to the model in a structured way.</li>
 </ul>
 <ul>
-<li>In production, context queries show up in at least three patterns: 1) User profile and preferences: These include personal details, preferences, and constraints that shape decisions and responses., 2) Session and task state: Plans, intermediate results, and previous tool outputs that affect the current step., 3) Organizational or account context: Shared documents, configs, and policies relevant to a specific workspace or project.</li>
+<li>In production, context queries show up in at least three patterns: 1) User profile and preferences: These include personal details, preferences, and constraints that shape decisions and responses, 2) Session and task state: Plans, intermediate results, and previous tool outputs that affect the current step, 3) Organizational or account context: Shared documents, configs, and policies relevant to a specific workspace or project.</li>
 </ul>
 <ul>
 <li>Incoming user message is classified into routing choices for direct answer, tools, or Mem0-backed memory operations:</li>
@@ -971,7 +970,7 @@ def route_memory(content: str, user_id: str, session_id: str) -&gt; str:
 <li>Instead of multiplexing all memory into a single embedding space, agents can label entries and then selectively query them.</li>
 </ul>
 <ul>
-<li>Common metadata fields: <code>memory_type</code>: &quot;preference&quot;, &quot;task_state&quot;, &quot;observation&quot;, &quot;note&quot;’; <code>scope</code>: &quot;user&quot;, &quot;project&quot;, &quot;global&quot;; <code>project_id</code>, <code>workspace_id</code>, <code>conversation_id</code>: Identifiers for task or organization-scoped memories.</li>
+<li>Common metadata fields: <code>memory_type</code>: &quot;preference&quot;, &quot;task_state&quot;, &quot;observation&quot;, &quot;note&quot;; <code>scope</code>: &quot;user&quot;, &quot;project&quot;, &quot;global&quot;; <code>project_id</code>, <code>workspace_id</code>, <code>conversation_id</code>: Identifiers for task or organization-scoped memories.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <table>
@@ -1625,7 +1624,7 @@ score = similarity
 <li>Staleness isn&#39;t a data quality issue or a bug that you can catch in test. It&#39;s a time problem.</li>
 </ul>
 <ul>
-<li>Two ways a memory goes stale: 1) Decay (any information has a natural expiry), 2) Unconfirmed drift (how AI memory confidence scoring works for a more systematic way to weight a memory by how much it’s been reinforced or contradicted).</li>
+<li>Two ways a memory goes stale: 1) Decay (any information has a natural expiry), 2) Unconfirmed drift (see how AI memory confidence scoring works for a more systematic way to weight a memory by how much it’s been reinforced or contradicted).</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <pre><code>
@@ -1743,7 +1742,7 @@ results = mem.search(query=&quot;What are the user&#39;s editor preferences?&quo
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Episodic: is a specific experience, dated and situated. Its failure is keeping the fact, but dropping the outcome.</li>
+<li>Episodic: a specific experience, dated and situated. Its failure is keeping the fact, but dropping the outcome.</li>
 </ul>
 <pre><code>
 mem.add(
@@ -1800,7 +1799,7 @@ hits = mem.search(
 <li>In humans, sensory memory lasts roughly 200 to 500 milliseconds. It is the buffer where raw perception sits before attention decides what to keep. In AI, this maps to the moment of token ingestion: the message, the tool output, the retrieved chunk, everything landing in the model&#39;s input before any reasoning begins.</li>
 </ul>
 <ul>
-<li>A context window is flat. It treats every token with roughly equal weight, has no concept of what is important versus incidental, and resets completely at the end of every session</li>
+<li>A context window is flat. It treats every token with roughly equal weight, has no concept of what is important versus incidental, and resets completely at the end of every session.</li>
 </ul>
 <ul>
 <li>In Mem0&#39;s architecture, episodic memory maps to session memory, scoped by <code>session_id</code> and designed to expire when the task ends. The system promotes relevant details from episodic to semantic memory and discards the rest.</li>
@@ -1809,7 +1808,7 @@ hits = mem.search(
 <li>Semantic memory is the deepest layer, scoped by <code>user_id</code>. It holds durable facts, relationships, preferences, and learned knowledge that does not expire with a session.</li>
 </ul>
 <ul>
-<li>For the agent&#39;s persona, <code>agent_id</code>, <code>app_id </code>for the product surface, and <code>run_id</code> for a single session or ticket.</li>
+<li>For the agent&#39;s persona, <code>agent_id</code>, <code>app_id</code> for the product surface, and <code>run_id</code> for a single session or ticket.</li>
 </ul>
 <ul>
 <li>The graph memory approach uses an entity extractor to identify nodes and a relations generator to infer labeled edges. A conflict detector flags contradictory information. The result is a memory store that can reason about relationships between things, not just retrieve isolated facts.</li>
@@ -2125,7 +2124,7 @@ hits = mem.search(
 </table>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>For large datasets (under 100k vectors), a flat index is fast and accurate. For scale (1M+ vectors), use HNSW (Hierarchical Navigable Small World) indexes. They trade a small amount of accuracy for massive speed gains and energy efficiency.</li>
+<li>For small datasets (under 100k vectors), a flat index is fast and accurate. For scale (1M+ vectors), use HNSW (Hierarchical Navigable Small World) indexes. They trade a small amount of accuracy for massive speed gains and energy efficiency.</li>
 </ul>
 <ul>
 <li>Do not keep everything. Implement a &quot;Least Recently Used&quot; (LRU) policy for short-term buffers. For long-term storage, use a &quot;relevance score&quot; to periodically prune low-value memories. If a memory has not been retrieved in 6 months, move it to cold storage.</li>
@@ -2532,7 +2531,7 @@ Proactive:  context signal fires → detect relevance → surface → respond
 <li>The problem is a combination of three properties: 1) Long-term state that outlives a single session, 2) Automatic write-back from model outputs or raw user messages, 3) Later recall that assumes stored content is valid context.</li>
 </ul>
 <ul>
-<li>Many agents start with simple memory patterns: 1) Raw transcript storage: Every message goes into a log, and retrieval pulls the most recent k messages., 2) Summarized memory: A background process compresses conversations into summary documents., 3) Vector similarity memory: Messages or summaries are embedded and stored in a vector database. Retrieval returns the nearest neighbors to the current query.</li>
+<li>Many agents start with simple memory patterns: 1) Raw transcript storage: Every message goes into a log, and retrieval pulls the most recent k messages, 2) Summarized memory: A background process compresses conversations into summary documents, 3) Vector similarity memory: Messages or summaries are embedded and stored in a vector database. Retrieval returns the nearest neighbors to the current query.</li>
 </ul>
 <ul>
 <li>Key weaknesses: 1) No trust dimension, only similarity, 2) No control over who can influence which memories, 3) No concept of recency decay or confidence updates, 4) No feedback loop from downstream signals like user corrections.</li>
@@ -2541,7 +2540,7 @@ Proactive:  context signal fires → detect relevance → surface → respond
 <li>Types of memory poisoning in AI agents: 1) User-level preference poisoning, 2) Shared knowledge poisoning, 3) System prompt and tool poisoning, 4) Hallucination feedback loops, 5) Adversarial poisoning.</li>
 </ul>
 <ul>
-<li>Mem0 treats memory as first-class objects, not just chunks of text. This structure allows policies like: 1) Trust human feedback above self-generated content., 2) Keep user preferences private by default., 3) Downweight or expire memories with conflict signals., 4) Restrict retrieval to safe types for certain tools.</li>
+<li>Mem0 treats memory as first-class objects, not just chunks of text. This structure allows policies like: 1) Trust human feedback above self-generated content, 2) Keep user preferences private by default, 3) Downweight or expire memories with conflict signals, 4) Restrict retrieval to safe types for certain tools.</li>
 </ul>
 <ul>
 <li>Other patterns to reduce poisoning: 1) separate preference and factual memories, 2) track source and trust level, 3) use feedback to adjust memory scores, 4) apply moderation and filters at write-time, 5) decay or archive stale and low value memories.</li>
@@ -2670,13 +2669,13 @@ Proactive:  context signal fires → detect relevance → surface → respond
 <h3 id="architecture">Architecture</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Write path as an ECL pipeline. Extract ingests raw input (text, files, turns, tool output). Cognify runs the middle of the write path: chunking, entity and relation extraction, resolution against the existing graph, optional ontology alignment. Load persists into a knowledge graph, a vector index and relational metadata in one operation, so a fact is never in one store and missing from another.</li>
+<li>Write path as an ECL pipeline. Extract ingests raw input (text, files, turns, tool output). Cognify runs the middle of the write path: chunking, entity and relation extraction, resolution against the existing graph, optional ontology alignment. Load persists into a knowledge graph, a vector index, and relational metadata in one operation, so a fact is never in one store and missing from another.</li>
 </ul>
 <ul>
-<li>Graph, vector and relational in one engine. Backends are pluggable: Neo4j, Kuzu or FalkorDB for the graph, LanceDB or pgvector for vectors, Postgres for relational data.</li>
+<li>Graph, vector, and relational in one engine. Backends are pluggable: Neo4j, Kuzu, or FalkorDB for the graph, LanceDB or pgvector for vectors, Postgres for relational data.</li>
 </ul>
 <ul>
-<li>Four verbs. The Cognee 1.0 API exposes <code>remember</code> (ingest and cognify), <code>recall</code> (hybrid retrieval with ranking and a token budget), <code>improve</code> (the feedback loop) and <code>forget</code> (remove a fact and its derived artifacts), mapping to the write path, read path, feedback loop and forgetting operation in the diagram.</li>
+<li>Four verbs. The Cognee 1.0 API exposes <code>remember</code> (ingest and cognify), <code>recall</code> (hybrid retrieval with ranking and a token budget), <code>improve</code> (the feedback loop), and <code>forget</code> (remove a fact and its derived artifacts), mapping to the write path, read path, feedback loop, and forgetting operation in the diagram.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <table>
@@ -2837,7 +2836,7 @@ Proactive:  context signal fires → detect relevance → surface → respond
 <h3 id="ai-agent-memory-architecture"><a target="_blank" rel="noopener noreferrer" href="https://www.cognee.ai/ai-agent-memory-architecture">AI Agent Memory Architecture</a></h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>An AI agent memory architecture is the arrangement of stores, pipelines and interfaces that lets an agent remember things across turns, sessions and tasks instead of starting every call from zero. It’s a system design, not a single database.</li>
+<li>An AI agent memory architecture is the arrangement of stores, pipelines, and interfaces that lets an agent remember things across turns, sessions, and tasks instead of starting every call from zero. It’s a system design, not a single database.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/report_mem_40.webp" alt="" loading="lazy" decoding="async"></p>
@@ -2889,7 +2888,7 @@ Proactive:  context signal fires → detect relevance → surface → respond
 <li>Semantic memory is where the hard engineering is, and it benefits most from a graph: &quot;who owns this service&quot; and &quot;what was true in March&quot; are relationship and time queries, not similarity queries.</li>
 </ul>
 <ul>
-<li>Procedural memory is the least automated: <code>CLAUDE.md</code>, <code>AGENTS.md</code> and <code>.cursor/rules</code> are written by humans, and the feedback loop is what lets the system write some of it.</li>
+<li>Procedural memory is the least automated: <code>CLAUDE.md</code>, <code>AGENTS.md</code>, and <code>.cursor/rules</code> are written by humans, and the feedback loop is what lets the system write some of it.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/report_mem_41.webp" alt="" loading="lazy" decoding="async"></p>
@@ -3066,7 +3065,7 @@ await cognee.remember(&quot;User prefers monthly billing summaries.&quot;, sessi
 </ol>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>When You Need a Knowledge Graph With Your LLM:</p>
-<p>➡️ Multi-hop questions<br>➡️ Fact that changes<br>➡️ Many entities with many relationships<br>➡️ Explainability<br>➡️  Memory across sessions and agents</p>
+<p>➡️ Multi-hop questions<br>➡️ Facts that change<br>➡️ Many entities with many relationships<br>➡️ Explainability<br>➡️  Memory across sessions and agents</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
 <h3 id="temporal-knowledge-graphs"><a target="_blank" rel="noopener noreferrer" href="https://www.cognee.ai/temporal-knowledge-graph">Temporal Knowledge Graphs</a></h3>
@@ -3342,12 +3341,12 @@ async def delete_tenant(tenant_id: str) -&gt; None:
 <li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text">Working memory budget. How many tokens are reserved for injected memories, and what is evicted first?</span></li>
 <li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text">Write trigger. Every turn, end of session, explicit remember calls, or a background job?</span></li>
 <li><span class="emoji-list-num">3️⃣</span><span class="emoji-list-text">Extraction schema and entity resolution. Free-form facts, triples, or a typed ontology; what makes two mentions the same entity?</span></li>
-<li><span class="emoji-list-num">4️⃣</span><span class="emoji-list-text">Conflict policy. Overwrite, append or supersede with validity windows? Only the third answers &quot;what did we believe in March&quot;.</span></li>
+<li><span class="emoji-list-num">4️⃣</span><span class="emoji-list-text">Conflict policy. Overwrite, append, or supersede with validity windows? Only the third answers &quot;what did we believe in March&quot;.</span></li>
 <li><span class="emoji-list-num">5️⃣</span><span class="emoji-list-text">Episodic retention. How long raw logs are kept and when they are summarized.</span></li>
-<li><span class="emoji-list-num">6️⃣</span><span class="emoji-list-text">Retrieval routing and ranking. Which query types go to vector, lexical, graph or episodic search; which signals rank them; are weights learned from feedback?</span></li>
+<li><span class="emoji-list-num">6️⃣</span><span class="emoji-list-text">Retrieval routing and ranking. Which query types go to vector, lexical, graph, or episodic search; which signals rank them; are weights learned from feedback?</span></li>
 <li><span class="emoji-list-num">7️⃣</span><span class="emoji-list-text">Source attribution. Does every injected memory carry provenance?</span></li>
-<li><span class="emoji-list-num">8️⃣</span><span class="emoji-list-text">Forgetting. Can one forget call remove a fact from graph, vector index and log together, within tenant scope?</span></li>
-<li><span class="emoji-list-num">9️⃣</span><span class="emoji-list-text">Scopes, permissions and interface. Which scopes exist, are read, write, delete and share separate rights, and is memory exposed as native tools, MCP, or both?</span></li>
+<li><span class="emoji-list-num">8️⃣</span><span class="emoji-list-text">Forgetting. Can one forget call remove a fact from graph, vector index, and log together, within tenant scope?</span></li>
+<li><span class="emoji-list-num">9️⃣</span><span class="emoji-list-text">Scopes, permissions, and interface. Which scopes exist, are read, write, delete, and share separate rights, and is memory exposed as native tools, MCP, or both?</span></li>
 <li><span class="emoji-list-num">🔟</span><span class="emoji-list-text">Evaluation. Task success with and without memory, retrieval precision, p95 latency.</span></li>
 </ol>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -3435,7 +3434,7 @@ async def delete_tenant(tenant_id: str) -&gt; None:
 <p>An ETL pipeline copies or transforms one value deterministically, lineage is one-to-one, and a single pointer records it exactly. LLM extraction breaks the assumptions behind that pointer in three ways:</p>
 <p>➡️ Many sources, one fact.<br>➡️ Entities merge.<br>➡️ Facts invalidate.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p>Lineage must be set-valued, survive mutation, answer queries. Set-valued links between facts and sources, maintained through mutation and exposed to queries, are relationships, and Zep models them on the graph itself. Three primitives carry the design:</p>
+<p>Lineage must be set-valued, survive mutation, and answer queries. Set-valued links between facts and sources, maintained through mutation and exposed to queries, are relationships, and Zep models them on the graph itself. Three primitives carry the design:</p>
 <p>➡️ Episodes are the raw sources: a chat message, a document chunk, a JSON record. Zep keeps them byte-for-byte as ingested, and they remain retrievable.<br>➡️ Entities are the nodes the LLM extracts across episodes.<br>➡️ Facts are time-stamped relationships on the edges between entities.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -3739,7 +3738,7 @@ $MEMORY_DIR/
 <li>Files in the context repository are designed for progressive disclosure, similar to patterns recommended for <a target="_blank" rel="noopener noreferrer" href="https://agentskills.io/home">agent skills</a>. The filetree structure is always in the system prompt, so folder hierarchy and file names act as navigational signals. Each memory file also includes frontmatter with a description of its contents, similar to the <code>YAML</code> frontmatter in Anthropic&#39;s <code>SKILL.md</code> files.</li>
 </ul>
 <ul>
-<li>Memory formation and learning in agents are single-threaded: if an agent wants to learn from data or a prior trajectory, it processes it sequentially (such with sleep-time agents current), because there&#39;s been no mechanism to coordinate concurrent writes to memory. Git changes this. By giving each subagent an isolated worktree, multiple subagents can process and write to memory concurrently, then merge their changes back through git-based conflict resolution.</li>
+<li>Memory formation and learning in agents are single-threaded: if an agent wants to learn from data or a prior trajectory, it processes it sequentially (as with current sleep-time agents), because there&#39;s been no mechanism to coordinate concurrent writes to memory. Git changes this. By giving each subagent an isolated worktree, multiple subagents can process and write to memory concurrently, then merge their changes back through git-based conflict resolution.</li>
 </ul>
 <ul>
 <li>Letta Code has built-in skills and subagents for memory management designed to work with Context Repositories: 1) Memory initialization, 2) Memory reflection, 3) Memory defragmentation.</li>
@@ -3980,7 +3979,7 @@ response = client.chat.completions.create(
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>What a memory system has:</p>
-<p>➡️ A search step. This can be RAG, grep or semantic search, and something always has to find the relevant pieces.<br>➡️ Chunking. The data gets split into pieces, because it can&#39;t all fit into one model call. That goes for search and for learning.<br>➡️ Learning outside the main conversation. The agent you&#39;re talking to usually isn&#39;t the one deciding what to remember. Learning runs on a schedule or after a trigger.<br>➡️ Code in the app that puts what was found back into the model&#39;s context.</p>
+<p>➡️ A search step. This can be RAG, grep, or semantic search, and something always has to find the relevant pieces.<br>➡️ Chunking. The data gets split into pieces, because it can&#39;t all fit into one model call. That goes for search and for learning.<br>➡️ Learning outside the main conversation. The agent you&#39;re talking to usually isn&#39;t the one deciding what to remember. Learning runs on a schedule or after a trigger.<br>➡️ Code in the app that puts what was found back into the model&#39;s context.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/report_mem_35.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -4130,7 +4129,7 @@ const context = [
 <li>The first collection of models dedicated to AI-native memory and social cognition. They&#39;re trained specifically to do formal logical reasoning over user and agent data to form representations of any entity&#39;s personal identity.</li>
 </ul>
 <ul>
-<li>Neuromancer XR - A model for explicit reasoning, excelling at deduction &amp; factual derivation. XR is a fine-tuned Qwen3-8B model trained on a manually curated dataset of social reasoning traces. It achieves state-of-the art results on memory benchmarks and reasons toward certain conclusions.</li>
+<li>Neuromancer XR - A model for explicit reasoning, excelling at deduction &amp; factual derivation. XR is a fine-tuned Qwen3-8B model trained on a manually curated dataset of social reasoning traces. It achieves state-of-the-art results on memory benchmarks and reasons toward certain conclusions.</li>
 </ul>
 <ul>
 <li>Neuromancer MR (in training) - A model for meta-reasoning--reasoning about reasoning. MR focuses on reaching predictive conclusions, like inductions &amp; abductions, to scaffold patterns &amp; hypotheses over XR traces.</li>
@@ -4152,8 +4151,8 @@ const context = [
 <hr>
 <h2 id="openviking-python-self-evolving-context-filesystem-unifying-memory-knowledge-rag-and-skills">🟪 <a target="_blank" rel="noopener noreferrer" href="https://openviking.ai/">OpenViking (Python)</a> (Self-Evolving Context Filesystem Unifying Memory, Knowledge RAG, and Skills)</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p><em>Context database for AI agents that rather than treating memory as a separate module, it puts every kind of context (memories, resources, and skills) into one directory structure, with semantic retrieval and progressive loading of content. These three types have different lifecycles: resources are static knowledge that users add, memory is extracted by the agent and updated over time, and skills are callable capabilities with fixed definitions.</em></p></blockquote>
-<blockquote><p><em>Everything is laid out as a virtual filesystem addressed with <code>viking:// URIs</code>, so agents can navigate context with familiar commands like ls, find, and grep. These directories are virtual, though, backed by a file system layer and a vector index, so the &quot;filesystem&quot; is really a presentation layer over a database rather than actual files on disk. To save tokens, each piece of context is automatically processed into three levels of detail when it is written, labeled <code>L0</code>, <code>L1</code>, and <code>L2</code>, with the full content loaded only when needed.</em></p></blockquote>
+<blockquote><p><em>Context database for AI agents that, rather than treating memory as a separate module, puts every kind of context (memories, resources, and skills) into one directory structure, with semantic retrieval and progressive loading of content. These three types have different lifecycles: resources are static knowledge that users add, memory is extracted by the agent and updated over time, and skills are callable capabilities with fixed definitions.</em></p></blockquote>
+<blockquote><p><em>Everything is laid out as a virtual filesystem addressed with <code>viking://</code> URIs, so agents can navigate context with familiar commands like ls, find, and grep. These directories are virtual, though, backed by a file system layer and a vector index, so the &quot;filesystem&quot; is really a presentation layer over a database rather than actual files on disk. To save tokens, each piece of context is automatically processed into three levels of detail when it is written, labeled <code>L0</code>, <code>L1</code>, and <code>L2</code>, with the full content loaded only when needed.</em></p></blockquote>
 <blockquote><p><em>Retrieval works recursively through directories instead of relying on a single flat vector search. Memory builds up through sessions: after a session is committed, OpenViking asynchronously extracts user preferences and agent experience into long-term memory, sorting it into six categories (profile, preferences, entities, events, cases, and patterns) and using an LLM to decide what is a duplicate.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -4375,7 +4374,7 @@ viking://resources/my_project/
 </tr>
 <tr>
 <td>Hindsight</td>
-<td>Memory formation, retrieval and reflection</td>
+<td>Memory formation, retrieval, and reflection</td>
 <td>Learning from experience</td>
 </tr>
 </tbody>
@@ -4395,7 +4394,7 @@ plugins:
     default_trust: 0.5
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>HRR deserves a post of its own (so we can all learn together). For now, here are some technical references gathered from the robots: <a target="_blank" rel="noopener noreferrer" href="https://ijcai.org/proceedings/1991/0005.pdf">0</a> <a target="_blank" rel="noopener noreferrer" href="https://redwood.berkeley.edu/wp-content/uploads/2020/08/Plate-HRR-IEEE-TransNN.pdf">1</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2001.11797v4">2</a>, <a target="_blank" rel="noopener noreferrer" href="https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/papers/Kanerva09.pdf">3</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/cs/0412059">4</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2111.06077">5</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2010.07426">6</a>, <a target="_blank" rel="noopener noreferrer" href="https://proceedings.neurips.cc/paper_files/paper/1993/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf">7</a> <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1602.03032">8</a> <a target="_blank" rel="noopener noreferrer" href="https://github.com/itpartypattaya/hermes-plugin-holographic/tree/main">9</a></p></blockquote>
+<blockquote><p>HRR deserves a post of its own (so we can all learn together). For now, here are some technical references gathered from the robots: <a target="_blank" rel="noopener noreferrer" href="https://ijcai.org/proceedings/1991/0005.pdf">0</a>, <a target="_blank" rel="noopener noreferrer" href="https://redwood.berkeley.edu/wp-content/uploads/2020/08/Plate-HRR-IEEE-TransNN.pdf">1</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2001.11797v4">2</a>, <a target="_blank" rel="noopener noreferrer" href="https://cs.uwaterloo.ca/~jhoey/teaching/cogsci600/papers/Kanerva09.pdf">3</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/cs/0412059">4</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2111.06077">5</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2010.07426">6</a>, <a target="_blank" rel="noopener noreferrer" href="https://proceedings.neurips.cc/paper_files/paper/1993/file/edfbe1afcf9246bb0d40eb4d8027d90f-Paper.pdf">7</a>, <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/1602.03032">8</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/itpartypattaya/hermes-plugin-holographic/tree/main">9</a></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
 <h2 id="agent-swarms-are-a-distributed-systems-problem-chroma-2026"><a target="_blank" rel="noopener noreferrer" href="https://www.trychroma.com/engineering/transactions">Agent Swarms are a Distributed Systems Problem (Chroma, 2026)</a></h2>
@@ -4425,7 +4424,7 @@ plugins:
 <li>To summarize the protocol: 1) Lock pages using exclusive locks, 2) Acquire locks at first page read - explicitly not over search results, 3) Wound wait over batch arrival timestamps, 4) Wounded transactions release locks immediately and retry with original timestamp, 5) Durability comes from Chroma Cloud.</li>
 </ul>
 <ul>
-<li>There are two modes of operation that can lead a transaction to be wounded: Waiting to read or waiting to write. For the former, we observed that in approximately 39.7% of wounded transactions, the model would revisit via read or write the page that wounded its prior attempt. For the latter, we observed that of pages written during a wounded transaction&#39;s retry, that 28.2% of modifications share a prefix or suffix with the page causing the wounded abort.</li>
+<li>There are two modes of operation that can lead a transaction to be wounded: Waiting to read or waiting to write. For the former, we observed that in approximately 39.7% of wounded transactions, the model would revisit via read or write the page that wounded its prior attempt. For the latter, we observed that, of pages written during a wounded transaction&#39;s retry, 28.2% of modifications share a prefix or suffix with the page causing the wounded abort.</li>
 </ul>
 <ul>
 <li>Why not store the wiki in git and access it via a filesystem? It&#39;s a natural question to ask. There are two reasons to not go with this approach: First, it requires secondary indexing in a searchable way; else, it incurs massive token costs. Second, git is terrible for resolving merge conflicts.</li>
@@ -4463,7 +4462,7 @@ plugins:
 <p><img src="/blog/assets/report_mem_22.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>The reason it is possible to build complicated agents without any code or any domain specific language (DSL) is that we use a generic agent harness like Deep Agents under the hood. Deep Agents abstracts away a lot of complex context engineering (like summarization, tool call offloading, and planning)</li>
+<li>The reason it is possible to build complicated agents without any code or any domain specific language (DSL) is that we use a generic agent harness like Deep Agents under the hood. Deep Agents abstracts away a lot of complex context engineering (like summarization, tool call offloading, and planning).</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -4473,7 +4472,7 @@ plugins:
 <li>Context compression is an action that reduces the information in an agent’s working memory. Older messages are replaced by a summary or condensed representation of an agent’s progress that preserves what’s relevant to a task. This action is often necessary to accommodate finite context windows and reduce context rot.</li>
 </ul>
 <ul>
-<li>It is not ideal to compact when you’re in the middle of a complex refactor; It is better to compact when you are starting a new task or otherwise believe that prior context will lose relevance.</li>
+<li>It is not ideal to compact when you’re in the middle of a complex refactor; it is better to compact when you are starting a new task or otherwise believe that prior context will lose relevance.</li>
 </ul>
 <ul>
 <li>Compaction could happen at: 1) task boundaries, 2) after extracting a result from a large amount of context, 3) before consuming a large amount of new context, 4) before entering a complex multi-step process, 5) some decision that supersedes prior context.</li>
@@ -4566,7 +4565,7 @@ const memorizerSubagent: SubAgent = {
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="building-an-agentic-memory-system-github-2026"><a target="_blank" rel="noopener noreferrer" href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">Building an Agentic Memory System (Github, 2026)</a></h2>
+<h2 id="building-an-agentic-memory-system-github-2026"><a target="_blank" rel="noopener noreferrer" href="https://github.blog/ai-and-ml/github-copilot/building-an-agentic-memory-system-for-github-copilot/">Building an Agentic Memory System (GitHub, 2026)</a></h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>Cross-agent memory allows agents to remember and learn from experiences across your development workflow, without relying on explicit user instructions.</li>
@@ -4625,7 +4624,7 @@ const memorizerSubagent: SubAgent = {
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>Short-term memory: To create an event, you typically need 3 identifiers.</p>
 <ol class="emoji-list">
-<li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text"><code>memoryId</code>:This is automatically created and returned in the response when you create a new memory resource.</span></li>
+<li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text"><code>memoryId</code>: This is automatically created and returned in the response when you create a new memory resource.</span></li>
 <li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text"><code>actorId</code>: which typically identifies entities in your system (users, agents, project, or combinations),</span></li>
 <li><span class="emoji-list-num">3️⃣</span><span class="emoji-list-text"><code>sessionId</code>: groups related events together.</span></li>
 </ol>
@@ -4722,7 +4721,7 @@ const memorizerSubagent: SubAgent = {
 <li>KV-cache hit rate is the single most important metric for a production-stage AI agent. It directly affects both latency and cost.</li>
 </ul>
 <ul>
-<li>Contexts with identical prefixes can take advantage of   KV-cache, which drastically reduces time-to-first-token (TTFT) and inference cost—whether you&#39;re using a self-hosted model or calling an inference API.</li>
+<li>Contexts with identical prefixes can take advantage of KV-cache, which drastically reduces time-to-first-token (TTFT) and inference cost—whether you&#39;re using a self-hosted model or calling an inference API.</li>
 </ul>
 <ul>
 <li>Avoid dynamically adding or removing tools mid-iteration.</li>
@@ -4816,10 +4815,10 @@ const memorizerSubagent: SubAgent = {
 <p>➡️ an <code>AGENTS.md</code> or <code>CLAUDE.md</code> in most repos, and <code>.cursor/rules/*.mdc</code> in a few<br>➡️ an agent writing files to a <code>/memories</code> directory through Anthropic&#39;s memory tool<br>➡️ Copilot keeping facts about each repo on GitHub&#39;s side<br>➡️ a memory MCP server keeping a <code>JSONL</code> knowledge graph</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>What mattered was what the vendors agreed to stop competing on:</p>
-<p>➡️ A data model: what a span, a metric and a log record are.<br>➡️ Semantic conventions: shared names like <code>service.name and http.*</code>.<br>➡️ A protocol: <code>OTLP</code>, one way to send the data.<br>➡️ Reference implementations: shared SDKs and the <code>Collector</code>.</p>
+<p>➡️ A data model: what a span, a metric, and a log record are.<br>➡️ Semantic conventions: shared names like <code>service.name</code> and <code>http.*</code>.<br>➡️ A protocol: <code>OTLP</code>, one way to send the data.<br>➡️ Reference implementations: shared SDKs and the <code>Collector</code>.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Who writes the memory? In instruction files it&#39;s a person. In the memory tool, Letta and LoreKit, it&#39;s the model. In Mem0 and Graphiti, a service extracts facts from the conversation. A spec doesn&#39;t need to pick one. It needs to record which, so a reader knows how much to trust what it reads.</li>
+<li>Who writes the memory? In instruction files it&#39;s a person. In the memory tool, Letta, and LoreKit, it&#39;s the model. In Mem0 and Graphiti, a service extracts facts from the conversation. A spec doesn&#39;t need to pick one. It needs to record which, so a reader knows how much to trust what it reads.</li>
 </ul>
 <pre><code>
 ---
@@ -4915,7 +4914,7 @@ The test setup does not start it for you.
 <tr>
 <td>Addressed record</td>
 <td>LoreKit</td>
-<td>A record with a scope, key and lifecycle</td>
+<td>A record with a scope, key, and lifecycle</td>
 <td>A scope string + <code>key</code></td>
 <td>Never, unless a TTL is set</td>
 </tr>
@@ -4985,7 +4984,7 @@ The test setup does not start it for you.
 <li>The CMM is a MANN with separate matrix-valued short- and long-term recurrent states.</li>
 </ul>
 <ul>
-<li>Many complex problems require sequential information to be maintained and manipulated across multiple timescales. A model executing an algorithm, for instance, needs to simultaneously track rapidly changing inputs while managing information acquired earlier. Despite their dominance in sequence processing, Transformers can struggle on these tasks that require state tracking. RNNs on the other hand are naturally suited to such tasks, updating a persistent hidden state over time. Architectures like the vanilla RNN, LSTM, and CTM can still struggle however, as they compresses the entire history into a single hidden vector, forcing the same representation to be responsible for both short-term computation and long-term memory.</li>
+<li>Many complex problems require sequential information to be maintained and manipulated across multiple timescales. A model executing an algorithm, for instance, needs to simultaneously track rapidly changing inputs while managing information acquired earlier. Despite their dominance in sequence processing, Transformers can struggle on these tasks that require state tracking. RNNs on the other hand are naturally suited to such tasks, updating a persistent hidden state over time. Architectures like the vanilla RNN, LSTM, and CTM can still struggle however, as they compress the entire history into a single hidden vector, forcing the same representation to be responsible for both short-term computation and long-term memory.</li>
 </ul>
 <ul>
 <li>One of the interesting emergent capabilities of the CTM is its interpretable attention patterns during maze-solving. When tasked with predicting the sequence of actions that traverse from the start to the end of a maze, the CTM’s cross attention follows the correct solution path, even without positional information.</li>
@@ -5001,7 +5000,7 @@ The test setup does not start it for you.
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/abs/2608.15008">Harness the Memory: A Holistic Evaluation of Memory Substrates in Memory Agents</a> — W. Huang et al. (2026)</li>
-<li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2610.35089">Learning to Remember: Advances in Memory Mechanisms for Large Language Models</a> — C. Ha et al.(2026)</li>
+<li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2610.35089">Learning to Remember: Advances in Memory Mechanisms for Large Language Models</a> — C. Ha et al. (2026)</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2512.13564">Memory in the Age of Agents</a> — Y. Hu et al. (2026)</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2604.11811">M*⋆: Every Task Deserves Its Own Memory Harness</a> — W. Pan et al. (2026)</li>
 <li><a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2502.12110">A-Mem: Agentic Memory for LLM Agents</a> — W. Xu et al. (2025)</li>
@@ -5092,10 +5091,10 @@ The test setup does not start it for you.
 <li>🦀 <a target="_blank" rel="noopener noreferrer" href="https://github.com/rtk-ai/icm">icm (Rust)</a>: Permanent memory for AI agents. Single binary, zero dependencies, MCP-native.</li>
 </ul>
 <ul>
-<li>🦀 <a target="_blank" rel="noopener noreferrer" href="https://github.com/chroma-core/chroma">Chroma (Rust)</a>: Data infrastructure for AI. Powers serverless vector, hybrid, and full-text search. It&#39;s extremely fast, cost-effective, scalable and painless. Create a DB and try it out in under 30 seconds. See also how its <strong><a target="_blank" rel="noopener noreferrer" href="https://www.trychroma.com/engineering/hierarchical-spann">hierarchical SPANN index</a></strong> builds and searches 100 million vectors.</li>
+<li>🦀 <a target="_blank" rel="noopener noreferrer" href="https://github.com/chroma-core/chroma">Chroma (Rust)</a>: Data infrastructure for AI. Powers serverless vector, hybrid, and full-text search. It&#39;s extremely fast, cost-effective, scalable, and painless. Create a DB and try it out in under 30 seconds. See also how its <strong><a target="_blank" rel="noopener noreferrer" href="https://www.trychroma.com/engineering/hierarchical-spann">hierarchical SPANN index</a></strong> builds and searches 100 million vectors.</li>
 </ul>
 <ul>
-<li>🦀 <a target="_blank" rel="noopener noreferrer" href="https://github.com/writerslogic/warm">Warm (Rust)</a>: Local memory for agents and apps: full-text and vector search, a memory API and a vector-symbolic fact store in one embeddable Rust engine that makes no network calls.</li>
+<li>🦀 <a target="_blank" rel="noopener noreferrer" href="https://github.com/writerslogic/warm">Warm (Rust)</a>: Local memory for agents and apps: full-text and vector search, a memory API, and a vector-symbolic fact store in one embeddable Rust engine that makes no network calls.</li>
 </ul>
 <ul>
 <li>🦀 <a target="_blank" rel="noopener noreferrer" href="https://github.com/qdrant/qdrant">Qdrant (Rust)</a>: High-performance, massive-scale Vector Database and Vector Search Engine for the next generation of AI.</li>

@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -199,7 +198,7 @@
 <h1 id="hello-starlit-world">🌞 Hello, Starlit World</h1>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>Today I&#39;m excited to talk a little bit about what I&#39;ve been cooking:</p>
-<h5 id="introducing-nullstar-an-agentic-native-game-and-intelligence-studio-or-as-i-like-to-call-it-the-operating-system-for-collective-superintelligence">✨ Introducing NULLSTAR, an agentic-native game and intelligence studio — or as I like to call it, the operating system for collective superintelligence. ✨</h5>
+<h5 id="introducing-nullstar-an-agentic-native-game-and-intelligence-studio-or-as-i-like-to-call-it-the-operating-system-for-collective-superintelligence">✨ Introducing <span class="brand">NULLSTAR</span>, an agentic-native game and intelligence studio — or as I like to call it, the operating system for collective superintelligence. ✨</h5>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>What does that mean exactly? I&#39;ve been building a seven-layer, vertically integrated infrastructure and operating system designed to fundamentally change how multiplayer games, friendship networks, and interactive experiences are created and delivered.</p>
 <p>This operating system, with the prototype codename <strong>PleiadesOS</strong>, is designed to introduce advanced procedural content, ability, and world generation systems, enabling an unprecedented form of nonlinear storytelling through dynamic quests, branching outcomes, and evolving world states governed by flexible rules and alternative Physics. Non-player characters (NPCs) are modeled as autonomous agents with persistent memory, goals, and decision-making capabilities. They adapt to player behavior, enabling players to co-create their experiences — all built on top of current industry tools and standards.</p>
@@ -214,15 +213,15 @@
 <h4 id="2-electra-v1-0-a-multi-layered-memory-harness-powering-our-knowledge-factory-it-manages-short-and-long-term-memory-internal-state-and-context-secure-vaults-and-persistent-storage-compaction-and-summarization-dreaming-as-well-as-graph-based-high-performance-search-and-intelligent-retrieval-written-in-rust-this-module-is-integrated-with-both-maia-and-taygete">2. ELECTRA v1.0: A multi-layered memory harness powering our knowledge factory. It manages short- and long-term memory, internal state and context, secure vaults and persistent storage, compaction and summarization, dreaming, as well as graph-based, high-performance search and intelligent retrieval. Written in Rust, this module is integrated with both MAIA and TAYGETE.</h4>
 <h4 id="3-taygete-v1-0-an-extensible-customizable-composable-adaptive-and-self-improving-harness-wrapper-written-in-rust-and-python-it-enables-agents-to-modify-their-own-runtime-and-integrates-our-observability-driven-adaptation-engine-it-also-offers-native-support-for-a-range-of-additional-tools-and-optional-capabilities-including-monetization-multimodal-integration-and-advanced-caching-the-project-is-planned-for-a-future-open-source-release">3. TAYGETE v1.0: An extensible, customizable, composable, adaptive, and self-improving harness wrapper written in Rust and Python. It enables agents to modify their own runtime and integrates our observability-driven adaptation engine. It also offers native support for a range of additional tools and optional capabilities, including monetization, multimodal integration, and advanced caching. The project is planned for a future open-source release.</h4>
 <h4 id="4-alcyone-v1-0-evals-observability-benchmarking-testing-security-hardening-compliance-and-dashboards-integrated-across-the-operating-system">4. ALCYONE v1.0: Evals, observability, benchmarking, testing, security hardening, compliance, and dashboards. Integrated across the operating system.</h4>
-<h4 id="5-celaeno-v1-0-a-novel-multiplayer-deployment-and-infrastructure-layer-built-around-the-coordinated-orchestration-of-sandboxed-subagents-its-core-written-in-rust-manages-the-agents-runtime-message-queues-and-schedulers-and-is-integrated-accross-the-operating-system">5. CELAENO v1.0: A novel multiplayer deployment and infrastructure layer built around the coordinated orchestration of sandboxed subagents. Its core, written in Rust, manages the agents&#39; runtime message queues and schedulers and is integrated accross the operating system.</h4>
+<h4 id="5-celaeno-v1-0-a-novel-multiplayer-deployment-and-infrastructure-layer-built-around-the-coordinated-orchestration-of-sandboxed-subagents-its-core-written-in-rust-manages-the-agents-runtime-message-queues-and-schedulers-and-is-integrated-across-the-operating-system">5. CELAENO v1.0: A novel multiplayer deployment and infrastructure layer built around the coordinated orchestration of sandboxed subagents. Its core, written in Rust, manages the agents&#39; runtime message queues and schedulers and is integrated across the operating system.</h4>
 <h4 id="6-sterope-v1-0-where-the-game-engines-live-integrated-with-maia-and-taygete">6. STEROPE v1.0: Where the game engines live. Integrated with MAIA and TAYGETE.</h4>
 <h4 id="7-merope-v1-0-proprietary-npc-cognition-engine-integrated-with-sterope">7. MEROPE v1.0: Proprietary NPC cognition engine. Integrated with STEROPE.</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>💡 <em>The global gaming market is valued at $188–290B in 2025 and projected to reach $977B by 2036. The indie segment alone stands at $4.85B — growing at nearly 2× the overall market rate. <strong>NULLSTAR</strong> can be one of the defining companies of this shift.</em></p></blockquote>
+<blockquote><p>💡 <em>The global gaming market is valued at $188–290B in 2025 and projected to reach $977B by 2036. The indie segment alone stands at $4.85B — growing at nearly 2× the overall market rate. <strong><span class="brand">NULLSTAR</span></strong> can be one of the defining companies of this shift.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h1 id="logic-13-the-flagship-superintelligent-world">🌞 LOGIC-13: The Flagship Superintelligent World</h1>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p><strong>NULLSTAR</strong> is built to host magical interactions. Its first mission will be to dogfood <strong>PleiadesOS</strong> through my own sci-fi mystical MMO universe, <strong>LOGIC-13</strong>: a never-ending universe filled with the coolest puzzles, one that infinitely adapts and evolves, where real friends meet and co-create new branches of the story together. An agentic-native living universe in which (super)intelligence itself becomes part of the gameplay. I can&#39;t tell you much more just yet. It&#39;s a surprise coming in 2027 for all the good people in the world.</p>
+<p><strong><span class="brand">NULLSTAR</span></strong> is built to host magical interactions. Its first mission will be to dogfood <strong>PleiadesOS</strong> through my own sci-fi mystical MMO universe, <strong>LOGIC-13</strong>: a never-ending universe filled with the coolest puzzles, one that infinitely adapts and evolves, where real friends meet and co-create new branches of the story together. An agentic-native living universe in which (super)intelligence itself becomes part of the gameplay. I can&#39;t tell you much more just yet. It&#39;s a surprise coming in 2027 for all the good people in the world.</p>
 <p>(P.S. I&#39;ve been writing this sci-fi universe, originally conceived as a book series, for some time now. Its lore is set in the near future and explores themes I&#39;ve long studied: Physics, astronomy, quantum computing, game theory, alternate timelines, spacetime, decentralization, consciousness, and the hero&#39;s journey.)</p>
 <p>I can&#39;t wait to show you what I&#39;ve been creating!</p>
 <h3 id="until-the-next-update">Until the next update! <br></h3>
@@ -238,7 +237,7 @@
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="other-posts-directly-related-to-our-work-at-nullstar">Other Posts Directly Related to Our Work at NULLSTAR</h2>
+<h2 id="other-posts-directly-related-to-our-work-at-nullstar">Other Posts Directly Related to Our Work at <span class="brand">NULLSTAR</span></h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h3 id="i-pleiadesos-maia-the-minimal-harness">I. PleiadesOS:MAIA → The Minimal Harness</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -299,13 +298,14 @@
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_webllm_gpu.html">Open-Source Tiny Inference</a></strong></li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<h3 id="nullstar-ethos-and-worlds">NULLSTAR: Ethos and Worlds</h3>
+<h3 id="nullstar-ethos-and-worlds"><span class="brand">NULLSTAR</span>: Ethos and Worlds</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://matrix.nullstar.fun/?note=friendship">The Future is about Friendship</a></strong></li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://nullstar.games/news/mymatrix/">mymatrix.fun, One Entry Point to Our Worlds</a></strong></li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<h3 id="nullstar-our-swe-internals">NULLSTAR: Our SWE Internals</h3>
+<h3 id="nullstar-our-swe-internals"><span class="brand">NULLSTAR</span>: Our SWE Internals</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/report_multi_agents.html">A Guide to Multi-Agent SWE Straight Outta SF</a></strong></li>

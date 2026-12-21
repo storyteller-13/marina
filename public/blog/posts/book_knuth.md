@@ -12,7 +12,7 @@ Here are four cool quotes from this chapter:
 
 > [🎶](https://www.youtube.com/watch?v=hkWKXdRMVxE) ✨ ***"The process of preparing programs for a digital computer is especially attractive, not only because it can be economically and scientifically rewarding, but also because it can be an aesthetic experience much like composing poetry or music".*** ✨
 
-> ***Things have changed in the past two decades.*** — Bill Gate (1995)
+> ***Things have changed in the past two decades.*** — Bill Gates (1995)
 
 > ***Practice yourself, for heaven's sake, in little things; and thence proceed to greater.*** — Epictetus (c. 100 CE)
 
@@ -29,7 +29,7 @@ And, perhaps, this one was not in the book:
 
 For the first series of posts, as I continue to work on my dreams, I decided to delve into a **[quintessential](https://arxiv.org/pdf/2608.16753)** **[Bible](https://www.youtube.com/watch?v=xH7U7w9Qzlo)** that has been on my reading list for decades. At some point (again, when I was living in the Bay Area), I even owned the physical books — but shamefully, barely read them.
 
-Well, I am super-uber excited because now I’m in that slightly **[liminal space](https://www.youtube.com/watch?v=iSIP65HQ-iA)** where I actually have some time to read them in between the tasks of my main work as an engineer and researcher. One thing I have learned over the many years of honing my craft, and about the way my **[brain](https://arxiv.org/pdf/2607.12664v1)** works, is that I am most efficient when I alternate between bits of *producing* work (like writing code, writing, or doing some planing) and *consuming* work (like technical reading/audiobooks, debugging, or watching podcasts) — or sometimes both at the same time, if you’re like me and enjoy coding while having a secondary task running in the background. Luckily, this kind of cyclical context switching is somehow both fun and productive. How about you? Have you figured out *your best protocol* for working on your craft and doing what you love?
+Well, I am super-uber excited because now I’m in that slightly **[liminal space](https://www.youtube.com/watch?v=iSIP65HQ-iA)** where I actually have some time to read them in between the tasks of my main work as an engineer and researcher. One thing I have learned over the many years of honing my craft, and about the way my **[brain](https://arxiv.org/pdf/2607.12664v1)** works, is that I am most efficient when I alternate between bits of *producing* work (like writing code, writing, or doing some planning) and *consuming* work (like technical reading/audiobooks, debugging, or watching podcasts) — or sometimes both at the same time, if you’re like me and enjoy coding while having a secondary task running in the background. Luckily, this kind of cyclical context switching is somehow both fun and productive. How about you? Have you figured out *your best protocol* for working on your craft and doing what you love?
 
 By the way, is it weird that I am low-key very thrilled about this journey? I have no idea how many posts I will need to write to complete all 4️⃣ volumes of **[The Art of Computer Programming](https://a.co/d/00mW1tAR)** by the master Donald E. Knuth (or even whether I will complete the Odyssey *alive*...), but I do have a feeling I might emerge as another hero when I come out **[the other side](https://www.youtube.com/watch?v=lrd5aiw-gv4)**.
 
@@ -173,7 +173,7 @@ iii) x ⪯ x. (Reflexivity.)
 
 <br>
 
-* Consider methods for generating a sequence of random fractions—random real numbers `Un`, uniformly distributed between zero and one. Since a computer can represent a real number with only finite accuracy, we shall actually be generating integers `Xn` between zero and some number `m`; the fraction `Un = Xn/m` will then lie between zero and one. Usually `m` is the word size of the computer, so `Xn` may be regarded (conservatively) as the integer contents of a computer word with the radix point assumed at the extreme right, andUn maybe regarded (liberally) as the contents of the same word with the radix point assumed at the extreme left.
+* Consider methods for generating a sequence of random fractions—random real numbers `Un`, uniformly distributed between zero and one. Since a computer can represent a real number with only finite accuracy, we shall actually be generating integers `Xn` between zero and some number `m`; the fraction `Un = Xn/m` will then lie between zero and one. Usually `m` is the word size of the computer, so `Xn` may be regarded (conservatively) as the integer contents of a computer word with the radix point assumed at the extreme right, and `Un` may be regarded (liberally) as the contents of the same word with the radix point assumed at the extreme left.
 
 * Linear congruential sequence → by far the most popular random number generators in use today are special cases of the following scheme → We choose four magic integers: `m`, the modulus; `0 < m`, `a`, the multiplier; `0 ≤ a < m`, `c`, the increment; `0 ≤ c < m`, `X0`, the starting value; `0 ≤ X0 < m`. The desired sequence of random numbers `⟨Xn⟩` is then obtained by setting:
 

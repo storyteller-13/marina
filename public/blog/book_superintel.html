@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -197,9 +196,9 @@
 									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><p>A few weeks ago <strong><a target="_blank" rel="noopener noreferrer" href="https://gist.github.com/von-steinkirch/31c1545bc212c091d77e2c5b111328e3">I reviewed</a></strong> Ray Kurzweil&#39;s <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/The_Singularity_Is_Near">The Singularity is Near</a></strong>, and the next obvious book to read was <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Superintelligence:_Paths,_Dangers,_Strategies">Nick Bostrom&#39;s Superintelligence</a></strong>.</p>
 <p>I first purchased this book back in 2016, when I was living in Cupertino. I had an entire wall dedicated to a collection of books on Physics and Computer Science, decorated with toys such as DeLoreans, Star Wars spaceships, and conference badges. The <strong><a target="_blank" rel="noopener noreferrer" href="https://defcon.org/">DEF CON</a></strong> badges were always my favorites — <strong><a target="_blank" rel="noopener noreferrer" href="https://hackaday.com/2015/08/10/all-the-unofficial-electronic-badges-of-def-con/#jp-carousel-165597">the little black Arduino one I received when I spoke at the Crypto Village was especially cool</a></strong>.</p>
 <p>Back at that time, I fully embraced my <em>nerdy aspie</em> way of life. I dressed sharply, wore round glasses, arrived at my office on #2 around 7 a.m., and usually left after 7 p.m. (Well, in my defense, the cafeteria at Apple was super delicious. Breakfast was among the best you could have, and after 7 p.m., dinner was on the house.)</p>
-<p>Back at that time,  I was working on a team called &quot;Internal Tools&quot; within the Core OS organization, writing a lot of <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Swift_(programming_language">Swift</a>)</strong> and reviewing lots of <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Objective-C">Objective-C</a></strong> code. For my current work, though, the relevant <em>byte</em> is that one day per week I was able to work with another team, and I chose to help the group developing Apple&#39;s internal deep learning toolkit. This was around the same time <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/TensorFlow">TensorFlow</a></strong> was open-sourced, and Apple&#39;s project focused on image augmentation and media training pipelines. My contributions were modest — I mostly learned a bit of <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/CUDA">CUDA</a></strong> and wrote a few kernels (<strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/cypherpunk-symposium/cuda-for-deep-learning-c">this repo</a></strong> contains some of my notes from my first days working on that project).</p>
-<p>Back at that time I used to buy many books that would never be read. Unfortunately I never had the chance to read my copy of Superintelligence back then. A shame, but at the same time, I am actually glad I didn&#39;t. Reading it now, a decade later, gives me a completely different perspective on it. More broadly, this book is very relevant to the conversations we&#39;re having about AI today. On a personal level, many of its ideas are also directly relevant to the research and code I&#39;ve been writing (e.g., the <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">NULLSTAR</a></strong> project — for instance, regarding certain design choices).</p>
-<p>So yes — I stand by the claim that this is another must-read for every researcher in the field. I don&#39;t think we should <em>take ourselves serious</em> before meditating on the ideas Nick discusses with such clarity and mastery.</p>
+<p>Back at that time, I was working on a team called &quot;Internal Tools&quot; within the Core OS organization, writing a lot of <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Swift_(programming_language">Swift</a>)</strong> and reviewing lots of <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Objective-C">Objective-C</a></strong> code. For my current work, though, the relevant <em>byte</em> is that one day per week I was able to work with another team, and I chose to help the group developing Apple&#39;s internal deep learning toolkit. This was around the same time <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/TensorFlow">TensorFlow</a></strong> was open-sourced, and Apple&#39;s project focused on image augmentation and media training pipelines. My contributions were modest — I mostly learned a bit of <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/CUDA">CUDA</a></strong> and wrote a few kernels (<strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/cypherpunk-symposium/cuda-for-deep-learning-c">this repo</a></strong> contains some of my notes from my first days working on that project).</p>
+<p>Back at that time I used to buy many books that would never be read. Unfortunately I never had the chance to read my copy of Superintelligence back then. A shame, but at the same time, I am actually glad I didn&#39;t. Reading it now, a decade later, gives me a completely different perspective on it. More broadly, this book is very relevant to the conversations we&#39;re having about AI today. On a personal level, many of its ideas are also directly relevant to the research and code I&#39;ve been writing (e.g., the <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html"><span class="brand">NULLSTAR</span></a></strong> project — for instance, regarding certain design choices).</p>
+<p>So yes — I stand by the claim that this is another must-read for every researcher in the field. I don&#39;t think we should <em>take ourselves seriously</em> before meditating on the ideas Nick discusses with such clarity and mastery.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
 <p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>

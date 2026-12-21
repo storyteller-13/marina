@@ -233,7 +233,7 @@ distrobox list
 
 ID           | NAME                 | STATUS             | IMAGE                         
 feb37957c1db | ubuntu-research      | Created            | docker.io/library/ubuntu:22.04
-a56c0536acb2 | research-arch        | Created            | docker.io/lopsided/archlinux:latest
+a56c0536acb2 | arch-research        | Created            | docker.io/lopsided/archlinux:latest
 ```
 
 
@@ -301,8 +301,8 @@ To make this stack indistinguishable from native macOS tools, you can map the gu
 alias dbx-ui="limactl shell podman -- bash -c 'export DOCKER_HOST=unix://\$XDG_RUNTIME_DIR/podman/podman.sock && lazydocker'"
 
 # Direct Container Access
-alias ubuntu="limactl shell podman -- distrobox enter research-ubuntu"
-alias arch="limactl shell podman -- distrobox enter research-arch"
+alias ubuntu="limactl shell podman -- distrobox enter ubuntu-research"
+alias arch="limactl shell podman -- distrobox enter arch-research"
 
 # Automation: Ensure the VM is active upon terminal launch
 if ! limactl list | grep -q "podman.*Running"; then
@@ -383,9 +383,9 @@ By abstracting the Linux kernel through Lima and Podman, researchers can leverag
 
 Looking ahead, we would like to systematize this setup using [podman-compose](https://github.com/containers/podman-compose), and even [Kubernetes](https://github.com/kubernetes/kubernetes) or other [OpenContainer](https://github.com/cri-o/cri-o) orchestration tools. Then, transitioning from infrastructure, we would like to explore the application in current *moats*, such as by deploying and configuring [Obsidian](https://obsidian.md/) and [AutoResearch](https://github.com/karpathy/autoresearch) with local or enterprise models to create a private research hub, and exploring the full capabilities of [qmd](https://github.com/tobi/qmd). 
 
-Future explorations may include automated data extraction agents for streamlined information gathering, [version control](https://git-lfs.com/) strategies, considering the trade-offs between using [MCP](https://github.com/cyanheads/obsidian-mcp-server?tab=readme-ov-file) [servers](https://mcpvault.org/) (which offer standardized extensibility at the cost of higher setup complexity), the [Obsidian Copilot plugin](https://www.obsidiancopilot.com/en) (which provides a "plug-and-play" experience but may lack the deep system integration and granular control of a dedicated MCP-based architecture), and evaluating the leading autonomous agents for these tasks — comparing with all the many (actually RAG-y) strategies, frameworks, and tools (such as [OpenRAG](https://github.com/langflow-ai/openrag), [RAG-Anything](https://github.com/HKUDS/RAG-Anything), [LightRAG](https://github.com/HKUDS/LightRAG), [LangChain](https://www.langchain.com/), [CrewAI](https://crewai.com/), [AutoGPT](https://agpt.co/), and [OpenSearch](https://github.com/opensearch-project/OpenSearch), etc.) to determine which provides the most reliable integration for specific research workflows and data processing needs.
+Future explorations may include automated data extraction agents for streamlined information gathering, [version control](https://git-lfs.com/) strategies, considering the trade-offs between using [MCP](https://github.com/cyanheads/obsidian-mcp-server?tab=readme-ov-file) [servers](https://mcpvault.org/) (which offer standardized extensibility at the cost of higher setup complexity), the [Obsidian Copilot plugin](https://www.obsidiancopilot.com/en) (which provides a "plug-and-play" experience but may lack the deep system integration and granular control of a dedicated MCP-based architecture), and evaluating the leading autonomous agents for these tasks — comparing with all the many (actually RAG-y) strategies, frameworks, and tools (such as [OpenRAG](https://github.com/langflow-ai/openrag), [RAG-Anything](https://github.com/HKUDS/RAG-Anything), [LightRAG](https://github.com/HKUDS/LightRAG), [LangChain](https://www.langchain.com/), [CrewAI](https://crewai.com/), [AutoGPT](https://agpt.co/), and [OpenSearch](https://github.com/opensearch-project/OpenSearch)) to determine which provides the most reliable integration for specific research workflows and data processing needs.
 
-Beyond that, the possibilities are vast: integrating multiple LLMs for private data processing, orchestrate multi-agent workflows, and building automated and advanced research pipelines — all within sandboxed ecosystems.
+Beyond that, the possibilities are vast: integrating multiple LLMs for private data processing, orchestrating multi-agent workflows, and building automated and advanced research pipelines — all within sandboxed ecosystems.
 
 <br>
 

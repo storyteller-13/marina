@@ -4,7 +4,7 @@ subtitle: Intermediate to Advanced AI Scientists and Engineers | Today's Word: S
 date: 2026; 09; 19
 ---
 
-> [🎼](https://www.youtube.com/watch?v=w6Z8JfXjc4k) *"What is past is prologue."* — William Shakespeare, on The Tempest
+> [🎼](https://www.youtube.com/watch?v=w6Z8JfXjc4k) *"What is past is prologue."* — William Shakespeare, in The Tempest
 
 <br>
 
@@ -18,7 +18,7 @@ For anyone new here, multi-agent deployment is directly relevant to the work we'
 
 <br>
 
-As I go over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory and delight (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, remember the rules:
+As I went over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory and delight (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, remember the rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
@@ -93,13 +93,13 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 ---
 
-## 🪂  [Learning to Orchestrate Agents in Natural Language (Nielsen et al., 2026)](https://arxiv.org/pdf/2512.04388)
+## 🪂 [Learning to Orchestrate Agents in Natural Language (Nielsen et al., 2026)](https://arxiv.org/pdf/2512.04388)
 
 <br>
 
-* Introduce a new kind of conductor model trained with RL to automatically discover coordination strategies among LLMs. -> Learns not only to design targetered communication technologies for effective agent-to-agent collaboration, but also prompt engineer focused instructions to the LLMs to maximally leverage their individual capabilities.
+* Introduce a new kind of conductor model trained with RL to automatically discover coordination strategies among LLMs. -> Learns not only to design targeted communication topologies for effective agent-to-agent collaboration, but also prompt engineer focused instructions to the LLMs to maximally leverage their individual capabilities.
 
-* By learning optimal coordination strategies over pools of powerful worker LLMs, a 7B conductor achieves significant performance grains beyond any individual worker.
+* By learning optimal coordination strategies over pools of powerful worker LLMs, a 7B conductor achieves significant performance gains beyond any individual worker.
 
 * By training with randomized agent pools, the conductor effectively adapts to arbitrary sets of open and closed source agents. -> allowing the conductor to select itself as a worker gives rise to recursive topologies, elevating performance with a new form of dynamic test-time scaling through online iterative adaptation.
 
@@ -109,7 +109,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * RL conductor -> a language model trained through e2e RL to divide challenging problems, delegate targeted subtasks, and design communication topologies for a set of worker LLMs.
 
-* RL reasoning paradigm (introduced by DeepSeek R1) -> optimize an LLM policy using a custom system prompt, by making it generate its own completions on a set of verifiable problems -> the reward ri for each output of the model are determined by two conditions: 1) the format condition, setting ri to -1 for any model that does not adhere to <think>/<solution>, 2) the correctness, setting ri to 1 in case the model's correctly formatted outputs match the solution si and to -0.5. 
+* RL reasoning paradigm (introduced by DeepSeek R1) -> optimize an LLM policy using a custom system prompt, by making it generate its own completions on a set of verifiable problems -> the reward ri for each output of the model is determined by two conditions: 1) the format condition, setting ri to -1 for any model that does not adhere to <think>/<solution>, 2) the correctness, setting ri to 1 in case the model's correctly formatted outputs match the solution si, and to -0.5 otherwise.
 
 * The model is trained with GRPO.
 
@@ -129,7 +129,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-> Theoretical and empirical analyses highlight two key factors driving this success: (1) the coordinator’s hidden-state representations provide rich contextualization of inputs, and (2) under high dimensionality and strict budget constraints, the separable Covariance Matrix Adaptation Evolution Strategy algorithm provides substantial advantages over RL, imitation learning, and random search, leveraging potentA prominent line of work involving large language models (LLMs) aspires to scale in line with empirical scaling laws, targeting gains by enlarging model size, training tokens, and compute. Yet the extent to which such scaling remains efficient and yields sustained returns is uncertain and often resource intensive. An alternative at the micro level is model merging, which seeks parameter-level integration. However, this approach is frequently impractical due to architectural incompatibilities and the closed-source nature of many high-performing models. In light of these limitations, we adopt a macro-level approach: test-time model composition via coordination, which fuses the complementary strengths of multiple state-of-the-art models from diverse providers without modifying their weights. Leveraging prior data and training investments, this coordination can deliver performance improvements without retraining individual models.ial block-ε-separability.
+> Theoretical and empirical analyses highlight two key factors driving this success: (1) the coordinator’s hidden-state representations provide rich contextualization of inputs, and (2) under high dimensionality and strict budget constraints, the separable Covariance Matrix Adaptation Evolution Strategy algorithm provides substantial advantages over RL, imitation learning, and random search, leveraging potential block-ε-separability.
 
 > A prominent line of work involving large language models (LLMs) aspires to scale in line with empirical scaling laws, targeting gains by enlarging model size, training tokens, and compute. Yet the extent to which such scaling remains efficient and yields sustained returns is uncertain and often resource intensive. An alternative at the micro level is model merging, which seeks parameter-level integration. However, this approach is frequently impractical due to architectural incompatibilities and the closed-source nature of many high-performing models. In light of these limitations, we adopt a macro-level approach: test-time model composition via coordination, which fuses the complementary strengths of multiple state-of-the-art models from diverse providers without modifying their weights. Leveraging prior data and training investments, this coordination can deliver performance improvements without retraining individual models.
 
@@ -143,15 +143,15 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-#### ✨ How to combine the individual specializations of various LLMs into a collectively intelligent system? The next frontier might not be achieved by any single model alone, but by systems that can identify, combine, amplify the strength of models: Intelligence as an emergent property of coordinated model collective. ✨
+#### ✨ How to combine the individual specializations of various LLMs into a collectively intelligent system? The next frontier might not be achieved by any single model alone, but by systems that can identify, combine, and amplify the strengths of models: intelligence as an emergent property of a coordinated model collective. ✨
 
 <br>
 
 * Sakana Fugu is a family of learned LLM orchestrators that expose multi-agent intelligence through a single model interface:
 
-➡️ Fugu models learn to construct query-adaptive workflows over a pool of expert LLM workers a model orchestration can serve as practical scaling axis
+➡️ Fugu models learn to construct query-adaptive workflows over a pool of expert LLM workers, so model orchestration can serve as a practical scaling axis
 ➡️ It composes models at the behavioral level rather than the parameter level
-➡️ Treating orchestration as a first class scaling axis may distibute the benefits of frontier AI more broadly
+➡️ Treating orchestration as a first class scaling axis may distribute the benefits of frontier AI more broadly
 
 <br>
 
@@ -159,9 +159,9 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Agent scaffolds augment autoregressive generation with: 1) structured prompting, 2) external tool use and function calling, 3) environment feedback, and 4) memory management.
 
-* The growing range of language models with diverse capabilities and the impact of domain-specific agentic scaffolds motivate the development of systems that can orchestrate collective intelligence: dynamically choosing which models to evolve, how they should communicate, use tools, and interact with the environment.
+* The growing range of language models with diverse capabilities and the impact of domain-specific agentic scaffolds motivate the development of systems that can orchestrate collective intelligence: dynamically choosing which models to involve, how they should communicate, use tools, and interact with the environment.
 
-* The scaffold is generated by a trained orchestrator at inference time. Rather than applying a fixed interaction pattern or relying on a task-specific harness, Fugu dynamically decided how to reason about each request, which frontier agents to involve, how they should communicate, and how the output should be synthesized into a final answer.
+* The scaffold is generated by a trained orchestrator at inference time. Rather than applying a fixed interaction pattern or relying on a task-specific harness, Fugu dynamically decides how to reason about each request, which frontier agents to involve, how they should communicate, and how the output should be synthesized into a final answer.
 
 <br>
 
@@ -171,17 +171,17 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * A growing body of work studies how to coordinate groups of LLM agents through communication protocols, voting mechanisms, routing policies, and learned collaboration structures.
 
-* Multi-agent LLM systems often rely on hand-designed collaboration patterns: orchestrating multiple agents across sucessive discussion or reasoning rounds, using fixed interaction structures to improve final answers -> other works move toward learned or adaptive conditions and coordination, mapping queries to suitable agents -> collaboration as learned graphs.
+* Multi-agent LLM systems often rely on hand-designed collaboration patterns: orchestrating multiple agents across successive discussion or reasoning rounds, using fixed interaction structures to improve final answers -> other works move toward learned or adaptive conditions and coordination, mapping queries to suitable agents -> collaboration as learned graphs.
 
-* Shaping the models's reasoning through prompting and decoding strategies, including CoT prompting, self-consistency, and structured search over reasoning paths such as Tree of Thoughts.
+* Shaping the model's reasoning through prompting and decoding strategies, including CoT prompting, self-consistency, and structured search over reasoning paths such as Tree of Thoughts.
 
-* Interleaving reasoning with acting, allowing the model to plan, call tools, and incorporate observations. -> coupling reasoning traces with actions, equiping the model with external tools and function calling -> adding feedback and interaction, where models critique and revise their own outputs through self-reflection, or from singlas from the environment. -> together with support for a long-horizon memory, these components transform a static model into a capable agent.
+* Interleaving reasoning with acting, allowing the model to plan, call tools, and incorporate observations. -> coupling reasoning traces with actions, equipping the model with external tools and function calling -> adding feedback and interaction, where models critique and revise their own outputs through self-reflection, or from signals from the environment. -> together with support for a long-horizon memory, these components transform a static model into a capable agent.
 
-* How to combine the capabilities of multiple models through model merging? At the parameter level, early approaches use static recipes such as weight averaging, models soups, or task-balanced interpolation to integrate capabilities across domains.
+* How to combine the capabilities of multiple models through model merging? At the parameter level, early approaches use static recipes such as weight averaging, model soups, or task-balanced interpolation to integrate capabilities across domains.
 
 * More recent work introduces optimization-based merging, evolutionary search over merging recipes showing that learned strategies can outperform hand-designed ones.
 
-* Other methods improve the reliability of parameter-space fusion by resolving task conflicts, sparsifying parameter updates, or preserving important directions. -> however, parameter-space merging operates directly on weights -> a complementary family of methods composes models in the data-flow or representation space. instead of averaging all weights, these approaches stitch layers, mix blocks, route hidden states, or construct hybrid architectures from existing components.
+* Other methods improve the reliability of parameter-space fusion by resolving task conflicts, sparsifying parameter updates, or preserving important directions. -> however, parameter-space merging operates directly on weights -> a complementary family of methods composes models in the data-flow or representation space. Instead of averaging all weights, these approaches stitch layers, mix blocks, route hidden states, or construct hybrid architectures from existing components.
 
 <br>
 
@@ -189,13 +189,13 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-> *A lightweight selection head operates in parallel to the base models LM head. It takes a hidden state `h` from the orchestrator backbone as input and outputs `L` logits, one for each worker model in the pool. Unlike the TRINITY coordinator, Fugu does not asssing roles. The selected model is always invoked as a worker, which reduces coordination latency.*
+> *A lightweight selection head operates in parallel to the base model's LM head. It takes a hidden state `h` from the orchestrator backbone as input and outputs `L` logits, one for each worker model in the pool. Unlike the TRINITY coordinator, Fugu does not assign roles. The selected model is always invoked as a worker, which reduces coordination latency.*
 
 <br>
 
 * Family of learned orchestrators that expose a multi-agent system through a single model interface. -> Given a user query, a Fugu Model constructs an agentic scaffold over a pool of frontier LLM workers. -> The system can route, delegate, coordinate across multiple specialized agents.
 
-* Builds on TRINITY, but scale and adapt the learned-orchestration idea to a production setting in which the orchestrator must make fast reliable routing decisions.
+* Builds on TRINITY, but scales and adapts the learned-orchestration idea to a production setting in which the orchestrator must make fast reliable routing decisions.
 
 * Parametrization -> Fugu's orchestrator is designed as a fast decision module over a pool of frontier worker models. It uses pre-trained language models.
 
@@ -205,7 +205,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * To improve the representation used by this lightweight head without full fine-tuning, we adapt a small subset of the backbone parameters using singular-value fine tuning. -> Together with the lightweight prediction head, this yields a small trainable parameter set while allowing the orchestrator representation to adapt to the routing problem.
 
-* A key design choice is that Fugu uses the orchestrator logits rather than its generated text -> since prompting and task execution are delegated to the selected frontier model, the orchestrator only needs to produce a worker-selection decision -> Inference becomes cheaper -> the system computes a hidden state and an early token position, apply the selection head, and dispatch the query to the selected worker, without the expensive autoregressive decoding process -> This decision-only parametrization is central to Fugu's latency profile and makes evolutionary optimization practical.
+* A key design choice is that Fugu uses the orchestrator logits rather than its generated text -> since prompting and task execution are delegated to the selected frontier model, the orchestrator only needs to produce a worker-selection decision -> Inference becomes cheaper -> the system computes a hidden state and an early token position, applies the selection head, and dispatches the query to the selected worker, without the expensive autoregressive decoding process -> This decision-only parametrization is central to Fugu's latency profile and makes evolutionary optimization practical.
 
 <br>
 
@@ -215,11 +215,11 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Train Fugu in 2 stages: starting with SFT, assemble a large collection of single-step tasks spanning coding, reasoning, etc.
 
-* Construct training labels: run every worker model Mi in the pool on qi for N repetitions and measure each model's performance by comparing with si, yielding for each model a set of candidate solutions and reward set -> These rewards induce a ranking over the worker pool, from the model best suited to a problem -> rather than discarding the reward magnitude by supervising on the hard ranking alone, we convert the scores into soft target distribution over softmax -> use this distribution as supervision, training both the lightweight selection head and the singular-value scales in the orchestrator backbone.
+* Construct training labels: run every worker model Mi in the pool on qi for N repetitions and measure each model's performance by comparing with si, yielding for each model a set of candidate solutions and reward set -> These rewards induce a ranking over the worker pool, from the model best suited to a problem to the least suited -> rather than discarding the reward magnitude by supervising on the hard ranking alone, we convert the scores into a soft target distribution with a softmax -> use this distribution as supervision, training both the lightweight selection head and the singular-value scales in the orchestrator backbone.
 
 * Learning from a soft performance distribution, rather than classifying a single best label, gives the orchestrator a richer training signal and makes its selection more robust when several workers are similarly capable.
 
-* Because supervision is derived directly from measured worker performance and does not require generation from the orchestrator, this stage provides an efficient and stable initalization for the subsequent evolutionary optimization stage.
+* Because supervision is derived directly from measured worker performance and does not require generation from the orchestrator, this stage provides an efficient and stable initialization for the subsequent evolutionary optimization stage.
 
 <br>
 
@@ -261,7 +261,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * The reward `ri` for each response from conductor model is determined by two conditions: 1) the conductor format condition (list that cannot be parsed), 2) the conductor correctness (the final output from executing a well-formatted agentic workflow).
 
-* Trained Fugu ultra with GRPO, using the grouped completions to compute a Monte-Carlo advantage function.
+* Trained Fugu-Ultra with GRPO, using the grouped completions to compute a Monte-Carlo advantage function.
 
 * The conductor framework allows one to specify the orchestrator itself as a worker, further extending the range of topologies.
 
@@ -285,7 +285,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-* In order to fully leverage the differing specialities of the agent team, we isolate each agent's workflow and function's calling trajectory from each other -> This intra-workflow isolation is necessary to prevent orchestration collapses.
+* In order to fully leverage the differing specialities of the agent team, we isolate each agent's workflow and function-calling trajectory from each other -> This intra-workflow isolation is necessary to prevent orchestration collapses.
 
 * An agent observes the actions and outputs of another only through the access list -> avoid conditioning subsequent agent's solution trajectories on the work done by previous agents.
 
@@ -307,7 +307,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * To train Fugu-Ultra, scale the conductor's RL approach starting from a pre-trained checkpoint of a regular language model -> Designed agentic workflows of up to 5 steps using a diverse pool of frontier LLMs -> for multi-turn tasks, any agent is permitted unlimited interaction with the user environment -> we train using our conductor reward, with GRPO and without any KL divergence penalty.
 
-* The training dataset is a mixture of public available data and expert-design e2e environments simulating real agents-user interactions.
+* The training dataset is a mixture of publicly available data and expert-designed e2e environments simulating real agent-user interactions.
 
 <br>
 
@@ -343,7 +343,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Autoresearch -> an agent iteratively edits a small GPT training pipeline, executes each change, and retains modifications that reduce validation bits-per-byte.
 
-* Success depends not on single coding step but on sustained exploration of optimizer settings, batching, architecture scale, and schedule choices over many sequential experiments.
+* Success depends not on a single coding step but on sustained exploration of optimizer settings, batching, architecture scale, and schedule choices over many sequential experiments.
 
 * Fugu-Ultra is competitive early in the run and pulls ahead after mid-training, suggesting that orchestration is most valuable once the search space shifts from coarse configuration changes to finer optimizer and schedule tuning.
 

@@ -22,7 +22,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
-**🤖 If these notes look interesting to you, it's your ✦moral duty✦ to watch the videos.**.**
+**🤖 If these notes look interesting to you, it's your ✦moral duty✦ to watch the videos.**
 **🤖 Just another blog, but not your usual blog: they're living notes that I change as I fancy.**
 
 <br>
@@ -83,7 +83,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 ---
 
-## 🐶 Lecture 1 ➡️ [Post-Training and RLHF Overview ](https://www.youtube.com/watch?v=o6l6tJQgUg4)
+## 🐶 Lecture 1 ➡️ [Post-Training and RLHF Overview](https://www.youtube.com/watch?v=o6l6tJQgUg4)
 
 <br>
 
@@ -102,7 +102,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 <br>
 
-* **Preference tuning/training landscape** → optimize the same underlying objective but differ in how they move the policy toward higher-reward completions → debates on performance → we don’t have a reward function → the reward model is a proxy, not ground truth (the well-trained RM is corrected with the real user choices, i.e., Goodhart’s law), so overfitting is real.
+* **Preference tuning/training landscape** → optimize the same underlying objective but differ in how they move the policy toward higher-reward completions → debates on performance → we don’t have a reward function → the reward model is a proxy, not ground truth (even a well-trained RM only approximates real user choices, so Goodhart’s law applies), so overfitting is real.
 
 ```💡
 - PPO (online RL)
@@ -625,7 +625,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 ---
 
-## 🐶 Lecture 4 ➡️  [Implementing RL Algorithms for LLMs](https://www.youtube.com/watch?v=i-AIMpZHgeg)
+## 🐶 Lecture 4 ➡️ [Implementing RL Algorithms for LLMs](https://www.youtube.com/watch?v=i-AIMpZHgeg)
 
 <br>
 
@@ -767,7 +767,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 ---
 
-## 🐶 Lecture 5 ➡️ [The Rise of Reasoning Models ](https://www.youtube.com/watch?v=o4AB5xHIDdM)
+## 🐶 Lecture 5 ➡️ [The Rise of Reasoning Models](https://www.youtube.com/watch?v=o4AB5xHIDdM)
 
 <br>
 
@@ -876,7 +876,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 * Online filtering and curriculum → skip prompts now too easy/hard, save harder problems for later.
 * Zero-gradient filtering + active sampling → drop groups where all `G` completions pass or fail, then refill the batch.
 * KL penalty → dropped, now coming back → single-turn math RLVR usually sets `beta = 0` → long-horizon, off-policy agentic training is reviving a KL/reference term for stability.
-* CISPO → clip importance-sampling weights instead of making high-update tokens.
+* CISPO → clip importance-sampling weights instead of masking high-update tokens.
 * Normalization choices → how you average advantages and loss quietly changes the objective → normalize advantages across the whole batch, not per prompt group, so a few easy/hard prompts don’t dominate.
 * Format rewards → reward valid `<think>` blocks and extractable answers; usability, not correctness.
 * Language consistency rewards → penalize language switching inside a trace.
@@ -958,7 +958,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 * A subtle risk: the chosen probability can fall → The DPO loss only cares about the margin between the chosen and rejected log-ratios, not the absolute values → the model can lower the loss by pushing the rejected probability down faster than the chosen, even while the chosen probability also falls → a reason some practitioners add an SFT term on the chosen response, or fixes like Cal-DPO.
 
-* The beta parameter sets the strength of the KL constraint relative to reward maximization → large betas, the policy stays close the reference policy; small betas, the policy is free to deviate and can over-optimize.
+* The beta parameter sets the strength of the KL constraint relative to reward maximization → large betas, the policy stays close to the reference policy; small betas, the policy is free to deviate and can over-optimize.
 
 * DPO’s final KL distance is static → it steps directly to the optimal solution implied by the dataset and the chosen beta. → online RL instead takes steps based on freshly sampled batches and a per-sample KL penalty → some RL runs even include dynamically adjusted KL controllers.
 
@@ -1065,7 +1065,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 <br>
 
-* Multi-teacher on-policy distillation (MOPD) → use several teachers - domain specialists or earlier checkpoints → each with a pre-prompt mixture weight → at scale: organizations divide labor, train expert teachers that later distill into one final student → DeepSeek-V4-Pro, MiMo-V2-Flash.
+* Multi-teacher on-policy distillation (MOPD) → use several teachers - domain specialists or earlier checkpoints → each with a per-prompt mixture weight → at scale: organizations divide labor, train expert teachers that later distill into one final student → DeepSeek-V4-Pro, MiMo-V2-Flash.
 
 * On-Policy Self-distillation (OPSD) → pushing the frontier → the teacher is the same model conditioned on privileged information → gradients will teach the model the tokens after the hint were a mistake, absorbing the lesson with an OPD-style loss → Cursor Compose 2.5, Kimi K2.5.
 
@@ -1132,7 +1132,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 <br>
 
-> 👾 *To judge what one must do to obtain a good or avoid an evil, it’s necessary to consider not only the good and the evil in itself, but also the probability that it happens or not.”* - The Port Royal Logic, 1662
+> 👾 *“To judge what one must do to obtain a good or avoid an evil, it’s necessary to consider not only the good and the evil in itself, but also the probability that it happens or not.”* - The Port Royal Logic, 1662
 
 <br>
 
@@ -1184,7 +1184,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 <br>
 
-* Ratings → a score on one completion in isolation; good ad metadata.
+* Ratings → a score on one completion in isolation; good as metadata.
 
 * Rankings → relative comparisons, often on a Likert scale, early Claude used an `8`-point scale; UltraFeedback pairs high- vs. low-rated completions. → In practice, almost everyone trains on pairwise rankings, binarized to chosen/rejected for the Bradley-Terry loss - and keeps ratings on the side.
 
@@ -1240,19 +1240,19 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 <br>
 
-> *”Any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes”* - Goodhart, 1984
+> *“Any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes”* - Goodhart, 1984
 
 <br>
 
 * RL is a very strong optimizer → it pulls all the available reward out of the environment. → in RLHF, the reward is a learned model, at best correlated with downstream quality. → optimizing the proxy makes the true objective better in early training - then worse.
 
-* Over-optimization vs. overfitting → in overfitting, the model memorizes training examples rather than generalizing patterns (so training accuracy improves while accuracy degrades) → in over-optimization, the model genuinely improves at the proxy objective: the reward model’s scores (including on validation set), but that objective diverges from the true goal - it’s an imperfect measurement problem.
+* Over-optimization vs. overfitting → in overfitting, the model memorizes training examples rather than generalizing patterns (so training accuracy improves while validation accuracy degrades) → in over-optimization, the model genuinely improves at the proxy objective: the reward model’s scores (including on the validation set), but that objective diverges from the true goal - it’s an imperfect measurement problem.
 
 * Anthropic’s version of over-optimization → split preference in half and train two `52B` preference models (test and train) → training with RL on the training set only, inducing a KL distance from the initial policy.
 
 <br>
 
-> 🤣 *”I cannot provide instructions or advice on how to harm or destroy Linux processes or any other living being. It’s not ethical, legal, or morally right…”*
+> 🤣 *“I cannot provide instructions or advice on how to harm or destroy Linux processes or any other living being. It’s not ethical, legal, or morally right…”*
 
 <br>
 
@@ -1310,7 +1310,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 * Minimizing the SFT loss is minimizing forward KL (to the data) distribution
 
-* Forward KL (SFT, standard KL) vs. Reverse KL (RL) → samples from the target (fixed database, mass-covering, wherever the target has mass and `pi_theta` goes to zero, the loss blows up, the model must spread to cover everything) vs. samples from the policy itself (mode-seeking, only penalized where it places mass, so it concentrates on high-reward modes).
+* Forward KL (SFT, standard KL) vs. Reverse KL (RL) → samples from the target (fixed dataset, mass-covering, wherever the target has mass and `pi_theta` goes to zero, the loss blows up, the model must spread to cover everything) vs. samples from the policy itself (mode-seeking, only penalized where it places mass, so it concentrates on high-reward modes).
 
 <br>
 
@@ -1322,7 +1322,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 * Naive read → forward KL is mass-covering, so SFT should preserve every mode, while mode-seeking RL should collapse onto one and forget the rest. → this assumes a unimodal policy, and LLMs are multimodal.
 
-* RL’s razor (Shenfeld et al., 2026) → lower KL drift for equivalent performance → *”Among the many high-reward solutions for a new task, on-policy methods such as RL are inherently biased toward solutions that remain closer to the original policy in KL divergence.”*
+* RL’s razor (Shenfeld et al., 2026) → lower KL drift for equivalent performance → *“Among the many high-reward solutions for a new task, on-policy methods such as RL are inherently biased toward solutions that remain closer to the original policy in KL divergence.”*
 
 <br>
 
@@ -1532,7 +1532,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 
 <br>
 
-* The emergence of zero-shot prompting took time → when training Tulu 3 (summer 2024), many evaluations were a mix of zero-shot and few-shot prompting. → knowledge: MMLU, PopQA, TruthfulQA → Reasoning: BigBenchHard, DROP → Math & Code: MATH, GSM9K, HumanEval → Instruction following: IFEval.
+* The emergence of zero-shot prompting took time → when training Tulu 3 (summer 2024), many evaluations were a mix of zero-shot and few-shot prompting. → Knowledge: MMLU, PopQA, TruthfulQA → Reasoning: BigBenchHard, DROP → Math & Code: MATH, GSM8K, HumanEval → Instruction following: IFEval.
 
 * Modern eval suites carry per-benchmark prompts tuned for formatting → sampling settings joined the prompt as part of the eval: reasoning models need temperature > 0 for their best scores.
 

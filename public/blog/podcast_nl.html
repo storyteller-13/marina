@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -199,12 +198,12 @@
 <p>This week, I looked at the <strong><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/@natolambert">very insightful and fresh series on post-training by Dr. Nathan Lambert</a></strong>.</p>
 <p>I discovered his work <strong><a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=_1f-o0nqpEI">early last year</a></strong>, and since then, I have been following <strong><a target="_blank" rel="noopener noreferrer" href="https://www.interconnects.ai/">his writing</a></strong>. With the work I have been doing, I found the timing of these lectures very serendipitous.</p>
 <p>He also just released a <strong><a target="_blank" rel="noopener noreferrer" href="https://www.amazon.com/Reinforcement-Learning-Human-Feedback-post-training/dp/1633434303?tag=ustxtaddt-20">book on RLHF</a></strong>, which is in my reading list and will certainly become a post eventually.</p>
-<p>For anyone new here, post-training is directly relevant to the work we&#39;re doing on <strong><a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/">NULLSTAR</a></strong>&#39;s <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">PleiadesOS:MEROPE</a></strong> module.</p>
+<p>For anyone new here, post-training is directly relevant to the work we&#39;re doing on <strong><a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/"><span class="brand">NULLSTAR</span></a></strong>&#39;s <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">PleiadesOS:MEROPE</a></strong> module.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
-<p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look interesting to you, it&#39;s your ✦moral duty✦ to watch the videos.</strong>.<strong><br></strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.**</p>
+<p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look interesting to you, it&#39;s your ✦moral duty✦ to watch the videos.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#lecture-0-ml-foundations-for-post-training">🐶 Lecture 0 ➡️ ML Foundations for Post-Training</a></li><li><a href="#lecture-1-post-training-and-rlhf-overview">🐶 Lecture 1 ➡️ Post-Training and RLHF Overview</a></li><li><a href="#lecture-2-rlhf-foundations-ift-reward-modeling-rejection-sampling">🐶 Lecture 2 ➡️ RLHF Foundations, IFT, Reward Modeling, Rejection Sampling</a><ul><li><a href="#the-bradley-terry-model-of-preferences">The Bradley-Terry model of preferences</a></li></ul></li><li><a href="#lecture-3-policy-gradient-algorithms-for-rl-on-llms">🐶 Lecture 3 ➡️ Policy Gradient Algorithms for RL on LLMs</a><ul><li><a href="#derivation-of-the-policy-gradient">Derivation of the policy gradient</a></li><li><a href="#reinforce">REINFORCE</a></li><li><a href="#ppo">PPO</a></li><li><a href="#grpo-modern-variants">GRPO + modern variants</a></li><li><a href="#gspo-sequence-level-ratios-objective-clipping">GSPO → sequence-level ratios (objective clipping)</a></li><li><a href="#cispo-clipping-only-on-the-importance-sampling-weight-clipping">CISPO → clipping only on the importance sampling (weight clipping)</a></li></ul></li><li><a href="#lecture-4-implementing-rl-algorithms-for-llms">🐶 Lecture 4 ➡️  Implementing RL Algorithms for LLMs</a><ul><li><a href="#ppo-2">PPO</a></li><li><a href="#grpo">GRPO</a></li><li><a href="#bandit-style-vs-mdp-style-rlhf">Bandit-style vs MDP-style RLHF</a></li></ul></li><li><a href="#lecture-5-the-rise-of-reasoning-models">🐶 Lecture 5 ➡️ The Rise of Reasoning Models</a><ul><li><a href="#why-does-rl-work-now">Why does RL work now?</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#recipe-decisions">Recipe decisions</a></li></ul></li><li><a href="#lecture-6-direct-preference-optimization-dpo">🐶 Lecture 6 ➡️ Direct Preference Optimization (DPO)</a><ul><li><a href="#deriving-the-optimal-policy">Deriving the Optimal Policy</a></li><li><a href="#dpo-weaknesses-implementation">DPO weaknesses, implementation</a></li></ul></li><li><a href="#lecture-7-on-policy-distillation-using-synthetic-data">🐶 Lecture 7 ➡️ On-Policy Distillation &amp; Using Synthetic Data</a><ul><li><a href="#the-roles-of-synthetic-data">The Roles of Synthetic Data</a></li><li><a href="#the-path-to-on-policy-distillation-opd">The path to on-policy Distillation (OPD)</a></li><li><a href="#forward-vs-reverse-kl">Forward vs. Reverse KL</a></li><li><a href="#ai-feedback-and-constitutional-ai">AI Feedback and Constitutional AI</a></li><li><a href="#rubrics-prompt-specific-ai-feedback">Rubrics: Prompt-specific AI Feedback</a></li></ul></li><li><a href="#lecture-8-preference-data">🐶 Lecture 8 ➡️ Preference Data</a><ul><li><a href="#preference-data-trade-offs-in-practice">Preference data → Trade-offs in Practice</a></li></ul></li><li><a href="#lecture-9-over-optimization-and-rlhf-s-bad-reputation">🐶 Lecture 9 ➡️ Over-Optimization and RLHF’s Bad Reputation</a><ul><li><a href="#over-optimization">Over-optimization</a></li></ul></li><li><a href="#lecture-10-regularization-in-rl-why-rl-generalizes-and-why-sft-forgets">🐶 Lecture 10 ➡️ Regularization in RL, Why RL Generalizes, and Why SFT Forgets</a><ul><li><a href="#how-do-these-optimizers-change-the-distribution-of-the-models-how-do-we-control-it">How do these optimizers change the distribution of the models? How do we control it?</a></li><li><a href="#explicit-kl-penalty">Explicit KL Penalty</a></li><li><a href="#rl-optimization-is-a-reverse-kl-minimization">RL Optimization is a Reverse KL Minimization</a></li><li><a href="#why-rl-generalizes-more">Why RL Generalizes More</a></li><li><a href="#other-tools-for-control-optimization">Other Tools for Control Optimization</a></li></ul></li><li><a href="#lecture-11-how-language-models-use-tools-and-the-path-to-agents">🐶 Lecture 11 ➡️ How Language Models Use Tools and the Path to Agents</a><ul><li><a href="#what-are-the-limitations-of-model-weights-alone">What are the limitations of Model weights alone?</a></li><li><a href="#a-short-history-of-models-using-tools">A short history of models using tools:</a></li><li><a href="#infra-how-tool-calls-actually-work">Infra - How tool calls actually work</a></li><li><a href="#training-for-tool-use">Training for Tool Use</a></li></ul></li><li><a href="#lecture-12-how-evaluation-has-evolved-with-frontier-model-progress">🐶 Lecture 12 ➡️ How Evaluation Has Evolved with Frontier Model Progress</a><ul><li><a href="#the-eras-of-post-training-evaluation">The Eras of Post-Training Evaluation</a></li><li><a href="#can-we-trust-the-number">Can we trust the number?</a></li></ul></li><li><a href="#lecture-13-an-introduction-to-character-training">🐶 Lecture 13 ➡️ An Introduction to Character Training</a><ul><li><a href="#character-training">Character Training</a></li><li><a href="#who-is-a-model-spec-for">Who is a model spec for</a></li><li><a href="#character-training-in-practice-maiya-et-al-2025">Character Training in Practice (Maiya et al., 2025)</a></li><li><a href="#character-elicitation-without-gradient-steps">Character Elicitation Without Gradient Steps</a></li></ul></li><li><a href="#bonus-my-backlog-of-papers-to-read-in-the-future">🐶 Bonus ➡️ My Backlog of Papers to Read in the Future</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#lecture-0-ml-foundations-for-post-training">🐶 Lecture 0 ➡️ ML Foundations for Post-Training</a></li><li><a href="#lecture-1-post-training-and-rlhf-overview">🐶 Lecture 1 ➡️ Post-Training and RLHF Overview</a></li><li><a href="#lecture-2-rlhf-foundations-ift-reward-modeling-rejection-sampling">🐶 Lecture 2 ➡️ RLHF Foundations, IFT, Reward Modeling, Rejection Sampling</a><ul><li><a href="#the-bradley-terry-model-of-preferences">The Bradley-Terry model of preferences</a></li></ul></li><li><a href="#lecture-3-policy-gradient-algorithms-for-rl-on-llms">🐶 Lecture 3 ➡️ Policy Gradient Algorithms for RL on LLMs</a><ul><li><a href="#derivation-of-the-policy-gradient">Derivation of the policy gradient</a></li><li><a href="#reinforce">REINFORCE</a></li><li><a href="#ppo">PPO</a></li><li><a href="#grpo-modern-variants">GRPO + modern variants</a></li><li><a href="#gspo-sequence-level-ratios-objective-clipping">GSPO → sequence-level ratios (objective clipping)</a></li><li><a href="#cispo-clipping-only-on-the-importance-sampling-weight-clipping">CISPO → clipping only on the importance sampling (weight clipping)</a></li></ul></li><li><a href="#lecture-4-implementing-rl-algorithms-for-llms">🐶 Lecture 4 ➡️ Implementing RL Algorithms for LLMs</a><ul><li><a href="#ppo-2">PPO</a></li><li><a href="#grpo">GRPO</a></li><li><a href="#bandit-style-vs-mdp-style-rlhf">Bandit-style vs MDP-style RLHF</a></li></ul></li><li><a href="#lecture-5-the-rise-of-reasoning-models">🐶 Lecture 5 ➡️ The Rise of Reasoning Models</a><ul><li><a href="#why-does-rl-work-now">Why does RL work now?</a></li><li><a href="#timeline">Timeline</a></li><li><a href="#recipe-decisions">Recipe decisions</a></li></ul></li><li><a href="#lecture-6-direct-preference-optimization-dpo">🐶 Lecture 6 ➡️ Direct Preference Optimization (DPO)</a><ul><li><a href="#deriving-the-optimal-policy">Deriving the Optimal Policy</a></li><li><a href="#dpo-weaknesses-implementation">DPO weaknesses, implementation</a></li></ul></li><li><a href="#lecture-7-on-policy-distillation-using-synthetic-data">🐶 Lecture 7 ➡️ On-Policy Distillation &amp; Using Synthetic Data</a><ul><li><a href="#the-roles-of-synthetic-data">The Roles of Synthetic Data</a></li><li><a href="#the-path-to-on-policy-distillation-opd">The path to on-policy Distillation (OPD)</a></li><li><a href="#forward-vs-reverse-kl">Forward vs. Reverse KL</a></li><li><a href="#ai-feedback-and-constitutional-ai">AI Feedback and Constitutional AI</a></li><li><a href="#rubrics-prompt-specific-ai-feedback">Rubrics: Prompt-specific AI Feedback</a></li></ul></li><li><a href="#lecture-8-preference-data">🐶 Lecture 8 ➡️ Preference Data</a><ul><li><a href="#preference-data-trade-offs-in-practice">Preference data → Trade-offs in Practice</a></li></ul></li><li><a href="#lecture-9-over-optimization-and-rlhf-s-bad-reputation">🐶 Lecture 9 ➡️ Over-Optimization and RLHF’s Bad Reputation</a><ul><li><a href="#over-optimization">Over-optimization</a></li></ul></li><li><a href="#lecture-10-regularization-in-rl-why-rl-generalizes-and-why-sft-forgets">🐶 Lecture 10 ➡️ Regularization in RL, Why RL Generalizes, and Why SFT Forgets</a><ul><li><a href="#how-do-these-optimizers-change-the-distribution-of-the-models-how-do-we-control-it">How do these optimizers change the distribution of the models? How do we control it?</a></li><li><a href="#explicit-kl-penalty">Explicit KL Penalty</a></li><li><a href="#rl-optimization-is-a-reverse-kl-minimization">RL Optimization is a Reverse KL Minimization</a></li><li><a href="#why-rl-generalizes-more">Why RL Generalizes More</a></li><li><a href="#other-tools-for-control-optimization">Other Tools for Control Optimization</a></li></ul></li><li><a href="#lecture-11-how-language-models-use-tools-and-the-path-to-agents">🐶 Lecture 11 ➡️ How Language Models Use Tools and the Path to Agents</a><ul><li><a href="#what-are-the-limitations-of-model-weights-alone">What are the limitations of Model weights alone?</a></li><li><a href="#a-short-history-of-models-using-tools">A short history of models using tools:</a></li><li><a href="#infra-how-tool-calls-actually-work">Infra - How tool calls actually work</a></li><li><a href="#training-for-tool-use">Training for Tool Use</a></li></ul></li><li><a href="#lecture-12-how-evaluation-has-evolved-with-frontier-model-progress">🐶 Lecture 12 ➡️ How Evaluation Has Evolved with Frontier Model Progress</a><ul><li><a href="#the-eras-of-post-training-evaluation">The Eras of Post-Training Evaluation</a></li><li><a href="#can-we-trust-the-number">Can we trust the number?</a></li></ul></li><li><a href="#lecture-13-an-introduction-to-character-training">🐶 Lecture 13 ➡️ An Introduction to Character Training</a><ul><li><a href="#character-training">Character Training</a></li><li><a href="#who-is-a-model-spec-for">Who is a model spec for</a></li><li><a href="#character-training-in-practice-maiya-et-al-2025">Character Training in Practice (Maiya et al., 2025)</a></li><li><a href="#character-elicitation-without-gradient-steps">Character Elicitation Without Gradient Steps</a></li></ul></li><li><a href="#bonus-my-backlog-of-papers-to-read-in-the-future">🐶 Bonus ➡️ My Backlog of Papers to Read in the Future</a></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -262,7 +261,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 <blockquote><p><em>The goal of RL is to choose policy parameters that maximize expected reward under the policy itself. A human preference is a single scalar at the end of a response → policy gradients optimize the expected evaluator score anyway, first by learning that signal as a reward model, then by optimizing it → the whole motivation for RLHF: change the model’s distribution over responses toward behavior we want.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="lecture-1-post-training-and-rlhf-overview">🐶 Lecture 1 ➡️ <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=o6l6tJQgUg4">Post-Training and RLHF Overview </a></h2>
+<h2 id="lecture-1-post-training-and-rlhf-overview">🐶 Lecture 1 ➡️ <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=o6l6tJQgUg4">Post-Training and RLHF Overview</a></h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>InstructGPT → made the classic 3-stage recipe canonical:</li>
@@ -279,7 +278,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li><strong>Preference tuning/training landscape</strong> → optimize the same underlying objective but differ in how they move the policy toward higher-reward completions → debates on performance → we don’t have a reward function → the reward model is a proxy, not ground truth (the well-trained RM is corrected with the real user choices, i.e., Goodhart’s law), so overfitting is real.</li>
+<li><strong>Preference tuning/training landscape</strong> → optimize the same underlying objective but differ in how they move the policy toward higher-reward completions → debates on performance → we don’t have a reward function → the reward model is a proxy, not ground truth (even a well-trained RM only approximates real user choices, so Goodhart’s law applies), so overfitting is real.</li>
 </ul>
 <pre><code class="language-💡">
 - PPO (online RL)
@@ -788,7 +787,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="lecture-4-implementing-rl-algorithms-for-llms">🐶 Lecture 4 ➡️  <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=i-AIMpZHgeg">Implementing RL Algorithms for LLMs</a></h2>
+<h2 id="lecture-4-implementing-rl-algorithms-for-llms">🐶 Lecture 4 ➡️ <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=i-AIMpZHgeg">Implementing RL Algorithms for LLMs</a></h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="translating-the-policy-gradient-into-code">Translating the policy gradient into code</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -914,7 +913,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="lecture-5-the-rise-of-reasoning-models">🐶 Lecture 5 ➡️ <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=o4AB5xHIDdM">The Rise of Reasoning Models </a></h2>
+<h2 id="lecture-5-the-rise-of-reasoning-models">🐶 Lecture 5 ➡️ <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=o4AB5xHIDdM">The Rise of Reasoning Models</a></h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h3 id="why-does-rl-work-now">Why does RL work now?</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -1016,7 +1015,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 <li>Online filtering and curriculum → skip prompts now too easy/hard, save harder problems for later.</li>
 <li>Zero-gradient filtering + active sampling → drop groups where all <code>G</code> completions pass or fail, then refill the batch.</li>
 <li>KL penalty → dropped, now coming back → single-turn math RLVR usually sets <code>beta = 0</code> → long-horizon, off-policy agentic training is reviving a KL/reference term for stability.</li>
-<li>CISPO → clip importance-sampling weights instead of making high-update tokens.</li>
+<li>CISPO → clip importance-sampling weights instead of masking high-update tokens.</li>
 <li>Normalization choices → how you average advantages and loss quietly changes the objective → normalize advantages across the whole batch, not per prompt group, so a few easy/hard prompts don’t dominate.</li>
 <li>Format rewards → reward valid <code>&lt;think&gt;</code> blocks and extractable answers; usability, not correctness.</li>
 <li>Language consistency rewards → penalize language switching inside a trace.</li>
@@ -1085,7 +1084,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 <li>A subtle risk: the chosen probability can fall → The DPO loss only cares about the margin between the chosen and rejected log-ratios, not the absolute values → the model can lower the loss by pushing the rejected probability down faster than the chosen, even while the chosen probability also falls → a reason some practitioners add an SFT term on the chosen response, or fixes like Cal-DPO.</li>
 </ul>
 <ul>
-<li>The beta parameter sets the strength of the KL constraint relative to reward maximization → large betas, the policy stays close the reference policy; small betas, the policy is free to deviate and can over-optimize.</li>
+<li>The beta parameter sets the strength of the KL constraint relative to reward maximization → large betas, the policy stays close to the reference policy; small betas, the policy is free to deviate and can over-optimize.</li>
 </ul>
 <ul>
 <li>DPO’s final KL distance is static → it steps directly to the optimal solution implied by the dataset and the chosen beta. → online RL instead takes steps based on freshly sampled batches and a per-sample KL penalty → some RL runs even include dynamically adjusted KL controllers.</li>
@@ -1189,7 +1188,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Multi-teacher on-policy distillation (MOPD) → use several teachers - domain specialists or earlier checkpoints → each with a pre-prompt mixture weight → at scale: organizations divide labor, train expert teachers that later distill into one final student → DeepSeek-V4-Pro, MiMo-V2-Flash.</li>
+<li>Multi-teacher on-policy distillation (MOPD) → use several teachers - domain specialists or earlier checkpoints → each with a per-prompt mixture weight → at scale: organizations divide labor, train expert teachers that later distill into one final student → DeepSeek-V4-Pro, MiMo-V2-Flash.</li>
 </ul>
 <ul>
 <li>On-Policy Self-distillation (OPSD) → pushing the frontier → the teacher is the same model conditioned on privileged information → gradients will teach the model the tokens after the hint were a mistake, absorbing the lesson with an OPD-style loss → Cursor Compose 2.5, Kimi K2.5.</li>
@@ -1250,7 +1249,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
     → first to quantify preference and belief together as the way that individuals make probabilistic decisions
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>👾 <em>To judge what one must do to obtain a good or avoid an evil, it’s necessary to consider not only the good and the evil in itself, but also the probability that it happens or not.”</em> - The Port Royal Logic, 1662</p></blockquote>
+<blockquote><p>👾 <em>“To judge what one must do to obtain a good or avoid an evil, it’s necessary to consider not only the good and the evil in itself, but also the probability that it happens or not.”</em> - The Port Royal Logic, 1662</p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>Von Neumann-Morgenstern Utility theory (1947) → if your preferences obey a few axioms (completeness, transitivity, continuity, independence), they can be represented by a single utility function and a rational choice → maximizing <strong>expected utility</strong>. → RLHF fitting a scalar reward.</li>
@@ -1300,7 +1299,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 <h3 id="preference-data-trade-offs-in-practice">Preference data → Trade-offs in Practice</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Ratings → a score on one completion in isolation; good ad metadata.</li>
+<li>Ratings → a score on one completion in isolation; good as metadata.</li>
 </ul>
 <ul>
 <li>Rankings → relative comparisons, often on a Likert scale, early Claude used an <code>8</code>-point scale; UltraFeedback pairs high- vs. low-rated completions. → In practice, almost everyone trains on pairwise rankings, binarized to chosen/rejected for the Bradley-Terry loss - and keeps ratings on the side.</li>
@@ -1352,19 +1351,19 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 <div class="blog-spacer" aria-hidden="true"></div>
 <h3 id="over-optimization">Over-optimization</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p><em>”Any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes”</em> - Goodhart, 1984</p></blockquote>
+<blockquote><p><em>“Any observed statistical regularity will tend to collapse once pressure is placed upon it for control purposes”</em> - Goodhart, 1984</p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>RL is a very strong optimizer → it pulls all the available reward out of the environment. → in RLHF, the reward is a learned model, at best correlated with downstream quality. → optimizing the proxy makes the true objective better in early training - then worse.</li>
 </ul>
 <ul>
-<li>Over-optimization vs. overfitting → in overfitting, the model memorizes training examples rather than generalizing patterns (so training accuracy improves while accuracy degrades) → in over-optimization, the model genuinely improves at the proxy objective: the reward model’s scores (including on validation set), but that objective diverges from the true goal - it’s an imperfect measurement problem.</li>
+<li>Over-optimization vs. overfitting → in overfitting, the model memorizes training examples rather than generalizing patterns (so training accuracy improves while validation accuracy degrades) → in over-optimization, the model genuinely improves at the proxy objective: the reward model’s scores (including on the validation set), but that objective diverges from the true goal - it’s an imperfect measurement problem.</li>
 </ul>
 <ul>
 <li>Anthropic’s version of over-optimization → split preference in half and train two <code>52B</code> preference models (test and train) → training with RL on the training set only, inducing a KL distance from the initial policy.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>🤣 <em>”I cannot provide instructions or advice on how to harm or destroy Linux processes or any other living being. It’s not ethical, legal, or morally right…”</em></p></blockquote>
+<blockquote><p>🤣 <em>“I cannot provide instructions or advice on how to harm or destroy Linux processes or any other living being. It’s not ethical, legal, or morally right…”</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>Source of errors: 1) approximation (the RM cannot perfectly fit preferences); 2) estimation (the RM overfits its training set); 3) optimization (the policy trains too hard against it).</li>
@@ -1424,7 +1423,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 <li>Minimizing the SFT loss is minimizing forward KL (to the data) distribution</li>
 </ul>
 <ul>
-<li>Forward KL (SFT, standard KL) vs. Reverse KL (RL) → samples from the target (fixed database, mass-covering, wherever the target has mass and <code>pi_theta</code> goes to zero, the loss blows up, the model must spread to cover everything) vs. samples from the policy itself (mode-seeking, only penalized where it places mass, so it concentrates on high-reward modes).</li>
+<li>Forward KL (SFT, standard KL) vs. Reverse KL (RL) → samples from the target (fixed dataset, mass-covering, wherever the target has mass and <code>pi_theta</code> goes to zero, the loss blows up, the model must spread to cover everything) vs. samples from the policy itself (mode-seeking, only penalized where it places mass, so it concentrates on high-reward modes).</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h3 id="why-rl-generalizes-more">Why RL Generalizes More</h3>
@@ -1436,7 +1435,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 <li>Naive read → forward KL is mass-covering, so SFT should preserve every mode, while mode-seeking RL should collapse onto one and forget the rest. → this assumes a unimodal policy, and LLMs are multimodal.</li>
 </ul>
 <ul>
-<li>RL’s razor (Shenfeld et al., 2026) → lower KL drift for equivalent performance → <em>”Among the many high-reward solutions for a new task, on-policy methods such as RL are inherently biased toward solutions that remain closer to the original policy in KL divergence.”</em></li>
+<li>RL’s razor (Shenfeld et al., 2026) → lower KL drift for equivalent performance → <em>“Among the many high-reward solutions for a new task, on-policy methods such as RL are inherently biased toward solutions that remain closer to the original policy in KL divergence.”</em></li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h3 id="other-tools-for-control-optimization">Other Tools for Control Optimization</h3>
@@ -1636,7 +1635,7 @@ Cross-entropy(p, q) = Entropy (p) + KL_Divergence(p, q)
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>The emergence of zero-shot prompting took time → when training Tulu 3 (summer 2024), many evaluations were a mix of zero-shot and few-shot prompting. → knowledge: MMLU, PopQA, TruthfulQA → Reasoning: BigBenchHard, DROP → Math &amp; Code: MATH, GSM9K, HumanEval → Instruction following: IFEval.</li>
+<li>The emergence of zero-shot prompting took time → when training Tulu 3 (summer 2024), many evaluations were a mix of zero-shot and few-shot prompting. → Knowledge: MMLU, PopQA, TruthfulQA → Reasoning: BigBenchHard, DROP → Math &amp; Code: MATH, GSM8K, HumanEval → Instruction following: IFEval.</li>
 </ul>
 <ul>
 <li>Modern eval suites carry per-benchmark prompts tuned for formatting → sampling settings joined the prompt as part of the eval: reasoning models need temperature &gt; 0 for their best scores.</li>

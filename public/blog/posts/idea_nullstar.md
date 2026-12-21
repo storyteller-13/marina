@@ -44,7 +44,7 @@ Here is how **PleiadesOS** is currently being developed:
 
 #### 4. ALCYONE v1.0: Evals, observability, benchmarking, testing, security hardening, compliance, and dashboards. Integrated across the operating system.
 
-#### 5. CELAENO v1.0: A novel multiplayer deployment and infrastructure layer built around the coordinated orchestration of sandboxed subagents. Its core, written in Rust, manages the agents' runtime message queues and schedulers and is integrated accross the operating system.
+#### 5. CELAENO v1.0: A novel multiplayer deployment and infrastructure layer built around the coordinated orchestration of sandboxed subagents. Its core, written in Rust, manages the agents' runtime message queues and schedulers and is integrated across the operating system.
 
 #### 6. STEROPE v1.0: Where the game engines live. Integrated with MAIA and TAYGETE.
 
@@ -167,6 +167,7 @@ I can't wait to show you what I've been creating!
 <br>
 
 * **[The Future is about Friendship](https://matrix.nullstar.fun/?note=friendship)**
+* **[mymatrix.fun, One Entry Point to Our Worlds](https://nullstar.games/news/mymatrix/)**
 
 <br>
 

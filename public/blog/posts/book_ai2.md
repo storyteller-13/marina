@@ -29,7 +29,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
->  👾 *AI as the study of rational action -> planning—devising a plan of action to achieve one’s goals—is a critical part of AI.*
+> 👾 *AI as the study of rational action -> planning—devising a plan of action to achieve one’s goals—is a critical part of AI.*
 
 <br>
 
@@ -65,7 +65,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-* Two approaches to searching for a plan -> (a) Forward (progression) search through the space of states, starting in the initial state and using the problem’s actions to search forward for a member of the set of goal states.; (b) Backward (regression) search through sets of relevant states, starting at the set of states representing the goal and using the inverse of the actions to search backward for the initial state.
+* Two approaches to searching for a plan -> (a) Forward (progression) search through the space of states, starting in the initial state and using the problem’s actions to search forward for a member of the set of goal states; (b) Backward (regression) search through sets of relevant states, starting at the set of states representing the goal and using the inverse of the actions to search backward for the initial state.
 
 <br>
 
@@ -85,7 +85,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-* A planning problem asks if we can reach a goal state from the initial state. Suppose we are given a tree of all possible actions from the initial state to successor states, and their successors -> exponential size -> A planning graph is polynomial-size approximation to this tree that can be constructed quickly. 
+* A planning problem asks if we can reach a goal state from the initial state. Suppose we are given a tree of all possible actions from the initial state to successor states, and their successors -> exponential size -> A planning graph is a polynomial-size approximation to this tree that can be constructed quickly. 
 
 * It can’t answer definitively whether `G` is reachable from `S0`, but it can estimate how many steps it takes to reach `G`. -> a directed graph organized into levels. -> `Si` contains all the literals that could hold at time `i`, depending on the actions executed at preceding time steps AND `Ai` contains all the actions that could have their preconditions satisfied at time `i`. 
 
@@ -96,18 +96,18 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 * Every `Si` level contains all the literals that could result from any possible choice of actions in `Ai`, along with constraints saying which pairs of literals are not possible. -> the process of constructing the planning graph does not require choosing among actions, which would entail combinatorial search. Instead, it just records the impossibility of certain choices using mutex links.
 
-* A mutex relation holds between two actions at a given level if any of the following three conditions holds: 1) Inconsistent effects; 2) Inference; 3) Competing needs.
+* A mutex relation holds between two actions at a given level if any of the following three conditions holds: 1) Inconsistent effects; 2) Interference; 3) Competing needs.
 
 
 <br>
 
-> 👾 *A planning graph is polynomial in the size of the planning problem. For a planning problem with `l` literals and `a` actions, each `Si` has no more than `l` nodes and l2 mutex links, and each `Ai` has no more than `a + l` nodes (including the no-ops), `(a + l)2` mutex links, and `2(al + l)` precondition and effect links. Thus, an entire graph with n levels has a size of `O(n(a + l)2)`. The time to build the graph has the same complexity.*
+> 👾 *A planning graph is polynomial in the size of the planning problem. For a planning problem with `l` literals and `a` actions, each `Si` has no more than `l` nodes and `l^2` mutex links, and each `Ai` has no more than `a + l` nodes (including the no-ops), `(a + l)^2` mutex links, and `2(al + l)` precondition and effect links. Thus, an entire graph with n levels has a size of `O(n(a + l)^2)`. The time to build the graph has the same complexity.*
 
 <br>
 
-* if any goal literal fails to appear in the final level of the graph, then the problem is unsolvable.
+* If any goal literal fails to appear in the final level of the graph, then the problem is unsolvable.
 
-* Level cost of go -> we can estimate the cost of achieving any goal literal `gi` from state `s` as the level at which `gi` first appears in the planning graph constructed from initial state `s`.
+* Level cost of goal -> we can estimate the cost of achieving any goal literal `gi` from state `s` as the level at which `gi` first appears in the planning graph constructed from initial state `s`.
 
 * Serial graph insists that only one action can actually occur at any given time step; this is done by adding mutex links between every pair of nonpersistence actions.
 
@@ -117,7 +117,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-> 👾 *How to extract a plan directly from the planning graph, rather than just using the graph to provide a heuristic -> The GRAPHPLAN algorithm repeatedly adds a level to a planning graph with EXPAND-GRAPH. Once all the goals show up as non- mutex in the graph, GRAPHPLAN calls EXTRACT-SOLUTION to search for a plan that solves the problem. If that fails, it expands another level and tries again, terminating with failure when there is no reason to go on.*
+> 👾 *How to extract a plan directly from the planning graph, rather than just using the graph to provide a heuristic -> The GRAPHPLAN algorithm repeatedly adds a level to a planning graph with EXPAND-GRAPH. Once all the goals show up as non-mutex in the graph, GRAPHPLAN calls EXTRACT-SOLUTION to search for a plan that solves the problem. If that fails, it expands another level and tries again, terminating with failure when there is no reason to go on.*
 
 <br>
 
@@ -168,7 +168,7 @@ function GRAPHPLAN(problem) returns solution or failure
 
 * Planning combines the two major areas of AI we have covered so far: search and logic.
 
-* Planning is foremost an exercise in controlling combinatorial explosion. If there are `n` propositions in a domain, then there are `2n` states. As we have seen, planning is PSPACE-hard. Against such pessimism, the identification of independent subproblems can be a powerful weapon. In the best case—full decomposability of the problem—we get an exponential speedup. Decomposability is destroyed, however, by negative interactions between actions. GRAPHPLAN records mutexes to point out where the difficult interactions are. SATPLAN represents a similar range of mutex relations, but does so by using the general CNF form rather than a specific data structure. Forward search addresses the problem heuristically by trying to find patterns (subsets of propositions) that cover the independent subproblems. Since this approach is heuristic, it can work even when the subproblems are not completely independent.
+* Planning is foremost an exercise in controlling combinatorial explosion. If there are `n` propositions in a domain, then there are `2^n` states. As we have seen, planning is PSPACE-hard. Against such pessimism, the identification of independent subproblems can be a powerful weapon. In the best case—full decomposability of the problem—we get an exponential speedup. Decomposability is destroyed, however, by negative interactions between actions. GRAPHPLAN records mutexes to point out where the difficult interactions are. SATPLAN represents a similar range of mutex relations, but does so by using the general CNF form rather than a specific data structure. Forward search addresses the problem heuristically by trying to find patterns (subsets of propositions) that cover the independent subproblems. Since this approach is heuristic, it can work even when the subproblems are not completely independent.
 
 * AI planning arose from investigations into state-space search, theorem proving, and control theory and from the practical needs of robotics, scheduling, and other domains.
 
@@ -187,7 +187,7 @@ function GRAPHPLAN(problem) returns solution or failure
 
 * Plan first, schedule later: that is, we divide the overall problem into a planning phase in which actions are selected, with some ordering constraints, to meet the goals of the problem, and a later scheduling phase, in which temporal information is added to the plan to ensure that it meets resource and deadline constraints.
 
-* A typical job-shop scheduling problem, consists of a set of jobs, each of which consists a collection of actions with ordering constraints among them. Each action has a duration and a set of resource constraints required by the action. Each constraint specifies a type of resource (e.g., bolts, wrenches, or pilots), the number of that resource required, and whether that resource is consumable (e.g., the bolts are no longer available for use) or reusable (e.g., a pilot is occupied during a flight but is available again when the flight is over). 
+* A typical job-shop scheduling problem consists of a set of jobs, each of which consists of a collection of actions with ordering constraints among them. Each action has a duration and a set of resource constraints required by the action. Each constraint specifies a type of resource (e.g., bolts, wrenches, or pilots), the number of that resource required, and whether that resource is consumable (e.g., the bolts are no longer available for use) or reusable (e.g., a pilot is occupied during a flight but is available again when the flight is over). 
 
 * As with search and planning problems, solutions can be evaluated according to a cost function; this can be quite complicated, with nonlinear resource costs, time-dependent delay costs, and so on. For simplicity, we assume that the cost function is just the total duration of the plan, which is called the makespan.
 
@@ -207,7 +207,7 @@ function GRAPHPLAN(problem) returns solution or failure
 
 * The basic formalism we adopt to understand hierarchical decomposition comes from the area of hierarchical task networks or HTN planning. The key additional concept is the high-level action or HLA.
 
-* Hierarchical decomposition ->  a computational task is reduced to a small number of activities at the next lower level, so the computational cost of finding the correct way to arrange those activities for the current problem is small.
+* Hierarchical decomposition -> a computational task is reduced to a small number of activities at the next lower level, so the computational cost of finding the correct way to arrange those activities for the current problem is small.
 
 * A high-level plan achieves the goal from a given state if at least one of its implementations achieves the goal from that state.
 
@@ -314,7 +314,7 @@ function GRAPHPLAN(problem) returns solution or failure
 
 * Event calculus is based on points of time rather than on situations.
 
-* We can extend event calculus to make it possible to represent simultaneous events, exogenous events (such as the wind blowing and changing the location of an object), continuous events (such as the level of water in the bathtub continuously rising) and other complications.
+* We can extend event calculus to make it possible to represent simultaneous events, exogenous events (such as the wind blowing and changing the location of an object), continuous events (such as the level of water in the bathtub continuously rising), and other complications.
 
 * The distinction between liquid and nonliquid events is exactly analogous to the difference between substances, or stuff, and individual objects, or things. In fact, some have called liquid events temporal substances, whereas substances like butter are spatial substances.
 
@@ -354,7 +354,7 @@ function GRAPHPLAN(problem) returns solution or failure
 
 <br>
 
-> *A Truth Maintenance System (TMS) is an AI knowledge management system that keeps track of what is believed, why is believed, and how beliefs should change when new information is arrived. Justification-based TMS (JTMS) track justifications for beliefs and revises them when necessary. Assumption-based TMS (ATMS) manages multiple sets of assumptions simultaneously, allowing reasoning under different possible scenarios.*
+> *A Truth Maintenance System (TMS) is an AI knowledge management system that keeps track of what is believed, why it is believed, and how beliefs should change when new information arrives. Justification-based TMS (JTMS) tracks justifications for beliefs and revises them when necessary. Assumption-based TMS (ATMS) manages multiple sets of assumptions simultaneously, allowing reasoning under different possible scenarios.*
 
 <br>
 
@@ -375,7 +375,7 @@ function GRAPHPLAN(problem) returns solution or failure
 
 * Problem-solving agents and logical agents are designed to handle uncertainty by keeping track of a belief state—a representation of the set of all possible world states that it might be in—and generating a contingency plan that handles every possible eventuality that its sensors may report during execution. This approach has drawbacks.
 
-* When interpreting partial sensor information, a logical agent must consider every logically possible explanation for the observations, no matter how unlikely. This leads to impossible large and complex belief-state representations.
+* When interpreting partial sensor information, a logical agent must consider every logically possible explanation for the observations, no matter how unlikely. This leads to impossibly large and complex belief-state representations.
 
 * A correct contingent plan that handles every eventuality can grow arbitrarily large and must consider arbitrarily unlikely contingencies.
 
@@ -419,7 +419,7 @@ Decision theory = probability theory + utility theory
 
 <br>
 
-> 👾 *WHERE DO PROBABILITIES COME FROM? 1) The frequentist position is that the numbers can come only from experiments.; 2) The objectivist view is that probabilities are real aspects of the universe—propensities of objects to behave in certain ways—rather than being just descriptions of an observer’s degree of belief.; 3) the subjectivist view describes probabilities as a way of characterizing an agent’s beliefs, rather than as having any external physical significance. The subjective Bayesian view allows any self-consistent ascription of prior probabilities to propositions, but then insists on proper Bayesian updating as evidence arrives.*
+> 👾 *WHERE DO PROBABILITIES COME FROM? 1) The frequentist position is that the numbers can come only from experiments; 2) The objectivist view is that probabilities are real aspects of the universe—propensities of objects to behave in certain ways—rather than being just descriptions of an observer’s degree of belief; 3) the subjectivist view describes probabilities as a way of characterizing an agent’s beliefs, rather than as having any external physical significance. The subjective Bayesian view allows any self-consistent ascription of prior probabilities to propositions, but then insists on proper Bayesian updating as evidence arrives.*
 
 <br>
 
@@ -433,17 +433,17 @@ Decision theory = probability theory + utility theory
 
 * Conditional independence assertions can allow probabilistic systems to scale up; moreover, they are much more commonly available than absolute independence assertions. -> The decomposition of large probabilistic domains into weakly connected subsets through conditional independence is one of the most important developments in the recent history of AI.
 
-* Naive Bayes ->  where the “effect” variables are not actually conditionally independent given the cause variable
+* Naive Bayes -> where the “effect” variables are not actually conditionally independent given the cause variable
 
 <br>
 
 ---
 
-## 🎸 14.  PROBABILISTIC REASONING
+## 🎸 14. PROBABILISTIC REASONING
 
 <br>
 
-> *Bayesian networks -> any full joint probability distribution and in many cases can do so very concisely (belief network, probabilistic network, causal network, and knowledge map).*
+> *Bayesian networks -> can represent any full joint probability distribution and in many cases can do so very concisely (also called belief network, probabilistic network, causal network, and knowledge map).*
 
 <br>
 
@@ -484,7 +484,7 @@ Decision theory = probability theory + utility theory
 
 * 👾 Using this semantics to derive a method for constructing Bayesian networks, we were led to the consequence that a node is conditionally independent of its other predecessors, given its parents. It turns out that we can also go in the other direction. We can start from a “topological” semantics that specifies the conditional independence relationships encoded by the graph structure, and from this we can derive the “numerical” semantics.
 
-* Markov blanket: anode is conditionally independent of all other nodes in the network, given its parents, children, and children’s parents.
+* Markov blanket: a node is conditionally independent of all other nodes in the network, given its parents, children, and children’s parents.
 
 <br>
 
@@ -494,7 +494,7 @@ Decision theory = probability theory + utility theory
 
 * The worst-case scenario in which the relationship between the parents and the child is completely arbitrary -> `O(2^k)`
 
-* Usually, such a relationships are describable by a canonical distribution.
+* Usually, such relationships are describable by a canonical distribution.
 
 * The simplest example is provided by deterministic nodes -> has a value specified exactly by the values of its parents, with no uncertainty.
 
@@ -502,11 +502,11 @@ Decision theory = probability theory + utility theory
 
 * A network with both discrete and continuous variables is called a hybrid Bayesian network. To specify a hybrid network, we have to specify two new kinds of distributions: the conditional distribution for a continuous variable given discrete or continuous parents; and the conditional distribution for a discrete variable given continuous parents. 
 
-* 👾 Linear Gaussian distribution -> the child has a Gaussian distribution whose mean `μ` varies linearly with the value of the parent and whose standard deviation σ is fixed. ->  We need two distributions, one for subsidy and one for `¬` subsidy.
+* 👾 Linear Gaussian distribution -> the child has a Gaussian distribution whose mean `μ` varies linearly with the value of the parent and whose standard deviation σ is fixed. -> We need two distributions, one for subsidy and one for `¬` subsidy.
 
 * When discrete variables are added as parents (not as children) of continuous variables, the network defines a conditional Gaussian, or CG, distribution: given any assignment to the discrete variables, the distribution over the continuous variables is a multivariate Gaussian.
 
-* 👾 Both probit and logit distribution can be generalized to handle multiple continuous parents by taking a linear combination of the parent values.
+* 👾 Both probit and logit distributions can be generalized to handle multiple continuous parents by taking a linear combination of the parent values.
 
 <br>
 
@@ -520,7 +520,7 @@ Decision theory = probability theory + utility theory
 
 * A query can be answered using a Bayesian network by computing sums of products of conditional probabilities from the network.
 
-* The time complexity for a network with `n` Boolean variables is always `always(2^n)`. The numerationation algorithm for answering queries on Bayesian networks.
+* The time complexity for a network with `n` Boolean variables is always `O(2^n)`. The enumeration algorithm for answering queries on Bayesian networks.
 
 <br>
 
@@ -560,7 +560,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 
 <br>
 
-* In a polytree network, one would need to issue queries costing `O(n)` each, for a total of `O(time)` time. Using clustering algorithms (also known as join algorithms), the time can be reduced to `O(n)`. For this reason, these algorithms are widely used in commercial Bayesian network tools.
+* In a polytree network, one would need to issue `O(n)` queries costing `O(n)` each, for a total of `O(n^2)` time. Using clustering algorithms (also known as join algorithms), the time can be reduced to `O(n)`. For this reason, these algorithms are widely used in commercial Bayesian network tools.
 
 <br>
 
@@ -570,7 +570,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 
 * In any sampling algorithm, the answers are computed by counting the actual samples generated. Suppose there are `N` total samples, and let `NPS (x1,... ,xn)` be the number of times the specific event `x1,... ,xn` occurs in the set of samples. We expect this number, as a fraction of the total, to converge in the limit to its expected value according to the sampling probability.
 
-* Rejection sampling is a general method for producing samples from a hard-to-sample distribution given an easy-to-sample distribution. In its simplest form, it can be used to compute conditional probabilities. -> lots of samples are rejected ->  The fraction of samples consistent with the evidence `e` drops exponentially as the number of evidence variables grows, so the procedure is simply unusable for complex problems.
+* Rejection sampling is a general method for producing samples from a hard-to-sample distribution given an easy-to-sample distribution. In its simplest form, it can be used to compute conditional probabilities. -> lots of samples are rejected -> The fraction of samples consistent with the evidence `e` drops exponentially as the number of evidence variables grows, so the procedure is simply unusable for complex problems.
 
 <br>
 
@@ -586,7 +586,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 
 * 👾 Why Gibbs sampling works -> the sampling process settles into a “dynamic equilibrium” in which the long-run fraction of time spent in each state is exactly proportional to its posterior probability. -> property follows from the specific transition probability with which the process moves from one state to another, as defined by the conditional distribution given the Markov blanket of the variable being sampled.
 
-* Let `q(x → x )` be the probability that the process makes a transition from state `x` to state `x`. This transition probability defines what is called a Markov chain on the state space.
+* Let `q(x → x′)` be the probability that the process makes a transition from state `x` to state `x′`. This transition probability defines what is called a Markov chain on the state space.
 
 * Provided the transition probability distribution `q` is ergodic—that is, every state is reachable from every other and there are no strictly periodic cycles—there is exactly one distribution π satisfying the Markov chain equation for any given `q`.
 
@@ -607,7 +607,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <br>
 
 
-> 😄 I learned this the hard way back in [high school](https://web.archive.org/web/20070322015644/http://fly.to/bytegirl) -> *”The earliest expert systems of the 1970s ignored uncertainty and used strict logical reasoning, but it soon became clear that this was impractical for most real-world domains. The next generation of expert systems (especially in medical domains) used probabilistic techniques. Initial results were promising, but they did not scale up because of the exponential number of probabilities required in the full joint distribution. (Efficient Bayesian network algorithms were unknown then.)”*
+> 😄 I learned this the hard way back in [high school](https://web.archive.org/web/20070322015644/http://fly.to/bytegirl) -> *“The earliest expert systems of the 1970s ignored uncertainty and used strict logical reasoning, but it soon became clear that this was impractical for most real-world domains. The next generation of expert systems (especially in medical domains) used probabilistic techniques. Initial results were promising, but they did not scale up because of the exponential number of probabilities required in the full joint distribution. (Efficient Bayesian network algorithms were unknown then.)”*
 
 
 <br>
@@ -616,7 +616,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 
 * Logical systems in general, and logical rule-based systems in particular, have three desirable properties: 1) Locality (In logical systems, whenever we have a rule of the form `A ⇒ B`, we can conclude `B`, given evidence `A`, without worrying about any other rules. In probabilistic systems, we need to consider all the evidence); 2) Detachment (Once a logical proof is found for a proposition `B`, the proposition can be used regardless of how it was derived. That is, it can be detached from its justification. In dealing with probabilities, on the other hand, the source of the evidence for a belief is important for subsequent reasoning.); and 3) Truth-functionality (In logic, the truth of complex sentences can be computed from the truth of the components. Probability combination does not work this way, except under strong global independence assumptions).
 
-* Rule-based systems is that the properties of locality, detachment, and truth-functionality are simply not appropriate for uncertain reasoning.
+* The problem with rule-based systems is that the properties of locality, detachment, and truth-functionality are simply not appropriate for uncertain reasoning.
 
 <br>
 
@@ -660,7 +660,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 
 * First-order Markov process, in which the current state depends only on the previous state and not on any earlier states. -> The first-order Markov assumption says that the state variables contain all the information needed to characterize the probability distribution for the next time slice.
 
-* There are infinitely many possible values of `t` -> Do we need to specify a different distribution for each time step?  -> We avoid this problem by assuming that changes in the world state are caused by a stationary process—that is, a process of change that is governed by laws that do not themselves change over time. 
+* There are infinitely many possible values of `t` -> Do we need to specify a different distribution for each time step? -> We avoid this problem by assuming that changes in the world state are caused by a stationary process—that is, a process of change that is governed by laws that do not themselves change over time. 
 
 <br>
 
@@ -672,7 +672,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 
 1. Filtering (state estimation) -> computing the belief state (the posterior distribution over the most recent state) given all evidence to date. -> what a rational agent does to keep track of the current state so that rational decisions can be made.
 2. Prediction -> the task of computing the posterior distribution over the future state given all evidence to date.
-3. Smoothing -> computing the posterior distribution over a past state, given all evidence up to the present. -> provides a better estimate of the state than was available at the time because incorporate more evidence.
+3. Smoothing -> computing the posterior distribution over a past state, given all evidence up to the present. -> provides a better estimate of the state than was available at the time because it incorporates more evidence.
 4. Most likely explanation -> given a sequence of observations, we wish to find the sequence of states that is most likely to have generated them.
 5. Learning -> the transition and sensor models can be learned from observations. -> Just as with static Bayesian networks, dynamic Bayes net learning can be done as a by-product of inference. -> requires smoothing, rather than filtering.
 
@@ -779,11 +779,11 @@ A ≻∼ B the agent prefers A over B or is indifferent between them.
 
 * The axioms of utility theory:
 
-1. Orderability -> the agent cannot avoid decide -> Exactly one of `(A ≻ B), (B ≻ A)`, or `(A ∼ B)` holds.
-2. Transitiviy -> `(A ≻ B) ∧(B ≻ C) ⇒ (A ≻ C)`
+1. Orderability -> the agent cannot avoid deciding -> Exactly one of `(A ≻ B), (B ≻ A)`, or `(A ∼ B)` holds.
+2. Transitivity -> `(A ≻ B) ∧(B ≻ C) ⇒ (A ≻ C)`
 3. Continuity -> `A ≻ B ≻ C ⇒ ∃p [p, A; 1−p, C] ∼ B` 
 4. Substitutability -> `A ∼ B ⇒ [p, A; 1−p, C] ∼ [p, B; 1−p, C]`
-5. Monotocity -> `A ≻B ⇒ (p > q ⇔ [p, A; 1−p, B] ≻[q, A; 1−q, B])`
+5. Monotonicity -> `A ≻B ⇒ (p > q ⇔ [p, A; 1−p, B] ≻[q, A; 1−q, B])`
 6. Decomposability -> `[p, A; 1−p, [q, B; 1−q, C]] ∼ [p, A; (1−p)q, B; (1−p)(1−q), C]`
 
 * Expected Utility of a Lottery: The utility of a lottery is the sum of the probability of each outcome times the utility of that outcome.
@@ -806,7 +806,7 @@ A ≻∼ B the agent prefers A over B or is indifferent between them.
 
 <br>
 
-> *Problems on which outcomes are characterized by two or more attributes, are handled by multiattribute utility theory.*
+> *Problems in which outcomes are characterized by two or more attributes are handled by multiattribute utility theory.*
 
 <br>
 
@@ -830,7 +830,7 @@ A ≻∼ B the agent prefers A over B or is indifferent between them.
 
 * Actions are selected by evaluating the decision network for each possible setting of the decision node. Once the decision node is set, it behaves exactly like a chance node that has been set as an evidence variable. 
 
-* The algorithm for evaluating decision networks is ( straightforward extension of the Bayesian network algorithm):
+* The algorithm for evaluating decision networks is (a straightforward extension of the Bayesian network algorithm):
 
 <br>
 
@@ -879,7 +879,7 @@ a standard probabilistic inference algorithm.
 
 ---
 
-## 🎸 17.  MAKING COMPLEX DECISIONS
+## 🎸 17. MAKING COMPLEX DECISIONS
 
 <br>
 
@@ -891,11 +891,11 @@ a standard probabilistic inference algorithm.
 
 <br>
 
-* Assume a fully observable environment -> the transition model (the outcome of each action in each state, where the outcome is stochastic -> transitions are markovian -> the transition model can be represented as a dynamic bayesian network.
+* Assume a fully observable environment -> the transition model (the outcome of each action in each state, where the outcome is stochastic -> transitions are Markovian -> the transition model can be represented as a dynamic Bayesian network.
 
 * To complete the definition of the task environment, we must specify the utility for the agent -> Because the decision problem is sequential, the utility function will depend on a sequence of states—an environment history—rather than on a single state. -> in each state `s`, the agent receives a reward `R(s)`, which may be positive or negative, but must be bounded. 
 
-* Markov decision process -> a sequential decision problem for a fully observable, stochastic environment with a Markovian transition model and additive rewards is called `a` or MDP, and consists of a set of states (with an initial state `s0`); a set ACTIONS(s) of actions in each state; a transition model `P(s |s,a)`; and a reward function `R(s)`.
+* Markov decision process -> a sequential decision problem for a fully observable, stochastic environment with a Markovian transition model and additive rewards is called a Markov decision process, or MDP, and consists of a set of states (with an initial state `s0`); a set ACTIONS(s) of actions in each state; a transition model `P(s′ | s, a)`; and a reward function `R(s)`.
 
 * Policy -> a solution must specify what the agent should do for any state that the agent might reach. -> If the agent has a complete policy, then no matter what the outcome of any action, the agent will always know what to do next. -> An optimal policy is a policy that yields the highest expected utility.
 
@@ -906,13 +906,13 @@ a standard probabilistic inference algorithm.
 * Under stationarity there are just two coherent ways to assign utilities to sequences:
 
 1. Additive rewards
-2. Discounted rewards (with a discount factor `γ`  between `0` and `1`)
+2. Discounted rewards (with a discount factor `γ` between `0` and `1`)
 
 <br>
 
 * If the environment does not contain a terminal state, or if the agent never reaches one, then all environment histories will be infinitely long, and utilities with additive, undiscounted rewards will generally be infinite.
 
-* A policy that is guaranteed to reach a terminal state is called a proper policy
+* A policy that is guaranteed to reach a terminal state is called a proper policy.
 
 <br>
 
@@ -959,7 +959,7 @@ a standard probabilistic inference algorithm.
 
 <br>
 
-> 👾 *A POMDP has the same elements as an MDP—the transition model `P(s |s,a)`, actions `A(s)`, and reward function `R(s)`—but, like the partially observable search problems, it also has a sensor model `P(e|s)`.*
+> 👾 *A POMDP has the same elements as an MDP—the transition model `P(s′ | s, a)`, actions `A(s)`, and reward function `R(s)`—but, like the partially observable search problems, it also has a sensor model `P(e|s)`.*
 
 <br>
 
@@ -999,13 +999,13 @@ a standard probabilistic inference algorithm.
 
 * A solution to a game is a strategy profile in which each player adopts a rational strategy. We will see that the most important issue in game theory is to define what "rational" means when each agent chooses only part of the strategy profile that determines the outcome.
 
-* We say that a strategy `s` for player `p` strongly dominates strategy `s` if the outcome for `s` is better for `p` than the outcome for `s`, for every choice of strategies by the other player(s). Strategy `s` weakly dominates `s` if `s` is better than `s` on at least one strategy profile and no worse on any other. A dominant strategy is a strategy that dominates all others.
+* We say that a strategy `s` for player `p` strongly dominates strategy `s′` if the outcome for `s` is better for `p` than the outcome for `s′`, for every choice of strategies by the other player(s). Strategy `s` weakly dominates `s′` if `s` is better than `s′` on at least one strategy profile and no worse on any other. A dominant strategy is a strategy that dominates all others.
 
 * An outcome is Pareto optimal if there is no other outcome that all players would prefer. An outcome is Pareto dominated by another outcome if all players would prefer the other outcome.
 
 * When each player has a dominant strategy, the combination of those strategies is called a dominant strategy equilibrium. In general, a strategy profile forms an equilibrium if no player can benefit by switching strategies, given that every other player sticks with the same strategy. An equilibrium is essentially a local optimum in the space of policies; it is the top of a peak that slopes downward along every dimension, where a dimension corresponds to a player’s strategy choices.
 
-*  Nash equilibrium ->  every game has at least one equilibrium. -> dominant strategy equilibrium is a Nash equilibrium, but some games have Nash equilibria but no dominant strategies. -> Exploitability evaluates the distance between a strategy and Nash equilibrium strategy, which can be measured from the strategy profits of both side. ->  Nash Equilibrium is unexploitable, i.e. exploitability is 0.
+* Nash equilibrium -> every game has at least one equilibrium. -> dominant strategy equilibrium is a Nash equilibrium, but some games have Nash equilibria but no dominant strategies. -> Exploitability evaluates the distance between a strategy and Nash equilibrium strategy, which can be measured from the strategy profits of both sides. -> Nash Equilibrium is unexploitable, i.e. exploitability is 0.
 
 <br>
 
@@ -1036,7 +1036,7 @@ a standard probabilistic inference algorithm.
 
 * Chance’s “strategy” is part of the definition of the game, specified as a probability distribution over actions
 
-* Actions -> here is no easy way to represent a game where the players have to discover what actions are available.
+* Actions -> there is no easy way to represent a game where the players have to discover what actions are available.
 
 * 👾 Game theory is very good at representing the idea that the other players’ strategies are initially unknown—as long as we assume all agents are rational. The theory itself does not say what to do when the other players are less than fully rational. The notion of a Bayes–Nash equilibrium partially addresses this point: it is an equilibrium with respect to a player’s prior probability distribution over the other players’ strategies—in other words, it expresses a player’s beliefs about the other players’ likely strategies.
 
@@ -1062,7 +1062,7 @@ Formally, a mechanism consists of:
 
 * A mechanism where agents have a dominant strategy is called a strategy-proof mechanism. 
 
-*  Vickrey-Clarke-Groves, or VCG, mechanism -> makes as dominant strategy for VCG each agent to report its true utility and that achieves an efficient allocation of the goods. 
+* Vickrey-Clarke-Groves, or VCG, mechanism -> makes it a dominant strategy for each agent to report its true utility, and it achieves an efficient allocation of the goods. 
 
 <br>
 
@@ -1096,9 +1096,9 @@ Formally, a mechanism consists of:
 
 * 👾 It's impossible to prove that humans are not subject to Gödel's incompleteness theorem -> any rigorous proof would require a formalization of the claimed unformalizable human talent, and hence refute itself.
 
-* 👾 The qualification problem in AI ->  The inability to capture everything in a set of logical rules -> human behavior is far too complex to be captured by any simple set of rules and that because computers can do no more than follow a set of rules, they cannot generate behavior as intelligent as that of humans.
+* 👾 The qualification problem in AI -> The inability to capture everything in a set of logical rules -> human behavior is far too complex to be captured by any simple set of rules and that because computers can do no more than follow a set of rules, they cannot generate behavior as intelligent as that of humans.
 
-* 👾 GOFAI is supposed to claim that all intelligent behavior can be captured by a system that reasons logically from a set of facts and rules describing the domain. -> our simplest logical agent are vulnerable to the qualification problem. -> probabilistic reasoning systems are more appropriate for open-ended domains.
+* 👾 GOFAI is supposed to claim that all intelligent behavior can be captured by a system that reasons logically from a set of facts and rules describing the domain. -> our simplest logical agents are vulnerable to the qualification problem. -> probabilistic reasoning systems are more appropriate for open-ended domains.
 
 <br>
 
@@ -1135,7 +1135,7 @@ Formally, a mechanism consists of:
 4. Brains cause minds.
 ```
 
-* Qualia  -> the technical term for the intrinsic nature of experiences. 
+* Qualia -> the technical term for the intrinsic nature of experiences. 
 
 <br>
 

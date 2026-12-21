@@ -55,7 +55,7 @@ Therefore, for this report, let us narrow our options to three powerful open-sou
 | Criterion                          | Godot                              | Bevy                               | O3DE                         |
 | ---------------------------------- | ---------------------------------- | ---------------------------------- | ---------------------------- |
 | Main language                      | GDScript, C#, C++                  | Rust                               | C++, Lua, Python             |
-| Rust integration                   | [Rust binding](https://github.com/godot-rust/gdext), [The Godot-Rust Book](https://godot-rust.github.io/book/) | Native             | Either by a separate processes over a network API, or building a Rust embedded library, or a custom O3DE Gem |
+| Rust integration                   | [Rust binding](https://github.com/godot-rust/gdext), [The Godot-Rust Book](https://godot-rust.github.io/book/) | Native             | Either by separate processes over a network API, or building a Rust embedded library, or a custom O3DE Gem |
 | 3D graphics                        | Good                               | Good                               | Excellent                    |
 | Editor workflow                    | Strong integrated editor           | Evolving editor                    | Extensive editor and component tooling |
 | Dedicated server support           | Yes                                | Yes, via custom application        | Yes                          |
@@ -108,7 +108,7 @@ Now, here are some things that would need to be implemented (integrated with Ple
 
 ##### Persistent character and world data
 - database schema for accounts, characters, equipment, inventories, quests, and progression
-- saving and restore world state across server restarts, including object changes and completed events
+- saving and restoring world state across server restarts, including object changes and completed events
 - handling concurrent writes, retries, transaction boundaries, and crash recovery
 - keeping durable storage separate from frequently updated in-memory simulation state
 
@@ -174,7 +174,7 @@ In addition, these are the things that would need to be implemented for this eng
 In addition, here are some things that would need to be implemented for this engine (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):
 
 ##### Network-enabled game entities 
-- using O3DE's auto-component generation where appropriate, then implement the gameplay behavior
+- using O3DE's auto-component generation where appropriate, then implementing the gameplay behavior
 
 <br>
 
@@ -186,7 +186,7 @@ In addition, here are some things that would need to be implemented for this eng
 
 ##### Gameplay and AI systems
 - combat, quests, progression, world events, and game-specific rules using the engine's component and scripting systems
-- AI decisions on the server and replicate the resulting actions to clients
+- AI decisions on the server, with the resulting actions replicated to clients
 - configuration of network entity roles and ownership for players, NPCs, interactable objects, and other gameplay entities
 
 ##### World zoning and large-scale server architecture
@@ -194,7 +194,7 @@ In addition, here are some things that would need to be implemented for this eng
 - routing and handoff mechanisms for players moving between regions
 - how to scale individual regions, recover failed processes, and maintain world ownership
 - how to transfer entities and player ownership between server processes
-- coordination of shared world events and avoid conflicting writes when multiple services interact with the same state
+- coordination of shared world events, avoiding conflicting writes when multiple services interact with the same state
 
 ##### Accounts and sessions
 - integration of account authentication and authorization
@@ -205,12 +205,12 @@ In addition, here are some things that would need to be implemented for this eng
 ##### Persistent world and character services
 - storing characters, inventories, quests, world changes, and progression durably
 - connecting the simulation to account and persistence services
-- deciding when state changes must be committed, and recover from crashes or failed writes
+- deciding when state changes must be committed, and recovering from crashes or failed writes
 - implementing save/load workflows that reconcile persisted data with entities spawned into the running world
 
 ##### Build and deployment
-- headless dedicated servers and package the binaries with their configuration and secrets
-- deployment of pipelines that roll out updates through orchestration, scaling, graceful restarts, and rolling deployments
+- headless dedicated servers, with binaries packaged alongside their configuration and secrets
+- deployment pipelines that roll out updates through orchestration, scaling, graceful restarts, and rolling deployments
 - management of engine modules (e.g., O3DE Gems), project dependencies, and custom engine code with end-to-end workflows
 
 <br>
@@ -219,17 +219,17 @@ In addition, here are some things that would need to be implemented for this eng
 
 ##### **Runtime observability**
 - health checks for every server process
-- logs, metrics, and crash reports, and set up monitoring and alerting
-- profile server performance under real conditions
+- logs, metrics, and crash reports, plus monitoring and alerting
+- server performance profiling under real conditions
 
 ##### **Security**
 - secure remote procedure calls
-- rate-limit potentially abusive requests
+- rate limiting of potentially abusive requests
 - security controls across the whole stack
 
 ##### **Testing**
-- run automated multiplayer tests, including replication correctness, desynchronization, and network failure
-- load-test with realistic player counts and entity-update volumes
+- automated multiplayer tests, including replication correctness, desynchronization, and network failure
+- load tests with realistic player counts and entity-update volumes
 
 <br>
 

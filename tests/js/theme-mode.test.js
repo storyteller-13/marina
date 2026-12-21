@@ -2,9 +2,21 @@
 
 const { resetDom } = require("./helpers");
 
+// Each test loads the script again; drop the document listeners the previous load added.
+const added = [];
+const addEventListener = document.addEventListener.bind(document);
+document.addEventListener = (type, fn, opts) => {
+  added.push([type, fn]);
+  addEventListener(type, fn, opts);
+};
+
 beforeEach(() => {
   resetDom('<span class="isInitialToggle">x</span>');
   jest.resetModules();
+});
+
+afterEach(() => {
+  added.splice(0).forEach(([type, fn]) => document.removeEventListener(type, fn));
 });
 
 test("prefers stored theme over system preference", () => {
@@ -24,6 +36,15 @@ test("falls back to system dark when nothing is stored", () => {
   window.matchMedia = jest.fn().mockReturnValue({ matches: true });
   require("../../public/js/theme-mode.js");
   expect(window.currentTheme()).toBe("dark");
+});
+
+test("does not store the system theme on load, only an explicit toggle", () => {
+  localStorage.clear();
+  window.matchMedia = jest.fn().mockReturnValue({ matches: true });
+  require("../../public/js/theme-mode.js");
+  expect(localStorage.getItem("data-color-mode")).toBeNull();
+  window.switchTheme();
+  expect(localStorage.getItem("data-color-mode")).toBe("light");
 });
 
 test("falls back to light when matchMedia is missing", () => {

@@ -24,7 +24,7 @@ And one cool quote from my studies this week:
 
 <br>
 
-In this third post, I continue the *brain-marathon* I began in [**Part 1️⃣**](https://marina.nullstar.fun/blog/book_knuth.html), [**Part 2️⃣**](https://marina.nullstar.fun/blog/book_knuth_2.html), and [**Part 3️⃣**](https://marina.nullstar.fun/blog/book_knuth_3.html), savoring [**our luminal reality**](https://www.youtube.com/watch?v=dtW-AFYpH_A).
+In this fourth post, I continue the *brain-marathon* I began in [**Part 1️⃣**](https://marina.nullstar.fun/blog/book_knuth.html), [**Part 2️⃣**](https://marina.nullstar.fun/blog/book_knuth_2.html), and [**Part 3️⃣**](https://marina.nullstar.fun/blog/book_knuth_3.html), savoring [**our luminal reality**](https://www.youtube.com/watch?v=dtW-AFYpH_A).
 
 Today, we **[dive](https://blog.trailofbits.com/2026/08/26/vms-wont-contain-cyber-capable-agents/)** into the **Searching** chapter. If you think of 💕 binary search 💕 when someone says "search", you’re like me — it's **[nice](https://pollen-robotics.com/microduck/)** and binaryly **[pretty](https://apod.nasa.gov/apod/ap260820.html)**. This time, though, I learned there’s much more **[color](https://apod.nasa.gov/apod/ap260827.html)** to it. And, funny enough, I learned this through the zodiacs on a **[tree](https://www.youtube.com/watch?v=DAzVVp9lmis)**. Read on if you want to understand what I mean!
 
@@ -179,7 +179,7 @@ C2 − S = (ave ϕ − 1k/√5 + O(1), max ⌊k/2⌋)
 
 <br>
 
-* Let us now explore the problem of finding the optimum tree → when `N` is large there are `perm(2N N) / ( N + 1 ) ≈ 4^N / √πN^{3/2})` binary trees (so we can’t just try them all).
+* Let us now explore the problem of finding the optimum tree → when `N` is large there are `C(2N, N) / (N + 1) ≈ 4^N / (√π N^{3/2})` binary trees (so we can’t just try them all).
 
 * Call the expected number of comparisons for a binary tree the cost of the tree; and the minimum-cost tree is optimum. We can determine an optimum tree in `O(n^3)` units of time, using `O(n^2)` cells of memory.
 

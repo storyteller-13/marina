@@ -36,7 +36,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-> 👾 *An LLM API i­s stateless. Every turn, you send the entire conversation as a JSON array and get text back. A harness is the program that builds, maintains, and protects that array. Everything the field calls "agents" is a set of patches to that one loop, and each patch exists because something concrete broke.*
+> 👾 *An LLM API is stateless. Every turn, you send the entire conversation as a JSON array and get text back. A harness is the program that builds, maintains, and protects that array. Everything the field calls "agents" is a set of patches to that one loop, and each patch exists because something concrete broke.*
 
 <br>
 
@@ -88,12 +88,12 @@ Modalities:
 
 Everything above compresses into rules you will use in every later chapter:
 
-    1. The model is a pure function. Given the same array in, you get the same probability distribution out. All state lives on your side. 
-    2. Trust retrieval over recall. Model weights hallucinate, while tool results do not. Feed the brain ground truth instead of asking it to remember. 
-    3. Roles work because of training, not enforcement. The system prompt is strong guidance, not an access-control system.
-    4. Tool calling and thinking are trained skills. You get them by asking in the format the model was trained on, which the provider documents. 
-    5. Everything is tokens in one sequence. Images, thinking and tool calls are all blocks, and every one is counted and paid for. 
-    6. Errors are useful input. The model was trained to react to failure, so pass error messages back into the array. 
+1️⃣ **The model is a pure function**: Given the same array in, you get the same probability distribution out. All state lives on your side.
+2️⃣ **Trust retrieval over recall**: Model weights hallucinate, while tool results do not. Feed the brain ground truth instead of asking it to remember.
+3️⃣ **Roles work because of training, not enforcement**: The system prompt is strong guidance, not an access-control system.
+4️⃣ **Tool calling and thinking are trained skills**: You get them by asking in the format the model was trained on, which the provider documents.
+5️⃣ **Everything is tokens in one sequence**: Images, thinking, and tool calls are all blocks, and every one is counted and paid for.
+6️⃣ **Errors are useful input**: The model was trained to react to failure, so pass error messages back into the array.
 
 <br>
 
@@ -137,7 +137,7 @@ while True:
 
 - When an agent performs badly, beginners add orchestration: hardcoded step sequences, planner modules, state machines around the model. Usually the better fix is in the array: clearer tool descriptions, better error messages, the right context. The loop rarely needs to be smarter, but the messages do need to be better. 
 
-- Each API response carries a stop_reason telling you why the model stopped generating. At the core there are two states: `tool_use` means the turn is still in progress; `end_turn` means the brain considers the task done. A “turn” in an agent is one user request plus however many model+tool rounds the loop runs before `end_turn`, not one API call. Errors include `max_tokens`, and `refusal/safety`.
+- Each API response carries a stop_reason telling you why the model stopped generating. At the core there are two states: `tool_use` means the turn is still in progress; `end_turn` means the brain considers the task done. A “turn” in an agent is one user request plus however many model+tool rounds the loop runs before `end_turn`, not one API call. Errors include `max_tokens` and `refusal/safety`.
 
 - The loop works, so now look at what it costs. Forty rounds each resend the entire growing array. If the array is 50,000 tokens by mid-task, forty rounds will send roughly two million input tokens for a single user request. Prompt caching fixes that cost, and it is why the order of your array affects your API bill.
 
@@ -274,7 +274,7 @@ Classic accidental cache-busters:
 
 - The child knows nothing. Its array starts empty except for its instructions and the task string the parent wrote. It has not seen the conversation, the user, or the plan. So the parent’s task description must be self-contained: what to find, where to look, what shape of answer to return.
 
-- Results return on the tool channel. To the parent, agent is just another tool that sends a request out and gets a result back.
+- Results return on the tool channel. To the parent, a subagent is just another tool that sends a request out and gets a result back.
 
 - Production harnesses define profiles (an explorer that cannot write files, a planner, a reviewer): different system prompts and different tool subsets per type.
 
@@ -330,7 +330,7 @@ Some guidelines:
 
 - Today’s harness conventions keep becoming tomorrow’s API features: ReAct became tool calling, and steering conventions became a role. 
 
-- Steering is tempting, and over-steering is a real failure mode. Every reminder spends tokens, and a model buried in machine-generated notes starts treating them like background noise. Reminders keep their effect when they are rare, specific and true. Two simple rules: trigger a reminder from an event rather than a schedule, and if you find yourself injecting the same reminder constantly, move that content into the system prompt or a tool description instead. 
+- Steering is tempting, and over-steering is a real failure mode. Every reminder spends tokens, and a model buried in machine-generated notes starts treating them like background noise. Reminders keep their effect when they are rare, specific, and true. Two simple rules: trigger a reminder from an event rather than a schedule, and if you find yourself injecting the same reminder constantly, move that content into the system prompt or a tool description instead. 
 
 <br>
 
@@ -348,7 +348,7 @@ Some guidelines:
 
 - The harness should block the model from foreground sleep (e.g., with a guard that rejects this type of waiting and tells the model to use background tasks and notifications instead).
 
-- The user must be able to see and kill everything. Monitors, schedules and model-set wakeups are one mechanism with three triggers. 
+- The user must be able to see and kill everything. Monitors, schedules, and model-set wakeups are one mechanism with three triggers. 
 
 <br>
 
@@ -362,7 +362,7 @@ Types of triggers for task completion:
 
 ---
 
-# 👻 Part III -The Ecosystem
+# 👻 Part III — The Ecosystem
 
 <br>
 
@@ -393,10 +393,11 @@ Worth paying for:
 <br>
 
 Ask four questions:
-    1. Where is the loop? Find the code that calls the model repeatedly on `tool_use`. 
-    2. Who builds the array? Can you see and modify the final request (messages, order, system prompt) before it is sent? 
-    3. What is its unit of composition? Chains (function composition), graphs (state machines) and agents-as-tools are all fine, and all of them are control flow. 
-    4. What does it do that is not in this series? Usually the honest answers are integrations, tracing, and deployment plumbing.
+
+1️⃣ **Where is the loop?** Find the code that calls the model repeatedly on `tool_use`.
+2️⃣ **Who builds the array?** Can you see and modify the final request (messages, order, system prompt) before it is sent?
+3️⃣ **What is its unit of composition?** Chains (function composition), graphs (state machines), and agents-as-tools are all fine, and all of them are control flow.
+4️⃣ **What does it do that is not in this series?** Usually the honest answers are integrations, tracing, and deployment plumbing.
 
 <br>
 
@@ -404,7 +405,7 @@ Ask four questions:
 
 <br>
 
-> *The failure: our harness’s capabilities are hardcoded. Every tool is a function in our source; every behavior is a line we wrote. How capabilities get into the body, and into the array, without the harness author writing them and without drowning the budget? MCP (someone else’s tools), skills (someone else’s instructions), deferred loading (tools that stay out of the array until needed), and hooks (someone else’s reflexes).*
+> *The failure: our harness’s capabilities are hardcoded. Every tool is a function in our source; every behavior is a line we wrote. How do capabilities get into the body, and into the array, without the harness author writing them and without drowning the budget? MCP (someone else’s tools), skills (someone else’s instructions), deferred loading (tools that stay out of the array until needed), and hooks (someone else’s reflexes).*
 
 <br>
 
@@ -543,7 +544,7 @@ Using a model to check the model:
 
 <br>
 
-Assuming one gets through and shrinks what it can destroy:
+Assume one gets through, and shrink what it can destroy:
 
 - Recoverability
 - Sandboxes and OS-level enforcement

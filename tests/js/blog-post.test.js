@@ -579,3 +579,16 @@ test("a line of <br> is a spacer block, also right after a paragraph line", () =
   // An inline <br> inside a line is still a line break.
   expect(markdownToHtml("a<br>b")).toBe("<p>a<br>b</p>");
 });
+
+test("parseInline gives NULLSTAR the brand rainbow, but not in code, addresses or other casings", () => {
+  require("../../public/js/blog-post.js");
+  const { parseInline } = window.MarinaBlogPost;
+  const brand = '<span class="brand">NULLSTAR</span>';
+
+  expect(parseInline("at NULLSTAR, we")).toBe(`at ${brand}, we`);
+  expect(parseInline("**[NULLSTAR](https://www.nullstar.games/)**'s")).toBe(
+    `<strong><a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/">${brand}</a></strong>&#39;s`
+  );
+  expect(parseInline("`NULLSTAR`")).toBe("<code>NULLSTAR</code>");
+  expect(parseInline("marina.nullstar.fun and Nullstar")).toBe("marina.nullstar.fun and Nullstar");
+});

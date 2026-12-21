@@ -20,7 +20,7 @@ Today, we review the last (qu)bit: **[Quantum & Dimensions](https://loc.closerto
 
 <br>
 
-As I go over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
+As I went over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
@@ -42,7 +42,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *Quantum theories of consciousness take seriously the idea that quantum mechanics plays a necessary, if not sufficient, role in the specific generation of phenomenal consciousness in certain physical entities like brains—beyond the general application of quantum mechanics in all physical entities. However, these theories suffers of lacks consensus, clear mechanisms, and sustained empirical support; many scientists remain skeptical of quantum–mind connections.*
+> *Quantum theories of consciousness take seriously the idea that quantum mechanics plays a necessary, if not sufficient, role in the specific generation of phenomenal consciousness in certain physical entities like brains—beyond the general application of quantum mechanics in all physical entities. However, these theories suffer from a lack of consensus, clear mechanisms, and sustained empirical support; many scientists remain skeptical of quantum–mind connections.*
 
 <br>
 
@@ -98,7 +98,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-* The Orch OR theory proposes that consciousness arises from orchestrated (Orch) quantum state objective reductions (OR) in microtubules within brain neurons, which connect, adherents say, to the fine-scale structure of spacetime geometry. Adherents posit that Orch OR accounts for cognitive binding, real-time conscious causal action (through non-computable Penrose OR and retroactivity), memory encoding, and, ambitiously, the hard problem of phenomenal experience. Moreover, consciousness as a non-local quantum process in spacetime geometry provides potentially plausible mechanism for near-death and out-of-body experiences, pre-cognition, afterlife and reincarnation.
+* The Orch OR theory proposes that consciousness arises from orchestrated (Orch) quantum state objective reductions (OR) in microtubules within brain neurons, which connect, adherents say, to the fine-scale structure of spacetime geometry. Adherents posit that Orch OR accounts for cognitive binding, real-time conscious causal action (through non-computable Penrose OR and retroactivity), memory encoding, and, ambitiously, the hard problem of phenomenal experience. Moreover, consciousness as a non-local quantum process in spacetime geometry provides a potentially plausible mechanism for near-death and out-of-body experiences, pre-cognition, afterlife and reincarnation.
 
 <br>
 
@@ -146,7 +146,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * 👾 Once a quantum system reaches roughly 100 entangled qubits, an external observer cannot, even probabilistically, predict its evolution—a condition the authors liken to "Knightian uncertainty".
 
-* Turing machines have become intelligent but may never become conscious"; sentience, on this view, requires "a quantum Turing machine".
+* "Turing machines have become intelligent but may never become conscious"; sentience, on this view, requires "a quantum Turing machine".
 
 * Propose an experimental framework: an “expansion protocol” that seeks to physically link a human brain to a quantum computer via quantum entanglement. This requires coupling N qubits in a subject's brain to M qubits in a processor to form an N+M superposition.
 
@@ -208,7 +208,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 > *“The most common reason among philosophers for rejecting property dualist theories of consciousness is an argument from Physics. This argument runs roughly as follows: (1) every physical effect has only physical causes, (2) consciousness causes physical effects, so (3) consciousness is physical. The key first premise is a causal closure thesis, supported by the observation that there are no causal gaps in standard Physics that a nonphysical consciousness might fill.”*
 
-> * “Wave function collapse in quantum mechanics appears to be precisely such a gap, and consciousness-collapse models are at least not obviously ruled out by known Physics.”*
+> *“Wave function collapse in quantum mechanics appears to be precisely such a gap, and consciousness-collapse models are at least not obviously ruled out by known Physics.”*
 
 * Consciousness may trigger quantum wave function collapse, bridging gaps in Physics and mind-body theory.
 
@@ -252,7 +252,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * A quantum state is an effective mathematical representation of a conscious experience because it possesses the same crucial characteristics of what it represents: the definiteness and privacy of the experience. 
 
-* Like free will and consciousness, “are non-algorithmic properties that can only exist in a fundamental layer of the universe ruled by quantum Physics.
+* Free will and consciousness “are non-algorithmic properties that can only exist in a fundamental layer of the universe ruled by quantum Physics.”
 
 <br>
 
@@ -286,7 +286,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Could explain paranormal and transpersonal experiences, demanding Physics expand to include consciousness.
 
-* Physical reality consists of more than just the four-dimensional spacetime of Einstein's relativity. To fully account for consciousness—including paranormal or transpersonal experiences—he argues that a higher-dimensional space is necessary. Carr draws on hyperspace theories (from String Theory and Kaluza-Klein theory), evidence from psi/parapsychology (e.g., telepathy, clairvoyance, precognition), and the phenomenology of altered state.
+* Physical reality consists of more than just the four-dimensional spacetime of Einstein's relativity. To fully account for consciousness—including paranormal or transpersonal experiences—he argues that a higher-dimensional space is necessary. Carr draws on hyperspace theories (from String Theory and Kaluza-Klein theory), evidence from psi/parapsychology (e.g., telepathy, clairvoyance, precognition), and the phenomenology of altered states.
 
 * Carr sees support from psi, or the paranormal. While he recognizes that psi “encompasses a multitude of sins,” there are some aspects, such as telepathy and clairvoyance, which he takes seriously, whereas other aspects, such as precognition and psychokinesis, less so. Still, he regards even these psi phenomena as possible because of potential deep interactions between consciousness and Physics.
 
@@ -368,7 +368,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Mind as “the universal creative intelligence,” the source and driver of differentiation; Consciousness as “the universal capacity for awareness,” the field in which space, time, and matter are realized; and Thought as “the creative mechanism” by which formless potential becomes structured, subjective reality. These three principles are not ordinary psychological descriptions. “Universal thought,” especially, is “not personal intellectual thought” but a formless, creative principle by which the undifferentiated attains form.
 
-* The theory leverages conceptual and mathematical ideas from quantum field theory, quantum measurement, and cosmology to explain, or at least suggest, how unity becomes plurality. Three mechanisms are notable. First, symmetry breaking: the consciousness field begins in an undifferentiated, symmetric state, then shifts into structured states. In Physics, symmetry breaking explains how a uniform field can generate distinct particles, forces, or phases. In Strømme’s model, it functions as an analogy for how universal consciousness differentiates into worlds and minds. Second, quantum fluctuations: small perturbations in the primordial field seed structure. Just as quantum fluctuations in early-universe cosmology (e.g., inflation theory) are invoked to explain the emergence of large-scale cosmic structure, fluctuations in the consciousness field may initiate differentiation into physical and experiential forms. Third, projection or self-reflection: universal consciousness may, through universal thought, actualize certain possibilities rather than others. Universal thought is explicitly “not personal intellectual thought,” but a creative principle by which potential becomes actuality. She invokes these novel ways of thinking as conceptual bridges between Physics and non-dual metaPhysics.
+* The theory leverages conceptual and mathematical ideas from quantum field theory, quantum measurement, and cosmology to explain, or at least suggest, how unity becomes plurality. Three mechanisms are notable. First, symmetry breaking: the consciousness field begins in an undifferentiated, symmetric state, then shifts into structured states. In Physics, symmetry breaking explains how a uniform field can generate distinct particles, forces, or phases. In Strømme’s model, it functions as an analogy for how universal consciousness differentiates into worlds and minds. Second, quantum fluctuations: small perturbations in the primordial field seed structure. Just as quantum fluctuations in early-universe cosmology (e.g., inflation theory) are invoked to explain the emergence of large-scale cosmic structure, fluctuations in the consciousness field may initiate differentiation into physical and experiential forms. Third, projection or self-reflection: universal consciousness may, through universal thought, actualize certain possibilities rather than others. Universal thought is explicitly “not personal intellectual thought,” but a creative principle by which potential becomes actuality. She invokes these novel ways of thinking as conceptual bridges between Physics and non-dual metaphysics.
 
 * Personal thought becomes the mechanism by which individualized consciousness constructs lived reality. It selects, organizes, and interprets experience from moment to moment. This creates personal identity, meaning, attention, emotion, and world-representation. It also reinforces the “illusion of separateness”: the felt conviction that each subject is an isolated consciousness enclosed within a body, rather than a localized expression of a universal field.
 
@@ -466,7 +466,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Suggests consciousness is a non-local force, with potential applications in biology, medicine, and future communication technologies.
 
-* The theory argues that a quiet state of consciousness (such as meditation) facilitates psi because it reduces "thermal noise" in the body. By lowering core body temperature and somatic noise, the effectiveness of the radical-pair mechanism is enhanced, allowing the subtle "signal" of psi to be more easily detecte.
+* The theory argues that a quiet state of consciousness (such as meditation) facilitates psi because it reduces "thermal noise" in the body. By lowering core body temperature and somatic noise, the effectiveness of the radical-pair mechanism is enhanced, allowing the subtle "signal" of psi to be more easily detected.
 
 * The Cryptochrome Theory aligns scientific inquiry with Buddhist wisdom, particularly the idea that achieving a "nonself" or "contentless" state of consciousness naturally awakens psi abilities. Shiah suggests that by understanding the energetic basis of these phenomena, we can develop new technologies for medicine, agriculture, and even long-distance communication in space travel.
 
@@ -660,7 +660,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 <br>
 
-> *Qbism is an interpretation of quantum mechanics with implications for consciousness, rather than a quantum-neural mechanism that generates consciousness.*
+> *QBism is an interpretation of quantum mechanics with implications for consciousness, rather than a quantum-neural mechanism that generates consciousness.*
 
 <br>
 
@@ -758,7 +758,7 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * Information may be more fundamental than matter or energy — a view shared by others like John Archibald Wheeler (“It from bit”) and more recently in some quantum information theories. This view holds that the universe is best understood not as made of particles or forces, but as made of information. This sets the stage for applying informational principles to explain life and mind.
 
-* The laws of Physics might somehow “know” to bring about life and consciousness, a notion related to his ideas on quant histories and teleological principles or law-like behavior shaped by informational constraints. “We may be missing a crucial layer of reality, one that lies between the level of physical law and the observed complexity of life. This layer may involve information as a new sort of causal agent.” Davies speculates that this “middle layer” might be where consciousness lies.
+* The laws of Physics might somehow “know” to bring about life and consciousness, a notion related to his ideas on quantum histories and teleological principles or law-like behavior shaped by informational constraints. “We may be missing a crucial layer of reality, one that lies between the level of physical law and the observed complexity of life. This layer may involve information as a new sort of causal agent.” Davies speculates that this “middle layer” might be where consciousness lies.
 
 * Proposes a “middle layer” of informational causation between Physics and biological complexity.
 
@@ -900,8 +900,8 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 2️⃣ An emulation is possible, but it wouldn't be conscious.
 3️⃣ The emulation would be conscious, but not in the same way.
 4️⃣ The emulation would be conscious in exactly the same way.
-5️⃣ We have cause to doubt (1) because all known physical laws are computable, and also because we have biologically accurate models of neurons that don't assume any exotic non-computable Physics.
 
+➡️ We have cause to doubt (1) because all known physical laws are computable, and also because we have biologically accurate models of neurons that don't assume any exotic non-computable Physics.
 ➡️ We have cause to doubt (2) because it makes consciousness into a pointless epiphenomenon, with no reason to evolve; furthermore, it makes scenarios like the zombie universe possible, wherein philosophers write books about consciousness without being conscious.
 ➡️ We have cause to doubt (3) because, as Chalmers shows, it would mean qualia could dance and fade without one noticing (Chalmers, 1995a), or, as Zuboff's partial visual cortex replacement argument shows, one could have inverted colors in half of their visual field without any impairment in function (Zuboff, 1994).
 ➡️ If we reject the first three possibilities, then only one option remains. We thereby conclude that an emulation of a human brain would not only be conscious but must be conscious in the exact same way as a functionally equivalent biological brain. Thus, Resch concludes, functional organization fully defines the character of both consciousness and qualia.
@@ -924,13 +924,13 @@ Go watch **[Andrew Huberman and Michael Pollan's very fresh discussion](https://
 
 * The “Integrated World Modeling Theory” (IWMT) combines multiple theories into a unified model of consciousness to account for core aspects of phenomenology across computational/functional, algorithmic, and implementational/mechanistic (supervenient) levels of analysis.
 
-* Phenomenal consciousness is what it is like to be the spatiotemporally and causally coherent functioning of probabilistic generative model for the (valenced, affectively biased) sensoriums of embodied–embedded agents, entailing either perception or imagination when respectively coupled to or decoupled from sense-data.
+* Phenomenal consciousness is what it is like to be the spatiotemporally and causally coherent functioning of a probabilistic generative model for the (valenced, affectively biased) sensoriums of embodied–embedded agents, entailing either perception or imagination when respectively coupled to or decoupled from sense-data.
 
 * IWMT is distinct from the theories it attempts to integrate in suggesting that no theory taken in isolation is capable of identifying sufficient conditions for explaining why there should be "something that it feels like" to be a physical/computational system.
 
 * Further developments in this theory may allow for sufficiently precise specifications of physical/computational substrates of consciousness in biological systems, so that they may be more skillfully understood and intervened upon, and potentially developed by artificial means.
 
-* IWMT draws upon both Integration Information Theory, Global Neuronal Workspace, and Predictive Processing theories, to describe how subnetworks of the brain can act as shared latent (work)spaces amongst heterogeneous sensory modalities, and arenas for Bayesian model selection, generating system-world estimates with sufficient rapidity to both inform and be informed by action-perception cycles, so affording more flexible adaptive behavior.
+* IWMT draws upon both Integrated Information Theory, Global Neuronal Workspace, and Predictive Processing theories, to describe how subnetworks of the brain can act as shared latent (work)spaces amongst heterogeneous sensory modalities, and arenas for Bayesian model selection, generating system-world estimates with sufficient rapidity to both inform and be informed by action-perception cycles, so affording more flexible adaptive behavior.
 
 <br>
 

@@ -29,12 +29,12 @@ As I go over the material, below are my highlights — with a moderate attempt a
 1. Text-to-text: Models that generate text from input text, like conversational agents. Examples: LLaMa 2, GPT-4, Claude, and PaLM 2.
 2. Text-to-image: Models that generate images from text captions. Examples: DALL-E 2, Stable Diffusion, and Imagen.
 3. Text-to-audio: Models that generate audio clips and music from text. Examples: Jukebox, AudioLM, and MusicGen.
-4. Text-to-video: Models that generate video content from text descriptions. Example: Phenaki and Emu Video.
+4. Text-to-video: Models that generate video content from text descriptions. Examples: Phenaki and Emu Video.
 5. Text-to-speech: Models that synthesize speech audio from input text. Examples: WaveNet and Tacotron.
 6. Speech-to-text: Models that transcribe speech to text [also called Automatic Speech Recognition (ASR)]. Examples: Whisper and SpeechGPT.
 7. Image-to-text: Models that generate image captions from images. Examples: CLIP and DALL-E 3.
-8. Image-to-image: Applications for this type of model are data augmentation such as super-resolution, style transfer, and in painting.
-9. Text-to-code: Models that generate programming code from text. Examples: Stable Diffusion and DALL-E 3.
+8. Image-to-image: Applications for this type of model are data augmentation such as super-resolution, style transfer, and inpainting.
+9. Text-to-code: Models that generate programming code from text. Examples: Codex and Code Llama.
 10. Video-to-audio: Models that analyze video and generate matching audio. Example: Soundify.
 
 <br>
@@ -55,7 +55,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 * The releases of the LLaMa and LLaMa 2 series of models, with up to 70B parameters, by Meta AI in February and July 2023, respectively, have been highly influential by enabling the community to build on top of them, thereby kicking off a Cambrian explosion of open-source LLMs.
 
-* Claude and Claude 2 are AI assistants created by Anthropic. Evaluations suggest Claude 2, released in July 2023, is one of the best GPT-4 competitors in the market. It improves on previous versions in helpfulness, honesty, and lack of stereotype bias based on human feedback comparisons
+* Claude and Claude 2 are AI assistants created by Anthropic. Evaluations suggest Claude 2, released in July 2023, is one of the best GPT-4 competitors in the market. It improves on previous versions in helpfulness, honesty, and lack of stereotype bias based on human feedback comparisons.
 
 * The transformer model architecture has an encoder-decoder structure, where the encoder maps an input sequence to a sequence of hidden states, and the decoder maps the hidden states to an output sequence. The hidden state representations consider not only the inherent meaning of the words (their semantic value) but also their context in the sequence.
 
@@ -83,7 +83,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 * Researchers at DeepMind (An empirical analysis of compute-optimal large language model training; Hoffmann and others, 2022) analyzed the training compute and dataset size of LLMs and concluded that LLMs are undertrained in terms of compute budget and dataset size as suggested by scaling laws. They predicted that large models would perform better if substantially smaller and trained for much longer, and – in fact – validated their prediction by comparing a 70-billion-parameter Chinchilla model on a benchmark to their Gopher model, which consists of 280 billion parameters.
 
-* However, more recently, a team at Microsoft Research has challenged these conclusions and surprised everyone (Textbooks Are All You Need; Gunaseka and colleagues, June 2023), finding that a small network (350M parameters) trained on high-quality datasets can give very competitive performance. 
+* However, more recently, a team at Microsoft Research has challenged these conclusions and surprised everyone (Textbooks Are All You Need; Gunasekar and colleagues, June 2023), finding that a small network (350M parameters) trained on high-quality datasets can give very competitive performance. 
 
 <br>
 
@@ -209,7 +209,7 @@ Moreover, LangChain integrates many database options for durable storage:
 
 #### Exploring reasoning strategies
 
-* LLMs excel at pattern recognition in data but struggle with the symbolic reasoning required for complex multi-step problems. While tool-augmented language models combine LLMs with external resources like search engines and databases to enhance reasoning capabilities, this can be further enhanced with agents. In LangChain, this consists of three parts: Tools, An LLMChain, The agent itself. There are two key agent architectures: 1) Action agents reason iteratively based on observations after each action.; 2) Plan-and-execute agents plan completely upfront before taking any action.
+* LLMs excel at pattern recognition in data but struggle with the symbolic reasoning required for complex multi-step problems. While tool-augmented language models combine LLMs with external resources like search engines and databases to enhance reasoning capabilities, this can be further enhanced with agents. In LangChain, this consists of three parts: Tools, An LLMChain, The agent itself. There are two key agent architectures: 1) Action agents reason iteratively based on observations after each action; 2) Plan-and-execute agents plan completely upfront before taking any action.
 
 * In observation-dependent reasoning, the agent iteratively provides context and examples to an LLM to generate thoughts and actions. Observations from tools are incorporated to inform the next reasoning step. This approach is used in action agents.
 
@@ -229,7 +229,7 @@ Moreover, LangChain integrates many database options for durable storage:
 * Retrieval-Augmented Language Models (RALMs) specifically refer to retrieval-augmented language models that integrate retrieval into the training and inference process.
 * Traditional language models generate text autoregressively based only on the prompt. RALMs augment this by first retrieving relevant context from external corpora using semantic search algorithms. Semantic search typically involves indexing documents into vector embeddings, allowing fast similarity lookups via approximate nearest neighbor search.
 * An embedding is a numerical representation of content in a way that machines can process and understand. The essence of the process is to convert an object such as an image or some text into a vector that encapsulates its semantic content while discarding irrelevant details as much as possible. An embedding takes a piece of content, such as a word, sentence, or image, and maps it into a multi-dimensional vector space.
-* Embeddings can be created using different methods. For texts, one simple method is the bag-of-words approach, where each word is represented by a count of how many times it appears in a text. This approach, which in the scikit-learn library is implemented as CountVectorizer, was popular until word2vec came about. Word2vec, which – roughly speaking – learns embeddings by predicting the words in a sentence based on other surrounding words ignoring the word order in a linear model.
+* Embeddings can be created using different methods. For texts, one simple method is the bag-of-words approach, where each word is represented by a count of how many times it appears in a text. This approach, which in the scikit-learn library is implemented as CountVectorizer, was popular until word2vec came about. Word2vec – roughly speaking – learns embeddings by predicting the words in a sentence based on other surrounding words ignoring the word order in a linear model.
 * In vector search, every data object in a dataset is assigned a vector embedding. These embeddings are arrays of numbers that can be used as coordinates in a high-dimensional space. The distance between vectors can be computed using distance metrics like cosine similarity or Euclidean distance. To perform a vector search, the query vector (representing the search query) is compared to every vector in the collection. The distance between the query vector and each vector in the collection is calculated, and objects with smaller distances are considered more similar. To perform vector search efficiently, vector storage mechanisms are used such as vector databases.
 * Indexing organizes vectors to optimize retrieval, structuring them so that vectors can be retrieved quickly. There are different algorithms like k-d trees or Annoy for this.
 * Vector databases like Milvus or Pinecone are designed to store, manage, and retrieve large sets of vectors. They use indexing mechanisms to facilitate efficient similarity searches on these vectors.
@@ -282,14 +282,14 @@ Moreover, LangChain integrates many database options for durable storage:
 
 * Benefits of generative AI in data science:
 1. Interpreting research data
-2. Performing literature reviews and identifying research gap.
+2. Performing literature reviews and identifying research gaps.
 3. Automatically generating synthetic data.
 4. Identifying patterns in data.
 5. Creating new features from existing data.
 
 <br>
 
-* ETL (extract, transform, and load) as the process that not only takes data from one or more sources (data collection) but also prepares it for specific use cases. There are many ETL tools, including commercial ones such as AWS Glue, Google Dataflow, Amazon Simple Workflow Service (SWF), dbt, Fivetran, Microsoft SSIS, IBM InfoSphere DataStage, Talend Open Studio, or open-source tools such as Airflow, Kafka, and Spark. In Python, there are many more tools (too many to list them all), such as pandas for data extraction and processing, and even celery and joblib, which can serve as ETL orchestration tools.
+* ETL (extract, transform, and load) is the process that not only takes data from one or more sources (data collection) but also prepares it for specific use cases. There are many ETL tools, including commercial ones such as AWS Glue, Google Dataflow, Amazon Simple Workflow Service (SWF), dbt, Fivetran, Microsoft SSIS, IBM InfoSphere DataStage, Talend Open Studio, or open-source tools such as Airflow, Kafka, and Spark. In Python, there are many more tools (too many to list them all), such as pandas for data extraction and processing, and even celery and joblib, which can serve as ETL orchestration tools.
 
 <br>
 
@@ -303,14 +303,14 @@ Moreover, LangChain integrates many database options for durable storage:
 
 * Alignment refers to the process and goal of training and modifying LLMs so that their general behavior, decision-making processes, and outputs conform to broader human values, ethical principles, and safety considerations.
 
-* In 2022 paper, Ouyang and others from OpenAI demonstrated using RLHF with Proximal Policy Optimization (PPO) to align LLMs, like GPT-3, with human preferences. RLHF is an online approach that fine-tunes LMs using human preferences. It has three main steps:
+* In a 2022 paper, Ouyang and others from OpenAI demonstrated using RLHF with Proximal Policy Optimization (PPO) to align LLMs, like GPT-3, with human preferences. RLHF is an online approach that fine-tunes LMs using human preferences. It has three main steps:
 1. Supervised pre-training
 2. Reward model training
 3. RL fine-tuning
 
 <br>
 
-* Strategies like adapters and Low-Rank Adaptation (LoRA), which introduce elements of sparsity or implement partial freezing of parameters to lighten the burden.
+* Strategies like adapters and Low-Rank Adaptation (LoRA) introduce elements of sparsity or implement partial freezing of parameters to lighten the burden.
 
 * Parameter-Efficient Fine-Tuning (PEFT) methods enable the use of small checkpoints for each task, making the models more portable. This small set of trained weights can be added on top of the LLM, allowing the same model to be used for multiple tasks without replacing the entire model.
 
@@ -354,14 +354,14 @@ Moreover, LangChain integrates many database options for durable storage:
 <br>
 
 * Practices to ensure deployment readiness involve:
-1. Data management: Rigorous attention to data quality is critical to avoid biases that can emanate from imbalanced or inappropriate training data. Substantial efforts in data cuation and ongoing scrutiny of model outputs are required to mitigate emerging biases.
+1. Data management: Rigorous attention to data quality is critical to avoid biases that can emanate from imbalanced or inappropriate training data. Substantial efforts in data curation and ongoing scrutiny of model outputs are required to mitigate emerging biases.
 2. Ethical deployment and compliance: LLM applications are potentially capable of generating harmful content, thus necessitating strict review processes, safety guidelines, and compliance with regulations such as HIPAA, especially in sensitive sectors such as healthcare.
 3. Resource management: The resource demands of LLMs call for an infrastructure that is both efficient and environmentally sustainable. Innovation in infrastructure helps to reduce costs and address environmental concerns tied to the energy demands of LLMs.
 4. Performance management: Models must be continually monitored for data drift—where changes in input data patterns can alter model performance—and performance degradation over time. Detecting these deviations necessitates prompt retraining or model adjustments.
 5. Interpretability: To build trust and offer insight into the decision-making processes of LLMs, interpretability tools are increasingly important for users who need clarity on how model decisions are reached.
 6. Data security: Protecting sensitive information within LLM processes is essential for privacy and compliance. Strong encryption measures and stringent access controls bolster security measures.
 7. Model behavior standards: Models must align with ethical guidelines beyond basic functional performance—ensuring outputs are constructive (helpful), innocuous (harmless), and trustworthy (honest). This results in stability and societal acceptance. 
-8. Hallucination mitigation: Hallucinations refer to instances where LLMs inadvertently generate or recall sensitive personal information from their training data corpus in the outputs, despite no prompting for such details in the input source—highlighting critical privacy concerns and the need for mitigation strategies.
+8. Privacy protection: Data leakage refers to instances where LLMs inadvertently generate or recall sensitive personal information from their training data corpus in the outputs, despite no prompting for such details in the input source—highlighting critical privacy concerns and the need for mitigation strategies.
 
 <br>
 
@@ -389,8 +389,8 @@ Moreover, LangChain integrates many database options for durable storage:
 
 * Metrics to capture:
 1. Inference latency
-2. Query per Second (QPS)
-3. Token per Second (TPS)
+2. Queries per Second (QPS)
+3. Tokens per Second (TPS)
 4. Token usage
 5. Error rate
 6. Resource utilization
