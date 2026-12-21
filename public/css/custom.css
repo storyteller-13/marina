@@ -2004,8 +2004,7 @@ html:has(.neon-slider-container) .application-main {
    Its pastels need a dark page; light mode uses deeper shades of the same hues to stay readable. */
 .brand {
     --brand-l: 40%;
-    font-weight: 700;
-    background-image: linear-gradient(
+    --brand-gradient: linear-gradient(
         90deg,
         hsl(0 62% var(--brand-l)) 0%,
         hsl(48 62% var(--brand-l)) 20%,
@@ -2015,6 +2014,8 @@ html:has(.neon-slider-container) .application-main {
         hsl(265 62% var(--brand-l)) 88%,
         hsl(320 62% var(--brand-l)) 100%
     );
+    font-weight: 700;
+    background-image: var(--brand-gradient);
     -webkit-background-clip: text;
     background-clip: text;
     color: transparent;
@@ -2022,4 +2023,51 @@ html:has(.neon-slider-container) .application-main {
 
 [data-color-mode=dark] .brand {
     --brand-l: 82%;
+}
+
+/* The name's A is a triangle, as on nullstar.games: NULLST<span class="brand-a"><span>A</span></span>R.
+   The real A stays in the text at no size, so the name still reads, copies and is found as NULLSTAR.
+   An invisible A (::before) keeps the letter's width in whatever font is in use, and the triangle (::after)
+   stands in its slot on the baseline, one cap height tall, in the rainbow's colour at the A's spot
+   (the A starts at about 74% of the name and is about 1/7.5 of it wide, in any font). */
+.brand-a {
+    display: inline-grid;
+}
+
+.brand-a > span,
+.brand-a::before,
+.brand-a::after {
+    grid-area: 1 / 1;
+    align-self: baseline;
+}
+
+.brand-a > span {
+    font-size: 0;
+}
+
+.brand-a::before {
+    content: "A";
+    text-transform: none;
+    visibility: hidden;
+}
+
+.brand-a::after {
+    --brand-tri: min(0.3em, 47.16%);
+    content: "";
+    height: 0.7em;
+    background-image: var(--brand-gradient);
+    background-size: 750% 100%;
+    background-position: 85.3% 0;
+    clip-path: polygon(
+        evenodd,
+        50% 0%, calc(50% + var(--brand-tri)) 100%, calc(50% - var(--brand-tri)) 100%, 50% 0%,
+        50% 41.82%, calc(50% + var(--brand-tri) * 0.4175) 83.57%, calc(50% - var(--brand-tri) * 0.4175) 83.57%, 50% 41.82%
+    );
+}
+
+@supports (height: 1cap) {
+    .brand-a::after {
+        --brand-tri: min(0.4273cap, 47.16%);
+        height: 1cap;
+    }
 }

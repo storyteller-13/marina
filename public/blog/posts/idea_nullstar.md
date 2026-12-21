@@ -4,7 +4,7 @@ subtitle: In which I introduce how I believe friendship networks will be done in
 date: 2026; 06; 07
 ---
 
->  💡 **[EDIT; October, 2026] [Dates have been defined; 37 4 life](https://www.nullstar.games/)**.
+>  💡 **[EDIT; October, 2026: 37 4 life] [The dates are set](https://www.nullstar.games/), and our first product is live. [Load up your Matrix today!](https://mymatrix.fun/)**
 
 <br>
 
@@ -167,7 +167,7 @@ I can't wait to show you what I've been creating!
 <br>
 
 * **[The Future is about Friendship](https://matrix.nullstar.fun/?note=friendship)**
-* **[mymatrix.fun, One Entry Point to Our Worlds](https://nullstar.games/news/mymatrix/)**
+* **[mymatrix.fun, An Entry Point to Our Worlds](https://nullstar.games/news/mymatrix/)**
 
 <br>
 

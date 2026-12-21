@@ -9,9 +9,9 @@ function applyEmphasis(html) {
     .replace(/\*([^*]+)\*/g, "<em>$1</em>");
 }
 
-/** The studio's name, in capitals, gets the NULLSTAR rainbow (`.brand` in custom.css). */
+/** The studio's name, in capitals, gets the NULLSTAR rainbow and its triangle A (`.brand` in custom.css). */
 function applyBrand(html) {
-  return html.replace(/\bNULLSTAR\b/g, '<span class="brand">NULLSTAR</span>');
+  return html.replace(/\bNULLSTAR\b/g, '<span class="brand">NULLST<span class="brand-a"><span>A</span></span>R</span>');
 }
 
 /**

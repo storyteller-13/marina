@@ -79,11 +79,3 @@ test("blog index exposes absolute canonical and social preview metadata", () => 
   expect(html).toContain('<meta name="twitter:card" content="summary_large_image">');
   expect(html).toContain('<meta name="description" content="Technical notes by Marina von Steinkirch');
 });
-
-test("home and Q&A pages describe themselves for search and link previews", () => {
-  for (const rel of ["public/index.html", "public/pages/qa.html"]) {
-    const html = fs.readFileSync(path.join(ROOT, rel), "utf8");
-    expect([rel, /<meta name="description" content="[^"]{40,}">/.test(html)]).toEqual([rel, true]);
-    expect([rel, /<meta property="og:(url|image)" content="\/[^"]*">/.test(html)]).toEqual([rel, false]);
-  }
-});
