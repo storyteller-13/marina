@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -202,7 +201,7 @@
 <p>As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
 <p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look interesting to you, it&#39;s your ✦moral duty✦ to read the original book.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#10-classical-planning">🎸 10. CLASSICAL PLANNING</a></li><li><a href="#11-planning-and-acting-in-the-real-world">🎸 11. PLANNING AND ACTING IN THE REAL WORLD</a></li><li><a href="#12-knowledge-representation">🎸 12. KNOWLEDGE REPRESENTATION</a></li><li><a href="#13-quantifying-uncertainty">🎸 13. QUANTIFYING UNCERTAINTY</a></li><li><a href="#14-probabilistic-reasoning">🎸 14.  PROBABILISTIC REASONING</a></li><li><a href="#15-probabilistic-reasoning-over-time">🎸 15. PROBABILISTIC REASONING OVER TIME</a></li><li><a href="#16-making-simple-decisions">🎸 16. MAKING SIMPLE DECISIONS</a></li><li><a href="#17-making-complex-decisions">🎸 17.  MAKING COMPLEX DECISIONS</a></li><li><a href="#26-philosophical-foundations">🎸 26. Philosophical Foundations</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#10-classical-planning">🎸 10. CLASSICAL PLANNING</a></li><li><a href="#11-planning-and-acting-in-the-real-world">🎸 11. PLANNING AND ACTING IN THE REAL WORLD</a></li><li><a href="#12-knowledge-representation">🎸 12. KNOWLEDGE REPRESENTATION</a></li><li><a href="#13-quantifying-uncertainty">🎸 13. QUANTIFYING UNCERTAINTY</a></li><li><a href="#14-probabilistic-reasoning">🎸 14. PROBABILISTIC REASONING</a></li><li><a href="#15-probabilistic-reasoning-over-time">🎸 15. PROBABILISTIC REASONING OVER TIME</a></li><li><a href="#16-making-simple-decisions">🎸 16. MAKING SIMPLE DECISIONS</a></li><li><a href="#17-making-complex-decisions">🎸 17. MAKING COMPLEX DECISIONS</a></li><li><a href="#26-philosophical-foundations">🎸 26. Philosophical Foundations</a></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -235,7 +234,7 @@
 <blockquote><p><em>The description of a planning problem defines a search problem.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Two approaches to searching for a plan -&gt; (a) Forward (progression) search through the space of states, starting in the initial state and using the problem’s actions to search forward for a member of the set of goal states.; (b) Backward (regression) search through sets of relevant states, starting at the set of states representing the goal and using the inverse of the actions to search backward for the initial state.</li>
+<li>Two approaches to searching for a plan -&gt; (a) Forward (progression) search through the space of states, starting in the initial state and using the problem’s actions to search forward for a member of the set of goal states; (b) Backward (regression) search through sets of relevant states, starting at the set of states representing the goal and using the inverse of the actions to search backward for the initial state.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <blockquote><p>🌟 <em>A search problem can be seen as a graph where the nodes are states and the edges are actions. The problem is to find a path connecting the initial state to a goal state. There are two ways we can relax this problem to make it easier: by adding more edges to the graph, making it strictly easier to find a path, or by grouping multiple nodes together, forming an abstraction of the state space that has fewer states, and thus is easier to search.</em></p></blockquote>
@@ -249,7 +248,7 @@
 <blockquote><p><em>As a planning problem asks if we can reach a goal state from the initial state, a planning graph can be used to give better heuristic estimates.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>A planning problem asks if we can reach a goal state from the initial state. Suppose we are given a tree of all possible actions from the initial state to successor states, and their successors -&gt; exponential size -&gt; A planning graph is polynomial-size approximation to this tree that can be constructed quickly.</li>
+<li>A planning problem asks if we can reach a goal state from the initial state. Suppose we are given a tree of all possible actions from the initial state to successor states, and their successors -&gt; exponential size -&gt; A planning graph is a polynomial-size approximation to this tree that can be constructed quickly.</li>
 </ul>
 <ul>
 <li>It can’t answer definitively whether <code>G</code> is reachable from <code>S0</code>, but it can estimate how many steps it takes to reach <code>G</code>. -&gt; a directed graph organized into levels. -&gt; <code>Si</code> contains all the literals that could hold at time <code>i</code>, depending on the actions executed at preceding time steps AND <code>Ai</code> contains all the actions that could have their preconditions satisfied at time <code>i</code>.</li>
@@ -264,16 +263,16 @@
 <li>Every <code>Si</code> level contains all the literals that could result from any possible choice of actions in <code>Ai</code>, along with constraints saying which pairs of literals are not possible. -&gt; the process of constructing the planning graph does not require choosing among actions, which would entail combinatorial search. Instead, it just records the impossibility of certain choices using mutex links.</li>
 </ul>
 <ul>
-<li>A mutex relation holds between two actions at a given level if any of the following three conditions holds: 1) Inconsistent effects; 2) Inference; 3) Competing needs.</li>
+<li>A mutex relation holds between two actions at a given level if any of the following three conditions holds: 1) Inconsistent effects; 2) Interference; 3) Competing needs.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>👾 <em>A planning graph is polynomial in the size of the planning problem. For a planning problem with <code>l</code> literals and <code>a</code> actions, each <code>Si</code> has no more than <code>l</code> nodes and l2 mutex links, and each <code>Ai</code> has no more than <code>a + l</code> nodes (including the no-ops), <code>(a + l)2</code> mutex links, and <code>2(al + l)</code> precondition and effect links. Thus, an entire graph with n levels has a size of <code>O(n(a + l)2)</code>. The time to build the graph has the same complexity.</em></p></blockquote>
+<blockquote><p>👾 <em>A planning graph is polynomial in the size of the planning problem. For a planning problem with <code>l</code> literals and <code>a</code> actions, each <code>Si</code> has no more than <code>l</code> nodes and <code>l^2</code> mutex links, and each <code>Ai</code> has no more than <code>a + l</code> nodes (including the no-ops), <code>(a + l)^2</code> mutex links, and <code>2(al + l)</code> precondition and effect links. Thus, an entire graph with n levels has a size of <code>O(n(a + l)^2)</code>. The time to build the graph has the same complexity.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>if any goal literal fails to appear in the final level of the graph, then the problem is unsolvable.</li>
+<li>If any goal literal fails to appear in the final level of the graph, then the problem is unsolvable.</li>
 </ul>
 <ul>
-<li>Level cost of go -&gt; we can estimate the cost of achieving any goal literal <code>gi</code> from state <code>s</code> as the level at which <code>gi</code> first appears in the planning graph constructed from initial state <code>s</code>.</li>
+<li>Level cost of goal -&gt; we can estimate the cost of achieving any goal literal <code>gi</code> from state <code>s</code> as the level at which <code>gi</code> first appears in the planning graph constructed from initial state <code>s</code>.</li>
 </ul>
 <ul>
 <li>Serial graph insists that only one action can actually occur at any given time step; this is done by adding mutex links between every pair of nonpersistence actions.</li>
@@ -281,7 +280,7 @@
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="the-graphplan-algorithm">The GRAPHPLAN Algorithm</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>👾 <em>How to extract a plan directly from the planning graph, rather than just using the graph to provide a heuristic -&gt; The GRAPHPLAN algorithm repeatedly adds a level to a planning graph with EXPAND-GRAPH. Once all the goals show up as non- mutex in the graph, GRAPHPLAN calls EXTRACT-SOLUTION to search for a plan that solves the problem. If that fails, it expands another level and tries again, terminating with failure when there is no reason to go on.</em></p></blockquote>
+<blockquote><p>👾 <em>How to extract a plan directly from the planning graph, rather than just using the graph to provide a heuristic -&gt; The GRAPHPLAN algorithm repeatedly adds a level to a planning graph with EXPAND-GRAPH. Once all the goals show up as non-mutex in the graph, GRAPHPLAN calls EXTRACT-SOLUTION to search for a plan that solves the problem. If that fails, it expands another level and tries again, terminating with failure when there is no reason to go on.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <pre><code>
 function GRAPHPLAN(problem) returns solution or failure
@@ -333,7 +332,7 @@ function GRAPHPLAN(problem) returns solution or failure
 <li>Planning combines the two major areas of AI we have covered so far: search and logic.</li>
 </ul>
 <ul>
-<li>Planning is foremost an exercise in controlling combinatorial explosion. If there are <code>n</code> propositions in a domain, then there are <code>2n</code> states. As we have seen, planning is PSPACE-hard. Against such pessimism, the identification of independent subproblems can be a powerful weapon. In the best case—full decomposability of the problem—we get an exponential speedup. Decomposability is destroyed, however, by negative interactions between actions. GRAPHPLAN records mutexes to point out where the difficult interactions are. SATPLAN represents a similar range of mutex relations, but does so by using the general CNF form rather than a specific data structure. Forward search addresses the problem heuristically by trying to find patterns (subsets of propositions) that cover the independent subproblems. Since this approach is heuristic, it can work even when the subproblems are not completely independent.</li>
+<li>Planning is foremost an exercise in controlling combinatorial explosion. If there are <code>n</code> propositions in a domain, then there are <code>2^n</code> states. As we have seen, planning is PSPACE-hard. Against such pessimism, the identification of independent subproblems can be a powerful weapon. In the best case—full decomposability of the problem—we get an exponential speedup. Decomposability is destroyed, however, by negative interactions between actions. GRAPHPLAN records mutexes to point out where the difficult interactions are. SATPLAN represents a similar range of mutex relations, but does so by using the general CNF form rather than a specific data structure. Forward search addresses the problem heuristically by trying to find patterns (subsets of propositions) that cover the independent subproblems. Since this approach is heuristic, it can work even when the subproblems are not completely independent.</li>
 </ul>
 <ul>
 <li>AI planning arose from investigations into state-space search, theorem proving, and control theory and from the practical needs of robotics, scheduling, and other domains.</li>
@@ -348,7 +347,7 @@ function GRAPHPLAN(problem) returns solution or failure
 <li>Plan first, schedule later: that is, we divide the overall problem into a planning phase in which actions are selected, with some ordering constraints, to meet the goals of the problem, and a later scheduling phase, in which temporal information is added to the plan to ensure that it meets resource and deadline constraints.</li>
 </ul>
 <ul>
-<li>A typical job-shop scheduling problem, consists of a set of jobs, each of which consists a collection of actions with ordering constraints among them. Each action has a duration and a set of resource constraints required by the action. Each constraint specifies a type of resource (e.g., bolts, wrenches, or pilots), the number of that resource required, and whether that resource is consumable (e.g., the bolts are no longer available for use) or reusable (e.g., a pilot is occupied during a flight but is available again when the flight is over).</li>
+<li>A typical job-shop scheduling problem consists of a set of jobs, each of which consists of a collection of actions with ordering constraints among them. Each action has a duration and a set of resource constraints required by the action. Each constraint specifies a type of resource (e.g., bolts, wrenches, or pilots), the number of that resource required, and whether that resource is consumable (e.g., the bolts are no longer available for use) or reusable (e.g., a pilot is occupied during a flight but is available again when the flight is over).</li>
 </ul>
 <ul>
 <li>As with search and planning problems, solutions can be evaluated according to a cost function; this can be quite complicated, with nonlinear resource costs, time-dependent delay costs, and so on. For simplicity, we assume that the cost function is just the total duration of the plan, which is called the makespan.</li>
@@ -368,7 +367,7 @@ function GRAPHPLAN(problem) returns solution or failure
 <li>The basic formalism we adopt to understand hierarchical decomposition comes from the area of hierarchical task networks or HTN planning. The key additional concept is the high-level action or HLA.</li>
 </ul>
 <ul>
-<li>Hierarchical decomposition -&gt;  a computational task is reduced to a small number of activities at the next lower level, so the computational cost of finding the correct way to arrange those activities for the current problem is small.</li>
+<li>Hierarchical decomposition -&gt; a computational task is reduced to a small number of activities at the next lower level, so the computational cost of finding the correct way to arrange those activities for the current problem is small.</li>
 </ul>
 <ul>
 <li>A high-level plan achieves the goal from a given state if at least one of its implementations achieves the goal from that state.</li>
@@ -471,7 +470,7 @@ function GRAPHPLAN(problem) returns solution or failure
 <li>Event calculus is based on points of time rather than on situations.</li>
 </ul>
 <ul>
-<li>We can extend event calculus to make it possible to represent simultaneous events, exogenous events (such as the wind blowing and changing the location of an object), continuous events (such as the level of water in the bathtub continuously rising) and other complications.</li>
+<li>We can extend event calculus to make it possible to represent simultaneous events, exogenous events (such as the wind blowing and changing the location of an object), continuous events (such as the level of water in the bathtub continuously rising), and other complications.</li>
 </ul>
 <ul>
 <li>The distinction between liquid and nonliquid events is exactly analogous to the difference between substances, or stuff, and individual objects, or things. In fact, some have called liquid events temporal substances, whereas substances like butter are spatial substances.</li>
@@ -510,7 +509,7 @@ function GRAPHPLAN(problem) returns solution or failure
 <li>Circumscription can be seen as a more powerful and precise version of the closed-world assumption. The idea is to specify particular predicates that are assumed to be “as false as possible”—that is, false for every object except those for which they are known to be true.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p><em>A Truth Maintenance System (TMS) is an AI knowledge management system that keeps track of what is believed, why is believed, and how beliefs should change when new information is arrived. Justification-based TMS (JTMS) track justifications for beliefs and revises them when necessary. Assumption-based TMS (ATMS) manages multiple sets of assumptions simultaneously, allowing reasoning under different possible scenarios.</em></p></blockquote>
+<blockquote><p><em>A Truth Maintenance System (TMS) is an AI knowledge management system that keeps track of what is believed, why it is believed, and how beliefs should change when new information arrives. Justification-based TMS (JTMS) tracks justifications for beliefs and revises them when necessary. Assumption-based TMS (ATMS) manages multiple sets of assumptions simultaneously, allowing reasoning under different possible scenarios.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
 <h2 id="13-quantifying-uncertainty">🎸 13. QUANTIFYING UNCERTAINTY</h2>
@@ -523,7 +522,7 @@ function GRAPHPLAN(problem) returns solution or failure
 <li>Problem-solving agents and logical agents are designed to handle uncertainty by keeping track of a belief state—a representation of the set of all possible world states that it might be in—and generating a contingency plan that handles every possible eventuality that its sensors may report during execution. This approach has drawbacks.</li>
 </ul>
 <ul>
-<li>When interpreting partial sensor information, a logical agent must consider every logically possible explanation for the observations, no matter how unlikely. This leads to impossible large and complex belief-state representations.</li>
+<li>When interpreting partial sensor information, a logical agent must consider every logically possible explanation for the observations, no matter how unlikely. This leads to impossibly large and complex belief-state representations.</li>
 </ul>
 <ul>
 <li>A correct contingent plan that handles every eventuality can grow arbitrarily large and must consider arbitrarily unlikely contingencies.</li>
@@ -567,7 +566,7 @@ Decision theory = probability theory + utility theory
 <li>Probabilistic inference: the computation of posterior probabilities for query propositions given observed evidence.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>👾 <em>WHERE DO PROBABILITIES COME FROM? 1) The frequentist position is that the numbers can come only from experiments.; 2) The objectivist view is that probabilities are real aspects of the universe—propensities of objects to behave in certain ways—rather than being just descriptions of an observer’s degree of belief.; 3) the subjectivist view describes probabilities as a way of characterizing an agent’s beliefs, rather than as having any external physical significance. The subjective Bayesian view allows any self-consistent ascription of prior probabilities to propositions, but then insists on proper Bayesian updating as evidence arrives.</em></p></blockquote>
+<blockquote><p>👾 <em>WHERE DO PROBABILITIES COME FROM? 1) The frequentist position is that the numbers can come only from experiments; 2) The objectivist view is that probabilities are real aspects of the universe—propensities of objects to behave in certain ways—rather than being just descriptions of an observer’s degree of belief; 3) the subjectivist view describes probabilities as a way of characterizing an agent’s beliefs, rather than as having any external physical significance. The subjective Bayesian view allows any self-consistent ascription of prior probabilities to propositions, but then insists on proper Bayesian updating as evidence arrives.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="bayes-rule-and-its-use">BAYES’ RULE AND ITS USE</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -577,13 +576,13 @@ Decision theory = probability theory + utility theory
 <li>Conditional independence assertions can allow probabilistic systems to scale up; moreover, they are much more commonly available than absolute independence assertions. -&gt; The decomposition of large probabilistic domains into weakly connected subsets through conditional independence is one of the most important developments in the recent history of AI.</li>
 </ul>
 <ul>
-<li>Naive Bayes -&gt;  where the “effect” variables are not actually conditionally independent given the cause variable</li>
+<li>Naive Bayes -&gt; where the “effect” variables are not actually conditionally independent given the cause variable</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="14-probabilistic-reasoning">🎸 14.  PROBABILISTIC REASONING</h2>
+<h2 id="14-probabilistic-reasoning">🎸 14. PROBABILISTIC REASONING</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p><em>Bayesian networks -&gt; any full joint probability distribution and in many cases can do so very concisely (belief network, probabilistic network, causal network, and knowledge map).</em></p></blockquote>
+<blockquote><p><em>Bayesian networks -&gt; can represent any full joint probability distribution and in many cases can do so very concisely (also called belief network, probabilistic network, causal network, and knowledge map).</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>👾 A Bayesian network is a directed graph in which each node is annotated with quantitative probability information. The full specification is as follows:</li>
@@ -627,7 +626,7 @@ Decision theory = probability theory + utility theory
 <li>👾 Using this semantics to derive a method for constructing Bayesian networks, we were led to the consequence that a node is conditionally independent of its other predecessors, given its parents. It turns out that we can also go in the other direction. We can start from a “topological” semantics that specifies the conditional independence relationships encoded by the graph structure, and from this we can derive the “numerical” semantics.</li>
 </ul>
 <ul>
-<li>Markov blanket: anode is conditionally independent of all other nodes in the network, given its parents, children, and children’s parents.</li>
+<li>Markov blanket: a node is conditionally independent of all other nodes in the network, given its parents, children, and children’s parents.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="efficient-representation-of-conditional-distributions">EFFICIENT REPRESENTATION OF CONDITIONAL DISTRIBUTIONS</h4>
@@ -636,7 +635,7 @@ Decision theory = probability theory + utility theory
 <li>The worst-case scenario in which the relationship between the parents and the child is completely arbitrary -&gt; <code>O(2^k)</code></li>
 </ul>
 <ul>
-<li>Usually, such a relationships are describable by a canonical distribution.</li>
+<li>Usually, such relationships are describable by a canonical distribution.</li>
 </ul>
 <ul>
 <li>The simplest example is provided by deterministic nodes -&gt; has a value specified exactly by the values of its parents, with no uncertainty.</li>
@@ -648,13 +647,13 @@ Decision theory = probability theory + utility theory
 <li>A network with both discrete and continuous variables is called a hybrid Bayesian network. To specify a hybrid network, we have to specify two new kinds of distributions: the conditional distribution for a continuous variable given discrete or continuous parents; and the conditional distribution for a discrete variable given continuous parents.</li>
 </ul>
 <ul>
-<li>👾 Linear Gaussian distribution -&gt; the child has a Gaussian distribution whose mean <code>μ</code> varies linearly with the value of the parent and whose standard deviation σ is fixed. -&gt;  We need two distributions, one for subsidy and one for <code>¬</code> subsidy.</li>
+<li>👾 Linear Gaussian distribution -&gt; the child has a Gaussian distribution whose mean <code>μ</code> varies linearly with the value of the parent and whose standard deviation σ is fixed. -&gt; We need two distributions, one for subsidy and one for <code>¬</code> subsidy.</li>
 </ul>
 <ul>
 <li>When discrete variables are added as parents (not as children) of continuous variables, the network defines a conditional Gaussian, or CG, distribution: given any assignment to the discrete variables, the distribution over the continuous variables is a multivariate Gaussian.</li>
 </ul>
 <ul>
-<li>👾 Both probit and logit distribution can be generalized to handle multiple continuous parents by taking a linear combination of the parent values.</li>
+<li>👾 Both probit and logit distributions can be generalized to handle multiple continuous parents by taking a linear combination of the parent values.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="exact-inference-in-bayesian-networks">EXACT INFERENCE IN BAYESIAN NETWORKS</h4>
@@ -665,7 +664,7 @@ Decision theory = probability theory + utility theory
 <li>A query can be answered using a Bayesian network by computing sums of products of conditional probabilities from the network.</li>
 </ul>
 <ul>
-<li>The time complexity for a network with <code>n</code> Boolean variables is always <code>always(2^n)</code>. The numerationation algorithm for answering queries on Bayesian networks.</li>
+<li>The time complexity for a network with <code>n</code> Boolean variables is always <code>O(2^n)</code>. The enumeration algorithm for answering queries on Bayesian networks.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <pre><code>
@@ -700,7 +699,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <blockquote><p>👾 <em>The difficulty of solving a discrete CSP is related to how &quot;treelike&quot; its constraint graph is. Measures such as tree width, which bound the complexity of solving a CSP, can also be applied directly to Bayesian networks. Moreover, the variable elimination algorithm can be generalized to solve CSPs as well as Bayesian networks.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>In a polytree network, one would need to issue queries costing <code>O(n)</code> each, for a total of <code>O(time)</code> time. Using clustering algorithms (also known as join algorithms), the time can be reduced to <code>O(n)</code>. For this reason, these algorithms are widely used in commercial Bayesian network tools.</li>
+<li>In a polytree network, one would need to issue <code>O(n)</code> queries costing <code>O(n)</code> each, for a total of <code>O(n^2)</code> time. Using clustering algorithms (also known as join algorithms), the time can be reduced to <code>O(n)</code>. For this reason, these algorithms are widely used in commercial Bayesian network tools.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="approximate-inference-in-bayesian-networks">APPROXIMATE INFERENCE IN BAYESIAN NETWORKS</h4>
@@ -709,7 +708,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <li>In any sampling algorithm, the answers are computed by counting the actual samples generated. Suppose there are <code>N</code> total samples, and let <code>NPS (x1,... ,xn)</code> be the number of times the specific event <code>x1,... ,xn</code> occurs in the set of samples. We expect this number, as a fraction of the total, to converge in the limit to its expected value according to the sampling probability.</li>
 </ul>
 <ul>
-<li>Rejection sampling is a general method for producing samples from a hard-to-sample distribution given an easy-to-sample distribution. In its simplest form, it can be used to compute conditional probabilities. -&gt; lots of samples are rejected -&gt;  The fraction of samples consistent with the evidence <code>e</code> drops exponentially as the number of evidence variables grows, so the procedure is simply unusable for complex problems.</li>
+<li>Rejection sampling is a general method for producing samples from a hard-to-sample distribution given an easy-to-sample distribution. In its simplest form, it can be used to compute conditional probabilities. -&gt; lots of samples are rejected -&gt; The fraction of samples consistent with the evidence <code>e</code> drops exponentially as the number of evidence variables grows, so the procedure is simply unusable for complex problems.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <blockquote><p>👾 <em>Stochastic approximation techniques such as likelihood weighting and Markov chain Monte Carlo can give reasonable estimates of the true posterior probabilities in a network and can cope with much larger networks than can exact algorithms.</em></p></blockquote>
@@ -727,7 +726,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <li>👾 Why Gibbs sampling works -&gt; the sampling process settles into a “dynamic equilibrium” in which the long-run fraction of time spent in each state is exactly proportional to its posterior probability. -&gt; property follows from the specific transition probability with which the process moves from one state to another, as defined by the conditional distribution given the Markov blanket of the variable being sampled.</li>
 </ul>
 <ul>
-<li>Let <code>q(x → x )</code> be the probability that the process makes a transition from state <code>x</code> to state <code>x</code>. This transition probability defines what is called a Markov chain on the state space.</li>
+<li>Let <code>q(x → x′)</code> be the probability that the process makes a transition from state <code>x</code> to state <code>x′</code>. This transition probability defines what is called a Markov chain on the state space.</li>
 </ul>
 <ul>
 <li>Provided the transition probability distribution <code>q</code> is ergodic—that is, every state is reachable from every other and there are no strictly periodic cycles—there is exactly one distribution π satisfying the Markov chain equation for any given <code>q</code>.</li>
@@ -744,7 +743,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="other-approaches-to-uncertain-reasoning">OTHER APPROACHES TO UNCERTAIN REASONING</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>😄 I learned this the hard way back in <a target="_blank" rel="noopener noreferrer" href="https://web.archive.org/web/20070322015644/http://fly.to/bytegirl">high school</a> -&gt; <em>”The earliest expert systems of the 1970s ignored uncertainty and used strict logical reasoning, but it soon became clear that this was impractical for most real-world domains. The next generation of expert systems (especially in medical domains) used probabilistic techniques. Initial results were promising, but they did not scale up because of the exponential number of probabilities required in the full joint distribution. (Efficient Bayesian network algorithms were unknown then.)”</em></p></blockquote>
+<blockquote><p>😄 I learned this the hard way back in <a target="_blank" rel="noopener noreferrer" href="https://web.archive.org/web/20070322015644/http://fly.to/bytegirl">high school</a> -&gt; <em>“The earliest expert systems of the 1970s ignored uncertainty and used strict logical reasoning, but it soon became clear that this was impractical for most real-world domains. The next generation of expert systems (especially in medical domains) used probabilistic techniques. Initial results were promising, but they did not scale up because of the exponential number of probabilities required in the full joint distribution. (Efficient Bayesian network algorithms were unknown then.)”</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>Probability makes the same ontological commitment as logic: that propositions are true or false in the world, even if the agent is uncertain as to which is the case. Researchers in fuzzy logic have proposed an ontology that allows vagueness: that a proposition can be “sort of” true. Vagueness and uncertainty are in fact orthogonal issues.</li>
@@ -753,7 +752,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <li>Logical systems in general, and logical rule-based systems in particular, have three desirable properties: 1) Locality (In logical systems, whenever we have a rule of the form <code>A ⇒ B</code>, we can conclude <code>B</code>, given evidence <code>A</code>, without worrying about any other rules. In probabilistic systems, we need to consider all the evidence); 2) Detachment (Once a logical proof is found for a proposition <code>B</code>, the proposition can be used regardless of how it was derived. That is, it can be detached from its justification. In dealing with probabilities, on the other hand, the source of the evidence for a belief is important for subsequent reasoning.); and 3) Truth-functionality (In logic, the truth of complex sentences can be computed from the truth of the components. Probability combination does not work this way, except under strong global independence assumptions).</li>
 </ul>
 <ul>
-<li>Rule-based systems is that the properties of locality, detachment, and truth-functionality are simply not appropriate for uncertain reasoning.</li>
+<li>The problem with rule-based systems is that the properties of locality, detachment, and truth-functionality are simply not appropriate for uncertain reasoning.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <blockquote><p>👾 <em>The Dempster–Shafer theory is designed to deal with the distinction between uncertainty and ignorance. Rather than computing the probability of a proposition, it computes the probability that the evidence supports the proposition. This measure of belief is called a belief function, written <code>Bel(X)</code>.</em></p></blockquote>
@@ -789,7 +788,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <li>First-order Markov process, in which the current state depends only on the previous state and not on any earlier states. -&gt; The first-order Markov assumption says that the state variables contain all the information needed to characterize the probability distribution for the next time slice.</li>
 </ul>
 <ul>
-<li>There are infinitely many possible values of <code>t</code> -&gt; Do we need to specify a different distribution for each time step?  -&gt; We avoid this problem by assuming that changes in the world state are caused by a stationary process—that is, a process of change that is governed by laws that do not themselves change over time.</li>
+<li>There are infinitely many possible values of <code>t</code> -&gt; Do we need to specify a different distribution for each time step? -&gt; We avoid this problem by assuming that changes in the world state are caused by a stationary process—that is, a process of change that is governed by laws that do not themselves change over time.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="inference-in-temporal-models">INFERENCE IN TEMPORAL MODELS</h4>
@@ -800,7 +799,7 @@ function ENUMERATE-ALL(vars, e) returns a real number
 <ol>
 <li>Filtering (state estimation) -&gt; computing the belief state (the posterior distribution over the most recent state) given all evidence to date. -&gt; what a rational agent does to keep track of the current state so that rational decisions can be made.</li>
 <li>Prediction -&gt; the task of computing the posterior distribution over the future state given all evidence to date.</li>
-<li>Smoothing -&gt; computing the posterior distribution over a past state, given all evidence up to the present. -&gt; provides a better estimate of the state than was available at the time because incorporate more evidence.</li>
+<li>Smoothing -&gt; computing the posterior distribution over a past state, given all evidence up to the present. -&gt; provides a better estimate of the state than was available at the time because it incorporates more evidence.</li>
 <li>Most likely explanation -&gt; given a sequence of observations, we wish to find the sequence of states that is most likely to have generated them.</li>
 <li>Learning -&gt; the transition and sensor models can be learned from observations. -&gt; Just as with static Bayesian networks, dynamic Bayes net learning can be done as a by-product of inference. -&gt; requires smoothing, rather than filtering.</li>
 </ol>
@@ -880,11 +879,11 @@ A ≻∼ B the agent prefers A over B or is indifferent between them.
 <li>The axioms of utility theory:</li>
 </ul>
 <ol>
-<li>Orderability -&gt; the agent cannot avoid decide -&gt; Exactly one of <code>(A ≻ B), (B ≻ A)</code>, or <code>(A ∼ B)</code> holds.</li>
-<li>Transitiviy -&gt; <code>(A ≻ B) ∧(B ≻ C) ⇒ (A ≻ C)</code></li>
+<li>Orderability -&gt; the agent cannot avoid deciding -&gt; Exactly one of <code>(A ≻ B), (B ≻ A)</code>, or <code>(A ∼ B)</code> holds.</li>
+<li>Transitivity -&gt; <code>(A ≻ B) ∧(B ≻ C) ⇒ (A ≻ C)</code></li>
 <li>Continuity -&gt; <code>A ≻ B ≻ C ⇒ ∃p [p, A; 1−p, C] ∼ B</code></li>
 <li>Substitutability -&gt; <code>A ∼ B ⇒ [p, A; 1−p, C] ∼ [p, B; 1−p, C]</code></li>
-<li>Monotocity -&gt; <code>A ≻B ⇒ (p &gt; q ⇔ [p, A; 1−p, B] ≻[q, A; 1−q, B])</code></li>
+<li>Monotonicity -&gt; <code>A ≻B ⇒ (p &gt; q ⇔ [p, A; 1−p, B] ≻[q, A; 1−q, B])</code></li>
 <li>Decomposability -&gt; <code>[p, A; 1−p, [q, B; 1−q, C]] ∼ [p, A; (1−p)q, B; (1−p)(1−q), C]</code></li>
 </ol>
 <ul>
@@ -899,7 +898,7 @@ A ≻∼ B the agent prefers A over B or is indifferent between them.
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="multiattribute-utility-functions">MULTIATTRIBUTE UTILITY FUNCTIONS</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p><em>Problems on which outcomes are characterized by two or more attributes, are handled by multiattribute utility theory.</em></p></blockquote>
+<blockquote><p><em>Problems in which outcomes are characterized by two or more attributes are handled by multiattribute utility theory.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>If <code>A1</code> stochastically dominates <code>A2</code>, then for any monotonically nondecreasing utility function <code>U(x)</code>, the expected utility of <code>A1</code> is at least as high as the expected utility of <code>A2</code>.</li>
@@ -922,7 +921,7 @@ A ≻∼ B the agent prefers A over B or is indifferent between them.
 <li>Actions are selected by evaluating the decision network for each possible setting of the decision node. Once the decision node is set, it behaves exactly like a chance node that has been set as an evidence variable.</li>
 </ul>
 <ul>
-<li>The algorithm for evaluating decision networks is ( straightforward extension of the Bayesian network algorithm):</li>
+<li>The algorithm for evaluating decision networks is (a straightforward extension of the Bayesian network algorithm):</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <pre><code>
@@ -963,20 +962,20 @@ a standard probabilistic inference algorithm.
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="17-making-complex-decisions">🎸 17.  MAKING COMPLEX DECISIONS</h2>
+<h2 id="17-making-complex-decisions">🎸 17. MAKING COMPLEX DECISIONS</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <blockquote><p><em>Sequential decision problems -&gt; the agent’s utility depends on a sequence of decisions.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="sequential-decision-problems">SEQUENTIAL DECISION PROBLEMS</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Assume a fully observable environment -&gt; the transition model (the outcome of each action in each state, where the outcome is stochastic -&gt; transitions are markovian -&gt; the transition model can be represented as a dynamic bayesian network.</li>
+<li>Assume a fully observable environment -&gt; the transition model (the outcome of each action in each state, where the outcome is stochastic -&gt; transitions are Markovian -&gt; the transition model can be represented as a dynamic Bayesian network.</li>
 </ul>
 <ul>
 <li>To complete the definition of the task environment, we must specify the utility for the agent -&gt; Because the decision problem is sequential, the utility function will depend on a sequence of states—an environment history—rather than on a single state. -&gt; in each state <code>s</code>, the agent receives a reward <code>R(s)</code>, which may be positive or negative, but must be bounded.</li>
 </ul>
 <ul>
-<li>Markov decision process -&gt; a sequential decision problem for a fully observable, stochastic environment with a Markovian transition model and additive rewards is called <code>a</code> or MDP, and consists of a set of states (with an initial state <code>s0</code>); a set ACTIONS(s) of actions in each state; a transition model <code>P(s |s,a)</code>; and a reward function <code>R(s)</code>.</li>
+<li>Markov decision process -&gt; a sequential decision problem for a fully observable, stochastic environment with a Markovian transition model and additive rewards is called a Markov decision process, or MDP, and consists of a set of states (with an initial state <code>s0</code>); a set ACTIONS(s) of actions in each state; a transition model <code>P(s′ | s, a)</code>; and a reward function <code>R(s)</code>.</li>
 </ul>
 <ul>
 <li>Policy -&gt; a solution must specify what the agent should do for any state that the agent might reach. -&gt; If the agent has a complete policy, then no matter what the outcome of any action, the agent will always know what to do next. -&gt; An optimal policy is a policy that yields the highest expected utility.</li>
@@ -992,14 +991,14 @@ a standard probabilistic inference algorithm.
 </ul>
 <ol>
 <li>Additive rewards</li>
-<li>Discounted rewards (with a discount factor <code>γ</code>  between <code>0</code> and <code>1</code>)</li>
+<li>Discounted rewards (with a discount factor <code>γ</code> between <code>0</code> and <code>1</code>)</li>
 </ol>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>If the environment does not contain a terminal state, or if the agent never reaches one, then all environment histories will be infinitely long, and utilities with additive, undiscounted rewards will generally be infinite.</li>
 </ul>
 <ul>
-<li>A policy that is guaranteed to reach a terminal state is called a proper policy</li>
+<li>A policy that is guaranteed to reach a terminal state is called a proper policy.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="value-iteration">VALUE ITERATION</h4>
@@ -1038,7 +1037,7 @@ a standard probabilistic inference algorithm.
 <div class="blog-spacer" aria-hidden="true"></div>
 <blockquote><p>👾 <em>The agent does not necessarily know which state it is in, so it cannot execute the action <code>π(s)</code> recommended for that state. Furthermore, the utility of a state <code>s</code> and the optimal action in <code>s</code> depend not just on <code>s</code>, but also on how much the agent knows when it is in <code>s</code>.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>👾 <em>A POMDP has the same elements as an MDP—the transition model <code>P(s |s,a)</code>, actions <code>A(s)</code>, and reward function <code>R(s)</code>—but, like the partially observable search problems, it also has a sensor model <code>P(e|s)</code>.</em></p></blockquote>
+<blockquote><p>👾 <em>A POMDP has the same elements as an MDP—the transition model <code>P(s′ | s, a)</code>, actions <code>A(s)</code>, and reward function <code>R(s)</code>—but, like the partially observable search problems, it also has a sensor model <code>P(e|s)</code>.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>The belief state b becomes a probability distribution over all possible states -&gt; The agent can calculate its current belief state as the conditional probability distribution over the actual states given the sequence of percepts and actions so far (filtering).</li>
@@ -1074,7 +1073,7 @@ a standard probabilistic inference algorithm.
 <li>A solution to a game is a strategy profile in which each player adopts a rational strategy. We will see that the most important issue in game theory is to define what &quot;rational&quot; means when each agent chooses only part of the strategy profile that determines the outcome.</li>
 </ul>
 <ul>
-<li>We say that a strategy <code>s</code> for player <code>p</code> strongly dominates strategy <code>s</code> if the outcome for <code>s</code> is better for <code>p</code> than the outcome for <code>s</code>, for every choice of strategies by the other player(s). Strategy <code>s</code> weakly dominates <code>s</code> if <code>s</code> is better than <code>s</code> on at least one strategy profile and no worse on any other. A dominant strategy is a strategy that dominates all others.</li>
+<li>We say that a strategy <code>s</code> for player <code>p</code> strongly dominates strategy <code>s′</code> if the outcome for <code>s</code> is better for <code>p</code> than the outcome for <code>s′</code>, for every choice of strategies by the other player(s). Strategy <code>s</code> weakly dominates <code>s′</code> if <code>s</code> is better than <code>s′</code> on at least one strategy profile and no worse on any other. A dominant strategy is a strategy that dominates all others.</li>
 </ul>
 <ul>
 <li>An outcome is Pareto optimal if there is no other outcome that all players would prefer. An outcome is Pareto dominated by another outcome if all players would prefer the other outcome.</li>
@@ -1083,7 +1082,7 @@ a standard probabilistic inference algorithm.
 <li>When each player has a dominant strategy, the combination of those strategies is called a dominant strategy equilibrium. In general, a strategy profile forms an equilibrium if no player can benefit by switching strategies, given that every other player sticks with the same strategy. An equilibrium is essentially a local optimum in the space of policies; it is the top of a peak that slopes downward along every dimension, where a dimension corresponds to a player’s strategy choices.</li>
 </ul>
 <ul>
-<li>Nash equilibrium -&gt;  every game has at least one equilibrium. -&gt; dominant strategy equilibrium is a Nash equilibrium, but some games have Nash equilibria but no dominant strategies. -&gt; Exploitability evaluates the distance between a strategy and Nash equilibrium strategy, which can be measured from the strategy profits of both side. -&gt;  Nash Equilibrium is unexploitable, i.e. exploitability is 0.</li>
+<li>Nash equilibrium -&gt; every game has at least one equilibrium. -&gt; dominant strategy equilibrium is a Nash equilibrium, but some games have Nash equilibria but no dominant strategies. -&gt; Exploitability evaluates the distance between a strategy and Nash equilibrium strategy, which can be measured from the strategy profits of both sides. -&gt; Nash Equilibrium is unexploitable, i.e. exploitability is 0.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <blockquote><p>✨ <em>John Nash on Finite Games -&gt; &quot;For us an <code>n</code>-person game will be a set of <code>n</code> players, or positions, each with an associated finite set of pure strategies; and corresponding to each player, <code>i</code>, a payoff function, <code>pi</code>, which maps the set of all <code>n</code>-tuples of pure strategies into the real numbers. When we use the term <code>n</code>-tuple we shall always mean a set of <code>n</code> items, with each item associated with a different player.&quot;</em></p></blockquote>
@@ -1110,7 +1109,7 @@ a standard probabilistic inference algorithm.
 <li>Chance’s “strategy” is part of the definition of the game, specified as a probability distribution over actions</li>
 </ul>
 <ul>
-<li>Actions -&gt; here is no easy way to represent a game where the players have to discover what actions are available.</li>
+<li>Actions -&gt; there is no easy way to represent a game where the players have to discover what actions are available.</li>
 </ul>
 <ul>
 <li>👾 Game theory is very good at representing the idea that the other players’ strategies are initially unknown—as long as we assume all agents are rational. The theory itself does not say what to do when the other players are less than fully rational. The notion of a Bayes–Nash equilibrium partially addresses this point: it is an equilibrium with respect to a player’s prior probability distribution over the other players’ strategies—in other words, it expresses a player’s beliefs about the other players’ likely strategies.</li>
@@ -1130,7 +1129,7 @@ a standard probabilistic inference algorithm.
 <li>A mechanism where agents have a dominant strategy is called a strategy-proof mechanism.</li>
 </ul>
 <ul>
-<li>Vickrey-Clarke-Groves, or VCG, mechanism -&gt; makes as dominant strategy for VCG each agent to report its true utility and that achieves an efficient allocation of the goods.</li>
+<li>Vickrey-Clarke-Groves, or VCG, mechanism -&gt; makes it a dominant strategy for each agent to report its true utility, and it achieves an efficient allocation of the goods.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -1158,10 +1157,10 @@ a standard probabilistic inference algorithm.
 <li>👾 It&#39;s impossible to prove that humans are not subject to Gödel&#39;s incompleteness theorem -&gt; any rigorous proof would require a formalization of the claimed unformalizable human talent, and hence refute itself.</li>
 </ul>
 <ul>
-<li>👾 The qualification problem in AI -&gt;  The inability to capture everything in a set of logical rules -&gt; human behavior is far too complex to be captured by any simple set of rules and that because computers can do no more than follow a set of rules, they cannot generate behavior as intelligent as that of humans.</li>
+<li>👾 The qualification problem in AI -&gt; The inability to capture everything in a set of logical rules -&gt; human behavior is far too complex to be captured by any simple set of rules and that because computers can do no more than follow a set of rules, they cannot generate behavior as intelligent as that of humans.</li>
 </ul>
 <ul>
-<li>👾 GOFAI is supposed to claim that all intelligent behavior can be captured by a system that reasons logically from a set of facts and rules describing the domain. -&gt; our simplest logical agent are vulnerable to the qualification problem. -&gt; probabilistic reasoning systems are more appropriate for open-ended domains.</li>
+<li>👾 GOFAI is supposed to claim that all intelligent behavior can be captured by a system that reasons logically from a set of facts and rules describing the domain. -&gt; our simplest logical agents are vulnerable to the qualification problem. -&gt; probabilistic reasoning systems are more appropriate for open-ended domains.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="strong-ai-can-machines-really-think">STRONG AI: CAN MACHINES REALLY THINK?</h4>
@@ -1200,7 +1199,7 @@ a standard probabilistic inference algorithm.
 4. Brains cause minds.
 </code></pre>
 <ul>
-<li>Qualia  -&gt; the technical term for the intrinsic nature of experiences.</li>
+<li>Qualia -&gt; the technical term for the intrinsic nature of experiences.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="the-ethics-and-risks-of-developing-artificial-intelligence">THE ETHICS AND RISKS OF DEVELOPING ARTIFICIAL INTELLIGENCE</h4>

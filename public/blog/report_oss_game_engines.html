@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -245,7 +244,7 @@
 <td>Rust integration</td>
 <td><a target="_blank" rel="noopener noreferrer" href="https://github.com/godot-rust/gdext">Rust binding</a>, <a target="_blank" rel="noopener noreferrer" href="https://godot-rust.github.io/book/">The Godot-Rust Book</a></td>
 <td>Native</td>
-<td>Either by a separate processes over a network API, or building a Rust embedded library, or a custom O3DE Gem</td>
+<td>Either by separate processes over a network API, or building a Rust embedded library, or a custom O3DE Gem</td>
 </tr>
 <tr>
 <td>3D graphics</td>
@@ -355,7 +354,7 @@
 <h5 id="persistent-character-and-world-data">Persistent character and world data</h5>
 <ul>
 <li>database schema for accounts, characters, equipment, inventories, quests, and progression</li>
-<li>saving and restore world state across server restarts, including object changes and completed events</li>
+<li>saving and restoring world state across server restarts, including object changes and completed events</li>
 <li>handling concurrent writes, retries, transaction boundaries, and crash recovery</li>
 <li>keeping durable storage separate from frequently updated in-memory simulation state</li>
 </ul>
@@ -405,7 +404,7 @@
 <p>In addition, here are some things that would need to be implemented for this engine (integrated with PleiadesOS:TAYGETE and PleiadesOS:CELAENO):</p>
 <h5 id="network-enabled-game-entities">Network-enabled game entities</h5>
 <ul>
-<li>using O3DE&#39;s auto-component generation where appropriate, then implement the gameplay behavior</li>
+<li>using O3DE&#39;s auto-component generation where appropriate, then implementing the gameplay behavior</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h2 id="and-for-all-engines">And for all engines...</h2>
@@ -414,7 +413,7 @@
 <h5 id="gameplay-and-ai-systems">Gameplay and AI systems</h5>
 <ul>
 <li>combat, quests, progression, world events, and game-specific rules using the engine&#39;s component and scripting systems</li>
-<li>AI decisions on the server and replicate the resulting actions to clients</li>
+<li>AI decisions on the server, with the resulting actions replicated to clients</li>
 <li>configuration of network entity roles and ownership for players, NPCs, interactable objects, and other gameplay entities</li>
 </ul>
 <h5 id="world-zoning-and-large-scale-server-architecture">World zoning and large-scale server architecture</h5>
@@ -423,7 +422,7 @@
 <li>routing and handoff mechanisms for players moving between regions</li>
 <li>how to scale individual regions, recover failed processes, and maintain world ownership</li>
 <li>how to transfer entities and player ownership between server processes</li>
-<li>coordination of shared world events and avoid conflicting writes when multiple services interact with the same state</li>
+<li>coordination of shared world events, avoiding conflicting writes when multiple services interact with the same state</li>
 </ul>
 <h5 id="accounts-and-sessions">Accounts and sessions</h5>
 <ul>
@@ -436,13 +435,13 @@
 <ul>
 <li>storing characters, inventories, quests, world changes, and progression durably</li>
 <li>connecting the simulation to account and persistence services</li>
-<li>deciding when state changes must be committed, and recover from crashes or failed writes</li>
+<li>deciding when state changes must be committed, and recovering from crashes or failed writes</li>
 <li>implementing save/load workflows that reconcile persisted data with entities spawned into the running world</li>
 </ul>
 <h5 id="build-and-deployment">Build and deployment</h5>
 <ul>
-<li>headless dedicated servers and package the binaries with their configuration and secrets</li>
-<li>deployment of pipelines that roll out updates through orchestration, scaling, graceful restarts, and rolling deployments</li>
+<li>headless dedicated servers, with binaries packaged alongside their configuration and secrets</li>
+<li>deployment pipelines that roll out updates through orchestration, scaling, graceful restarts, and rolling deployments</li>
 <li>management of engine modules (e.g., O3DE Gems), project dependencies, and custom engine code with end-to-end workflows</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -450,19 +449,19 @@
 <h5 id="runtime-observability"><strong>Runtime observability</strong></h5>
 <ul>
 <li>health checks for every server process</li>
-<li>logs, metrics, and crash reports, and set up monitoring and alerting</li>
-<li>profile server performance under real conditions</li>
+<li>logs, metrics, and crash reports, plus monitoring and alerting</li>
+<li>server performance profiling under real conditions</li>
 </ul>
 <h5 id="security"><strong>Security</strong></h5>
 <ul>
 <li>secure remote procedure calls</li>
-<li>rate-limit potentially abusive requests</li>
+<li>rate limiting of potentially abusive requests</li>
 <li>security controls across the whole stack</li>
 </ul>
 <h5 id="testing"><strong>Testing</strong></h5>
 <ul>
-<li>run automated multiplayer tests, including replication correctness, desynchronization, and network failure</li>
-<li>load-test with realistic player counts and entity-update volumes</li>
+<li>automated multiplayer tests, including replication correctness, desynchronization, and network failure</li>
+<li>load tests with realistic player counts and entity-update volumes</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>

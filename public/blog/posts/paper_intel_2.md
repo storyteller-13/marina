@@ -148,7 +148,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-> *Gödel Machine vs Universal Search → Unlike the fully self-referential Gödel machine, Levin’s Universal Search has a hardwired, unmodifiable meta-algorithm that cannot improve itself. It is asymptotically optimal for inversion problems whose solutions can be quickly verified in `O(n)` time (where `n` is the solution size), but it will always suffer from the same huge constant slowdown factors (typically `>> 101000`) buried in the `O()`-notation. The Gödel machine is applicable to general lifelong reinforcement learning tasks where Universal Search is not asymptotically optimal, and not even applicable, since in RL the evaluation of some behavior’s value in principle consumes the learner’s entire life.*
+> *Gödel Machine vs Universal Search → Unlike the fully self-referential Gödel machine, Levin’s Universal Search has a hardwired, unmodifiable meta-algorithm that cannot improve itself. It is asymptotically optimal for inversion problems whose solutions can be quickly verified in `O(n)` time (where `n` is the solution size), but it will always suffer from the same huge constant slowdown factors (typically `≫ 10^1000`) buried in the `O()`-notation. The Gödel machine is applicable to general lifelong reinforcement learning tasks where Universal Search is not asymptotically optimal, and not even applicable, since in RL the evaluation of some behavior’s value in principle consumes the learner’s entire life.*
 
 > *Gödel Machine vs AIXI → Unlike Gödel machines, Hutter’s recent AIXI model generally needs unlimited computational resources per input update. It combines Solomonoff’s universal prediction scheme with an `expectimax` computation. While AIXI clarifies certain theoretical limits of machine learning, it is computationally intractable, especially when `M` includes all computable distribution.*
 
@@ -170,25 +170,25 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-- Intelligence Aspects of AIXI ➡️ Intelligence can have many faces. As argued in, it is plausible that AIXI possesses all or at least most properties an intelligent rational agent should possess. Some of the following properties could and should be investigated mathematically: creativity, problem solving, pattern recognition, classification, learning, induction, deduction, building analogies, optimization, surviving in an environment, language processing, planning.
+- Intelligence Aspects of AIXI ➡️ Intelligence can have many faces. As argued in the paper, it is plausible that AIXI possesses all or at least most properties an intelligent rational agent should possess. Some of the following properties could and should be investigated mathematically: creativity, problem solving, pattern recognition, classification, learning, induction, deduction, building analogies, optimization, surviving in an environment, language processing, planning.
 
 - There are many fields that try to understand the phenomenon of intelligence and whose insights help in creating intelligent systems: Cognitive psychology and behaviorism, philosophy of mind, neuroscience, linguistics, anthropology, machine learning, logic, computer science, biological evolution, and others. In computer science, most AI research is bottom-up; extending and improving existing or developing new algorithms and increasing their range of applicability; an interplay between experimentation on toy problems and theory, with occasional real-world applications.
 
-- The agent perspective of AI brings some order and unification in the large variety of problems the fields wants to address, but it is only a framework rather than a complete theory. In the absence of a perfect (stochastic) model of the environment, machine learning techniques are needed and employed. Apart from AIXI, there is no general theory for learning agents. This resulted in an ever increasing number of limited models and algorithms in the past.
+- The agent perspective of AI brings some order and unification in the large variety of problems the field wants to address, but it is only a framework rather than a complete theory. In the absence of a perfect (stochastic) model of the environment, machine learning techniques are needed and employed. Apart from AIXI, there is no general theory for learning agents. This resulted in an ever increasing number of limited models and algorithms in the past.
 
 - The information-theoretic approach to AI ➡️ Solomonoff induction and AIXI are mathematical top-down approaches. The price for this generality is that the full models are computationally intractable, and investigations have to be mostly theoretical at this stage. From a different perspective, UAI strictly separates the conceptual and algorithmic AI questions. 
 
-- Two analogies may help: Von Neumann’s optimal minimax strategy is a conceptual solution of zero-sum games, but is infeasible for most interesting zero-sum games. Nevertheless most algorithms are based on approximations of this ideal. In Physics, the quest for a “theory of everything” (TOE) lead to extremely successful unified theories, despite their computational intractability. The role of UAI in AI should be understood as analogous to the role of minimax in zero-sum games or of the TOE in Physics.
+- Two analogies may help: Von Neumann’s optimal minimax strategy is a conceptual solution of zero-sum games, but is infeasible for most interesting zero-sum games. Nevertheless most algorithms are based on approximations of this ideal. In Physics, the quest for a “theory of everything” (TOE) led to extremely successful unified theories, despite their computational intractability. The role of UAI in AI should be understood as analogous to the role of minimax in zero-sum games or of the TOE in Physics.
 
 - Algorithmic information theory offers answers to the following two key scientific questions: (1) The problem of induction, which is what science itself is mostly about: Induction ≈ finding regularities in data ≈ understanding the world ≈ science. (2) Understanding intelligence, the key property that distinguishes humans from animals and inanimate things. This modern mathematical approach to both questions (1) and (2) is quite different to the more traditional philosophical, logic-based, engineering, psychological, or neurological approaches. Among the few other mathematical approaches, none captures rational intelligence as completely as the AIXI model does. Still, a lot of questions remain open. 
 
--  Imagine a complete practical solution of the AI problem (by the next generation or so), i.e. systems that surpass human intelligence. This would transform society more than the industrial revolution two centuries ago, the computer last century, and the internet this century. Although individually, some questions I raised seem quite technical and narrow, they derive their significance from their role in a truly outstanding scientific endeavor. As with most innovations, the social benefit of course depends on its benevolent use.
+- Imagine a complete practical solution of the AI problem (by the next generation or so), i.e. systems that surpass human intelligence. This would transform society more than the industrial revolution two centuries ago, the computer last century, and the internet this century. Although individually, some questions I raised seem quite technical and narrow, they derive their significance from their role in a truly outstanding scientific endeavor. As with most innovations, the social benefit of course depends on its benevolent use.
 
 <br>
 
 ---
 
-# 🦾 [Gödel Agent: A Self-Referential Agent Framework for Recursively Self-Improvement (X. Yin et al., 2025)](https://arxiv.org/pdf/2410.04444)
+# 🦾 [Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement (X. Yin et al., 2025)](https://arxiv.org/pdf/2410.04444)
 
 <br>
 
@@ -204,8 +204,6 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-<br>
-
 ![](/blog/assets/gm3.webp)
 
 <br>
@@ -214,7 +212,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-- The agent's recursive design requires the specification of an initial agent algorithm `(π0, I0)`, detailed as follows: 1) A initial agent policy `π0` to perform the desired task within the environment `E`, and 2) A self-referential learning algorithm `I0` for recursively querying an LLM to rewrite its own code based on the environmental feedback.
+- The agent's recursive design requires the specification of an initial agent algorithm `(π0, I0)`, detailed as follows: 1) An initial agent policy `π0` to perform the desired task within the environment `E`, and 2) A self-referential learning algorithm `I0` for recursively querying an LLM to rewrite its own code based on the environmental feedback.
 
 <br>
 
@@ -222,7 +220,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-- The set of actions `A` for the action function `o` to execute needs to include the following four actions: 1) `self_inspect`: Introspect and read the agent’s current algorithm `(πt, It)`, 2) `interact`: Interact with the environment by calling the utility function `U` to assess the performance of the current policy `πt`, 3) `self­_update`: Alter and update `(πt, It)` with an LLM and produce `(πt+1, It+1)`, 4) `continue_improve`: If no other actions can be taken, recursively invoke the decision algorithm `f` to produce new actions.
+- The set of actions `A` for the action function `o` to execute needs to include the following four actions: 1) `self_inspect`: Introspect and read the agent’s current algorithm `(πt, It)`, 2) `interact`: Interact with the environment by calling the utility function `U` to assess the performance of the current policy `πt`, 3) `self_update`: Alter and update `(πt, It)` with an LLM and produce `(πt+1, It+1)`, 4) `continue_improve`: If no other actions can be taken, recursively invoke the decision algorithm `f` to produce new actions.
 
 - Gödel Agent achieves self-awareness by inspecting runtime memory, particularly local and global variables in Python. This capability allows the agent to extract and interpret the variables, functions, and classes that constitute both the environment and the agent itself, according to the modular structure of the system. By introspecting these elements, the agent gains an understanding of its own operational state and can adapt accordingly.
 
@@ -250,7 +248,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-- This first DGM is a coding agent that has the ability to ➡️ 1) Read and Modify Its Own Code: It understands and can modify its own Python codebase to try to self-improve (e.g., adding a new tool, or suggesting a different workflow), 2) Evaluate if the Change Improves Performance: Proposed new versions of itself are evaluated on coding benchmarks (like SWE-bench and Polyglot),  3) Open-endedly Explore the AI Design Space: New agents are added to an ever-expanding archive of interesting agents. 
+- This first DGM is a coding agent that has the ability to ➡️ 1) Read and Modify Its Own Code: It understands and can modify its own Python codebase to try to self-improve (e.g., adding a new tool, or suggesting a different workflow), 2) Evaluate if the Change Improves Performance: Proposed new versions of itself are evaluated on coding benchmarks (like SWE-bench and Polyglot), 3) Open-endedly Explore the AI Design Space: New agents are added to an ever-expanding archive of interesting agents. 
 
 - Harnessing the power of open-ended algorithms, future self-modifications can then branch off from any agent in this growing archive, allowing for parallel exploration of many different evolutionary paths. This open-ended exploration helps DGM discover truly novel solutions and avoid getting trapped in suboptimal designs.
 
@@ -276,7 +274,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-- Inspired by Huxley’s concept of clade, we propose a metric,  clade-metaproductivity (CMP), that aggregates the benchmark performances of the descendants of an agent as an indicator of its potential for self-improvement. In our self-improving coding agent development setting, access to the true CMP is sufficient to simulate how the Gödel Machine would behave under certain assumptions. We introduce the Huxley-Gödel Machine (HGM), which, by estimating CMP and using it as guidance, searches the tree of self-modifications.
+- Inspired by Huxley’s concept of clade, we propose a metric, clade-metaproductivity (CMP), that aggregates the benchmark performances of the descendants of an agent as an indicator of its potential for self-improvement. In our self-improving coding agent development setting, access to the true CMP is sufficient to simulate how the Gödel Machine would behave under certain assumptions. We introduce the Huxley-Gödel Machine (HGM), which, by estimating CMP and using it as guidance, searches the tree of self-modifications.
 
 - A central challenge is how to decide which self-modifications to accept. The Gödel machine offers a theoretically optimal answer: accept only modifications that provably increase the expected long-term utility. While this provides a sound blueprint, its reliance on formal proofs makes it practically challenging.
 
@@ -308,7 +306,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-- What is the right selection process for evolving a heterogeneous coding agent? Two failure modes motivate our design. First, path dependence: single-lineage self-editors are biased by early edits and plateau/ Second, cross-task interference: an edit that fixes one family of tasks silently regresses another, so evolution over a mixed task distribution stagnates. The wider the distribution, the sharper the pathology: many prompt and tool changes win on a small subset yet lose on the full benchmark, so the selection criterion must reflect the final benchmark rather than a narrow local objective. Darwin Agent Team respond by isolating variants, keeping task families apart, which contains the interference but leaves the resulting specialists in separate lineages.
+- What is the right selection process for evolving a heterogeneous coding agent? Two failure modes motivate our design. First, path dependence: single-lineage self-editors are biased by early edits and plateau. Second, cross-task interference: an edit that fixes one family of tasks silently regresses another, so evolution over a mixed task distribution stagnates. The wider the distribution, the sharper the pathology: many prompt and tool changes win on a small subset yet lose on the full benchmark, so the selection criterion must reflect the final benchmark rather than a narrow local objective. Darwin Agent Team respond by isolating variants, keeping task families apart, which contains the interference but leaves the resulting specialists in separate lineages.
 
 - DarwinX treats self-evolution as selection over harness variants: the archive is the substrate, and the selection rule over it is the contribution. Archives of self-modifying agents are by now common ground, inherited from open-ended and quality-diversity search, and DGM is their most prominent agent-side realization. What such systems leave unsettled is how a candidate earns its place. DGM mutates one parent at a time and scores the child against it, so lineages that solve complementary tasks are never brought back together, and a gain carries no obligation to hold what it displaces. DarwinX makes that obligation explicit: it searches the harness rather than whole-agent code, admits a child only under a preserve-and-extend contract that bounds what a win may cost elsewhere, and recombines complementary specialists across lineages. 
 
@@ -332,7 +330,7 @@ The nature of the six proof-modifying instructions (there are no others) makes i
 
 <br>
 
-- The same framework holds across four regimes of increasing separation between evolution signal and test, for an average gain of about 17 points, the model frozen throughout. Terminal-Bench 2.1 rises from 75.5% to 83.2% on GPT-5.5, and to a leaderboard-frontier 84.7% on GPT-5.6 Sol; TerminalWorld held-out from 25 to 28 of 41  tasks, the best result on the split; WebArena-Infinity audit-clean pass@1 from 43.5% to 93.0% as invalid trajectories fall from 293 to 17, so capability and compliance improve together; and Terminal-Bench 2.1 harness run unchanged on SWE-bench Verified reaches 84.2% with no in-domain feedback. TerminalWorld also gives the clearest evidence for the population design: specialists solve 24 to 27 of the held-out tasks, and the merged harness beats every one.
+- The same framework holds across four regimes of increasing separation between evolution signal and test, for an average gain of about 17 points, the model frozen throughout. Terminal-Bench 2.1 rises from 75.5% to 83.2% on GPT-5.5, and to a leaderboard-frontier 84.7% on GPT-5.6 Sol; TerminalWorld held-out from 25 to 28 of 41 tasks, the best result on the split; WebArena-Infinity audit-clean pass@1 from 43.5% to 93.0% as invalid trajectories fall from 293 to 17, so capability and compliance improve together; and Terminal-Bench 2.1 harness run unchanged on SWE-bench Verified reaches 84.2% with no in-domain feedback. TerminalWorld also gives the clearest evidence for the population design: specialists solve 24 to 27 of the held-out tasks, and the merged harness beats every one.
 
 <br>
 

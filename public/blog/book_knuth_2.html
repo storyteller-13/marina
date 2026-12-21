@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -206,7 +205,7 @@
 <p>As always, below are a few highlights (for personal inventory), with a moderate attempt at coherence:</p>
 <p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If you see a ☀️, it means it&#39;s just a fun easter egg (because life&#39;s short; <a target="_blank" rel="noopener noreferrer" href="https://www.youtube.com/watch?v=VbD_kBJc_gI">we must dance</a>).</strong><br><strong>🤖 If these notes look interesting to you, it&#39;s your ✦moral duty✦ to read the original books.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#floating">Floating</a></li><li><a href="#gcd">GCD</a></li><li><a href="#primes">Primes</a></li><li><a href="#polymomials">Polymomials</a><ul><li><a href="#section">⬛️</a></li></ul></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#floating">Floating</a></li><li><a href="#gcd">GCD</a></li><li><a href="#primes">Primes</a></li><li><a href="#polynomials">Polynomials</a><ul><li><a href="#section">⬛️</a></li></ul></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -276,7 +275,7 @@
 <blockquote><p><em>Modern Euclidean algorithm → Given nonnegative integers <code>u</code> and <code>v</code>, this algorithm finds their greatest common divisor. <code>A1</code>. <code>[v = 0?]</code> If <code>v = 0</code>, the algorithm terminates with <code>u</code> as the answer. <code>A2</code>. [Take <code>u mod v</code>.] Set <code>r ← u mod v</code>, <code>u ← v</code>, <code>v ← r</code>, and return to <code>A1</code>.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>If u and v are integers chosen at random, the probability that <code>gcd(u, v) = 1</code> is <code>6 / π2 ≈.60793</code>.</li>
+<li>If u and v are integers chosen at random, the probability that <code>gcd(u, v) = 1</code> is <code>6 / π^2 ≈ .60793</code>.</li>
 </ul>
 <ul>
 <li>The execution time of Euclid’s algorithm depends on <code>T</code>, the number of times the division step <code>A2</code> is performed. The quantity <code>T</code> is also an important factor in the running time of other algorithms, such as the evaluation of functions satisfying a reciprocity formula.</li>
@@ -348,14 +347,14 @@ ii) x^{(n − 1)/p} mod ≠ 1 for all primes p that divide n − 1
 <p><img src="/blog/assets/primes2.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>👾 A completely rigorous and deterministic way to test for primality in polynomial time was finally discovered in 2002 by Manindra Agrawal, Neeraj Kayal, and Nitin Saxena → Let <code>r</code> be an integer such that <code>n⊥r</code> and the order of <code>n mod r</code> exceeds <code>(lgn)^2</code>. Then <code>n</code> is prime if and only if the polynomial congruence <code>(z + a)^n ≡ z^n + a</code> (modulo <code>z^r − 1</code>  and <code>n</code>) holds for <code>0 ≤ z ≤√r lg n</code>.</li>
+<li>👾 A completely rigorous and deterministic way to test for primality in polynomial time was finally discovered in 2002 by Manindra Agrawal, Neeraj Kayal, and Nitin Saxena → Let <code>r</code> be an integer such that <code>n⊥r</code> and the order of <code>n mod r</code> exceeds <code>(lgn)^2</code>. Then <code>n</code> is prime if and only if the polynomial congruence <code>(z + a)^n ≡ z^n + a</code> (modulo <code>z^r − 1</code>  and <code>n</code>) holds for <code>0 ≤ a ≤ √r lg n</code>.</li>
 </ul>
 <ul>
-<li>Marin Mersenne’s Cogitata Physico-Mathematica (Mersenne numbers) → A number of the form <code>2^{n − 1}</code> cannot be prime unless <code>n</code> is prime, since <code>2^{uv} − 1</code> is divisible by <code>2^u − 1</code> → the numbers <code>2^{p − 1}</code> are prime for <code>p = 2, 3, 5, 7, 13, 17, 19, 31, 67, 127, 257</code>, and for no other <code>p</code> less than <code>257</code>.</li>
+<li>Marin Mersenne’s Cogitata Physico-Mathematica (Mersenne numbers) → A number of the form <code>2^n − 1</code> cannot be prime unless <code>n</code> is prime, since <code>2^{uv} − 1</code> is divisible by <code>2^u − 1</code> → the numbers <code>2^p − 1</code> are prime for <code>p = 2, 3, 5, 7, 13, 17, 19, 31, 67, 127, 257</code>, and for no other <code>p</code> less than <code>257</code>.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h3 id="polymomials">Polymomials</h3>
+<h3 id="polynomials">Polynomials</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>✨ It is possible to divide one polynomial by another in essentially the same way that we divide one multiple-precision integer by another, when arithmetic is being done on polynomials over a field. A field <code>S</code> is a commutative ring with identity, in which exact division is possible as well as the operations of addition, subtraction, and multiplication; this means as usual that whenever <code>u</code> and <code>v</code> are elements of <code>S</code>, and <code>v ≠ 0</code>, there is an element <code>w</code> in <code>S</code> such that <code>u = vw</code>. ✨</li>
@@ -385,7 +384,7 @@ ii) x^{(n − 1)/p} mod ≠ 1 for all primes p that divide n − 1
 <li>Generalized Euclidean algorithm → Given nonzero polynomials <code>u(x)</code> and <code>v(x)</code> over a unique factorization domain <code>S</code>, this algorithm calculates a greatest common divisor of <code>u(x)</code> and <code>v(x)</code>. We assume that auxiliary algorithms exist to calculate greatest common divisors of elements of <code>S</code>, and to divide <code>a</code> by <code>b</code> in <code>S</code> when <code>b ≠ 0</code> and <code>a</code> is a multiple of <code>b</code>.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p>👾 <em>”The asymptotically best algorithms frequently turn out to be worst on all problems for which they are used.”</em> — Cantor and Zassenhaus (1981)</p></blockquote>
+<blockquote><p>👾 <em>“The asymptotically best algorithms frequently turn out to be worst on all problems for which they are used.”</em> — Cantor and Zassenhaus (1981)</p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>An addition chain for n is a sequence of integers <code>1 = a0, a1, a2, ..., ar = n</code> with the property that <code>ai = aj + ak, for some k ≤ j &lt; i</code>, for all <code>i = 1, 2,..., r</code>.</li>

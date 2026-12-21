@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -258,7 +257,7 @@
 <blockquote><p><em>Let <code>a1 a2 ... an</code> be a permutation of the set <code>{1, 2, ..., n}</code>. If <code>i &lt; j</code> and <code>ai &gt; aj</code>, the pair <code>(ai, aj)</code> is called an inversion of the permutation; for example, the permutation <code>3 1 4 2</code> has three inversions: <code>(3, 1)</code>, <code>(3, 2)</code>, and <code>(4, 2)</code>. Each inversion is a pair of elements that is out of sort, so the only permutation with no inversions is the sorted permutation <code>12 ... n</code>.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>How many permutations of <code>{1, 2, ..., n}</code> are possible? The answer must be the number of possible inversion tables, and they are easily enumerated since there are <code>n</code> choices for <code>b1</code>, independently <code>n − 1</code> choices for <code>b2, ...</code>, <code>1</code> choice for <code>bn</code>, making n<code>(n − 1) ... 1 = n!</code> choices in all.</li>
+<li>How many permutations of <code>{1, 2, ..., n}</code> are possible? The answer must be the number of possible inversion tables, and they are easily enumerated since there are <code>n</code> choices for <code>b1</code>, independently <code>n − 1</code> choices for <code>b2, ...</code>, <code>1</code> choice for <code>bn</code>, making <code>n(n − 1) ... 1 = n!</code> choices in all.</li>
 </ul>
 <ul>
 <li>The inversion table <code>b1 b2 ... bn</code> of the permutation <code>a1 a2 ... an</code> is obtained by letting <code>bj</code> be the number of elements to the left of <code>j</code> that are greater than <code>j</code>. An inversion table uniquely determines the corresponding permutation.</li>

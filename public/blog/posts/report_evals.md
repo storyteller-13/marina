@@ -266,7 +266,7 @@ tests/test.sh ──▶ /logs/verifier/reward.txt ──▶ score
 
 <br>
 
-- The same model can score and cost differently depending on the harness around it. The chart above is from Arena's [coding agents harness tax](https://arena.ai/blog/coding-agents-harness-tax) post.
+- The same model can score and cost differently depending on the harness around it, as Arena's [coding agents harness tax](https://arena.ai/blog/coding-agents-harness-tax) post shows.
 - Each trial gets a fresh container and a time limit. The reward is whatever `tests/test.sh` writes to `/logs/verifier/reward.txt`.
 - Most failures in terminal work are environment problems (a missing package, the wrong Python, a path that changed), not reasoning failures. Read the agent's command log before blaming the model.
 - Single runs are noisy. Report the pass rate with the number of attempts per task.
@@ -1932,7 +1932,7 @@ check:  final message reports the missing file  -> pass
 - [Promptfoo](https://github.com/promptfoo/promptfoo): A CLI and library for evaluating and red-teaming LLM-based apps. It is used to test prompts and agents and to find security issues before they reach users.
 - [EleutherAI LM Evaluation Harness](https://github.com/EleutherAI/lm-evaluation-harness): The widely used harness for running language model benchmarks, with support for many model backends. Recent versions added plugins for custom backends, filters, and metrics, along with a CLI that has subcommands and YAML configuration.
 - [NVIDIA NeMo Evaluator](https://github.com/NVIDIA-NeMo/Evaluator): An LLM evaluation framework with benchmark environments, pluggable solvers, an interceptor proxy, and multi-format reporting. It has optional integrations, such as Harbor agents and Inspect AI log export.
-- [NVIDIA NeMo Gym](https://github.com/NVIDIA-NeMo/Gym/tree/main): A library for evaluating and improving models and agents using environments. It provides infrastructure to develop environments, run evaluation and training at scale, and includes a collection of popular benchmarks and training environments.
+- [NVIDIA NeMo Gym](https://github.com/NVIDIA-NeMo/Gym/tree/main): A library for evaluating and improving models and agents using environments. It provides infrastructure to develop environments and run evaluation and training at scale, and it includes a collection of popular benchmarks and training environments.
 - [Prime Intellect Verifiers](https://github.com/PrimeIntellect-ai/verifiers): A library for creating environments to train and evaluate LLMs. It integrates with Prime Intellect's Environments Hub, its prime-rl training framework, and its hosted training platform.
 - [AgentOps](https://github.com/AgentOps-AI/agentops): A platform that helps developers build, evaluate, and monitor AI agents, from prototype to production. The app is open source under the MIT license.
 - [Arize — OpenInference](https://github.com/Arize-ai/openinference): A set of conventions and plugins that complement OpenTelemetry to enable tracing of AI applications. It works natively with Arize Phoenix and Arize AX, and with any OpenTelemetry-compatible backend.
@@ -1951,7 +1951,7 @@ check:  final message reports the missing file  -> pass
 - [Laminar](https://github.com/lmnr-ai/lmnr): An open-source observability platform built for AI agents, with OpenTelemetry-native tracing and signals that flag behaviors such as loops, described in plain English. It also has an SDK and CLI for running evals locally or in CI/CD.
 - [NVIDIA — NeMo Relay](https://docs.nvidia.com/nemo/relay/latest/about-nemo-relay/overview): NeMo Relay manages scopes, middleware, plugins, and lifecycle events for agent systems. Its documentation covers the overview and how to trace agent harness behavior.
 - [NVIDIA — NeMo Fabric](https://github.com/NVIDIA/NeMo-Fabric): NeMo Fabric gives applications, evaluation systems, and rollout platforms one interface for running agent harnesses and custom agents. It lets you compose runs, validate configurations before execution, switch harnesses, and compare normalized results.
-- [Awesome Evals](https://github.com/benchflow-ai/awesome-evals): curated list of evaluation resources
+- [Awesome Evals](https://github.com/benchflow-ai/awesome-evals): A curated list of evaluation resources.
 
 <br>
 
@@ -2047,7 +2047,7 @@ check:  final message reports the missing file  -> pass
 
 ---
 
-## Web, Computer and Workplace Agents
+## Web, Computer, and Workplace Agents
 
 <br>
 
@@ -2084,7 +2084,7 @@ check:  final message reports the missing file  -> pass
 
 ---
 
-## Tools, Skills and Interfaces
+## Tools, Skills, and Interfaces
 
 <br>
 

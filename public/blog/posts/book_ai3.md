@@ -61,7 +61,7 @@ This chapter introduces the very basic concepts of ML, which **[we have known fo
 
 <br>
 
-* A hypothesis generalizes well if the test set correctly predicts the value of `y` for novel examples. When the output `y` is one of a finite set of values, the learning problem is called classification, and is called Boolean or binary classification. If there are only two values. When `y` is a number, the learning problem is called regression.
+* A hypothesis generalizes well if it correctly predicts the value of `y` for novel examples (the test set). When the output `y` is one of a finite set of values, the learning problem is called classification, and is called Boolean or binary classification if there are only two values. When `y` is a number, the learning problem is called regression.
 
 * We don’t know what `f` is, but we will approximate it with a function h selected from a hypothesis space, `H` (e.g., the set of polynomials).
 
@@ -73,7 +73,7 @@ This chapter introduces the very basic concepts of ML, which **[we have known fo
 
 <br>
 
-> *A decision tree represents a function that takes as input a vector of attribute values and returns a “decision”—a single output value. The input and output values can be discrete or continuous. *
+> *A decision tree represents a function that takes as input a vector of attribute values and returns a “decision”—a single output value. The input and output values can be discrete or continuous.*
 
 <br>
 
@@ -89,7 +89,7 @@ This chapter introduces the very basic concepts of ML, which **[we have known fo
 
 <br>
 
-> *Entropy is a measure of the uncertainty of a random variable; acquisition of information corresponds to a reduction in entropy. A random variable with only one value—a coin that always comes up heads—has no uncertainty and thus its entropy is defined as zero; thus, we gain no information by observing its value. *
+> *Entropy is a measure of the uncertainty of a random variable; acquisition of information corresponds to a reduction in entropy. A random variable with only one value—a coin that always comes up heads—has no uncertainty and thus its entropy is defined as zero; thus, we gain no information by observing its value.*
 
 <br>
 
@@ -113,13 +113,13 @@ I love **[information theory](http://www.astro.sunysb.edu/steinkirch/books/qi.pd
 
 * Stationarity assumption: that there is a probability distribution over examples that remains stationary over time. Each example data point (before we see it) is a random variable `Ej` whose observed value `ej = (xj,yj)` is sampled from that distribution, and is independent of the previous examples: `P(Ej|Ej 1,Ej 2,...) = P(Ej)`, and each example has an identical prior probability distribution: `P(Ej) = P(Ej 1) = P(Ej 2) =···`. Examples that satisfy these assumptions are called independent and identically distributed or I.I.D.
 
-* We can squeeze more out of the data and still get an accurate estimate using a technique called `k`-fold cross-validation. The idea is that each example serves double duty—as training data and test data. First we split the data into 'k' equal subsets. We then perform `k` rounds of learning; on each round `1/k` of the data is held out as a test set and the remaining examples are used as training data. The extreme is `k=n`, also known as leave-one-out cross-validation or LOOCV. If the test set is locked away, but you still want to measure performance on unseen data as a way of selecting a good hypothesis, then divide the available data (without the test set) into a training set and a validation set.
+* We can squeeze more out of the data and still get an accurate estimate using a technique called `k`-fold cross-validation. The idea is that each example serves double duty—as training data and test data. First we split the data into `k` equal subsets. We then perform `k` rounds of learning; on each round `1/k` of the data is held out as a test set and the remaining examples are used as training data. The extreme is `k=n`, also known as leave-one-out cross-validation or LOOCV. If the test set is locked away, but you still want to measure performance on unseen data as a way of selecting a good hypothesis, then divide the available data (without the test set) into a training set and a validation set.
 
 * This process of explicitly penalizing complex hypotheses is called regularization (because it looks for a function that is more regular, or less complex). Note that the cost function requires us to make two choices: the loss function and the complexity measure, which is called a regularization function. The choice of regularization function depends on the hypothesis space. 
 
 <br>
 
-> *How do we know that the hypothesis `h` is close to the target function `f` if we don’t know what `f` is? How many examples do we need to get a good `h`? *
+> *How do we know that the hypothesis `h` is close to the target function `f` if we don’t know what `f` is? How many examples do we need to get a good `h`?*
 
 <br>
 
@@ -127,7 +127,7 @@ I love **[information theory](http://www.astro.sunysb.edu/steinkirch/books/qi.pd
 
 <br>
 
-> *A different hypothesis space, one that has been used for hundred of years: the class of linear functions of continuous-value inputs. The task of finding the vector of weights that best fits these data is called linear regression.*
+> *A different hypothesis space, one that has been used for hundreds of years: the class of linear functions of continuous-value inputs. The task of finding the vector of weights that best fits these data is called linear regression.*
 
 <br>
 
@@ -145,7 +145,7 @@ I love **[information theory](http://www.astro.sunysb.edu/steinkirch/books/qi.pd
 
 <br>
 
-> *The process of fitting the weights of using a logistic function `(1 / {1 + e^{-wx}})` to minimize loss on a data set is called logistic regression.*
+> *The process of fitting the weights of a model that uses a logistic function `(1 / {1 + e^{-wx}})` to minimize loss on a data set is called logistic regression.*
 
 <br>
 
@@ -161,7 +161,7 @@ I love **[information theory](http://www.astro.sunysb.edu/steinkirch/books/qi.pd
 
 <br>
 
-* The activation function g is typically either a hard threshold, in which case the unit is called a perceptron, or a logistic function, in which case the term sigmoid perceptron. Both of these nonlinear activation function ensure the important property that the entire network of units can represent a nonlinear function.
+* The activation function g is typically either a hard threshold, in which case the unit is called a perceptron, or a logistic function, in which case the term sigmoid perceptron is used. Both of these nonlinear activation functions ensure the important property that the entire network of units can represent a nonlinear function.
 
 * A feed-forward network has connections only in one direction—that is, it forms a directed acyclic graph. Every node receives input from “upstream” nodes and delivers output to “downstream” nodes; there are no loops. A feed-forward network represents a function of its current input; thus, it has no internal state other than the weights themselves.
 
@@ -194,7 +194,7 @@ I love **[information theory](http://www.astro.sunysb.edu/steinkirch/books/qi.pd
 <br>
 
 :::ps
-I remember deriving in detail all those equations *in gory* back in my Ph.D., and I must say, those were good times...
+I remember deriving in detail all those equations *in gory detail* back in my Ph.D., and I must say, those were good times...
 :::
 
 <br>
@@ -343,7 +343,7 @@ function BACK-PROP-LEARNING(examples, network) returns a neural network
 
 * Relevance-based learning (RBL) uses prior knowledge in the form of determinations to identify the relevant attributes, thereby generating a reduced hypothesis space and speeding up learning. RBL also allows deductive generalizations from single examples.
 
-* For Boolean functions, `log(|H|)` examples are required to converge to a reasonable hypothesis, where `|H|` is the size of the hypothesis space. If the learner has `n` Boolean features with which to construct hypotheses, then, in the absence of further restrictions, `|H|= O(2^2^n ),` so the number of examples is `O(2n)`. If the determination contains `d` predicates in the left-hand side, the learner will require only `O(2^d)` examples, a reduction of `O(2^{n-d})`.
+* For Boolean functions, `log(|H|)` examples are required to converge to a reasonable hypothesis, where `|H|` is the size of the hypothesis space. If the learner has `n` Boolean features with which to construct hypotheses, then, in the absence of further restrictions, `|H|= O(2^2^n ),` so the number of examples is `O(2^n)`. If the determination contains `d` predicates in the left-hand side, the learner will require only `O(2^d)` examples, a reduction of `O(2^{n-d})`.
 
 <br>
 
@@ -515,7 +515,7 @@ function EXTEND-EXAMPLE(example, literal) returns a set of examples
 
 <br>
 
-* The main difference is that the passive learning agent does not know the transition model `P(s |s,a)`, which specifies the probability of reaching state s from state `s` after doing action `a`; nor does it know the reward function `R(s)`, which specifies the reward for each state.
+* The main difference is that the passive learning agent does not know the transition model `P(s′|s,a)`, which specifies the probability of reaching state `s′` from state `s` after doing action `a`; nor does it know the reward function `R(s)`, which specifies the reward for each state.
 
 * The utility of a state is the expected total reward from that state onward (called the expected reward-to-go), and each trial provides a sample of this quantity for each state visited. 
 
@@ -523,21 +523,21 @@ function EXTEND-EXAMPLE(example, literal) returns a set of examples
 
 * An adaptive dynamic programming (or ADP) agent takes advantage of the constraints among the utilities of states by learning the transition model that connects them and solving the corresponding Markov decision process using a dynamic programming method.
 
-* Bayesian reinforcement learning, assumes a prior probability `P(h)` for each hypothesis h about what the true model is; the posterior probability `P(h|e)` is obtained in the usual way by Bayes’ rule given the observations to date. Then, if the agent has decided to stop learning, the optimal policy is the one that gives the highest expected utility.
+* Bayesian reinforcement learning assumes a prior probability `P(h)` for each hypothesis h about what the true model is; the posterior probability `P(h|e)` is obtained in the usual way by Bayes’ rule given the observations to date. Then, if the agent has decided to stop learning, the optimal policy is the one that gives the highest expected utility.
 
 * Robust control theory allows for a set of possible models `H` and defines an optimal robust policy as one that gives the best outcome in the worst case over `H`.
 
-* Although bandit problems are extremely difficult to solve exactly to obtain an optimal exploration method, it is nonetheless possible to come up with a reasonable scheme that will eventually lead to optimal behavior by the agent. Any such scheme needs to be greedy in the limit of infinite exploration, or GLIE. A GLIE scheme must try each action in each state an unbounded number of times to avoid having a finite probability that an optimal action is missed because of an unusually bad series of outcomes
+* Although bandit problems are extremely difficult to solve exactly to obtain an optimal exploration method, it is nonetheless possible to come up with a reasonable scheme that will eventually lead to optimal behavior by the agent. Any such scheme needs to be greedy in the limit of infinite exploration, or GLIE. A GLIE scheme must try each action in each state an unbounded number of times to avoid having a finite probability that an optimal action is missed because of an unusually bad series of outcomes.
 
 <br>
 
-> *To formulate a bandit problem properly, one must define exactly what is meant by optimal behavior. Most definitions in the literature assume that the aim is to maximize the expected total reward obtained over the agent’s lifetime. These definitions require that the expectation be taken over the possible worlds that the agent could be in, as well as over the possible results of each action sequence in any given world. Here, a “world” is defined by the transition model `P(s |s,a)`. Thus, in order to act optimally, the agent needs a prior distribution over the possible models. The resulting optimization problems are usually wildly intractable.*
+> *To formulate a bandit problem properly, one must define exactly what is meant by optimal behavior. Most definitions in the literature assume that the aim is to maximize the expected total reward obtained over the agent’s lifetime. These definitions require that the expectation be taken over the possible worlds that the agent could be in, as well as over the possible results of each action sequence in any given world. Here, a “world” is defined by the transition model `P(s′|s,a)`. Thus, in order to act optimally, the agent needs a prior distribution over the possible models. The resulting optimization problems are usually wildly intractable.*
 
 <br>
 
 * 👾 One can use the theory of n-armed bandits to argue for the reasonableness of the selection strategy in genetic algorithms. If you consider each arm in an n-armed bandit problem to be a possible string of genes, and the investment of a coin in one arm to be the reproduction of those genes, then it can be proven that genetic algorithms allocate coins optimally, given an appropriate set of independence assumptions.
 
-* Q-functions may seem like just another way of storing utility information, but they have a very important property: a TD agent that learns a Q-function does not need a model of the form `P(s |s,a)`, either for learning or for action selection. For this reason, Q-learning is called a model-free method.
+* Q-functions may seem like just another way of storing utility information, but they have a very important property: a TD agent that learns a Q-function does not need a model of the form `P(s′|s,a)`, either for learning or for action selection. For this reason, Q-learning is called a model-free method.
 
 * The compression achieved by a function approximator allows the learning agent to generalize from states it has visited to states it has not visited. 
 
@@ -633,7 +633,7 @@ function EXTEND-EXAMPLE(example, literal) returns a set of examples
 
 <br>
 
-> *Perception provides agents with information about the world they inhabit by interpreting the response of sensors. A sensor measures some aspect of the environment in a form that can be used as input by an agent program. *
+> *Perception provides agents with information about the world they inhabit by interpreting the response of sensors. A sensor measures some aspect of the environment in a form that can be used as input by an agent program.*
 
 <br>
 

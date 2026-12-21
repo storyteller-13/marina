@@ -47,18 +47,18 @@ As I go over the material, below are my highlights — with a moderate attempt a
 <br>
 
 - An accelerator or a processing unit is what does most of the work.
-- ML does a lot of parallel processing (SIMD) GPUs were used at the beginning, but now you additionally have TPUs, FPGAs, HPUs, QPUs, RDUs, etc. Recent CPUs are becoming used as accelerators as well, especially for inference.
+- ML does a lot of parallel processing (SIMD). GPUs were used at the beginning, but now you additionally have TPUs, FPGAs, HPUs, QPUs, RDUs, etc. Recent CPUs are becoming used as accelerators as well, especially for inference.
 
 <br>
 
-#### Accelerators that can be used for training, finetuning and inferencing
+#### Accelerators that can be used for training, finetuning, and inferencing
 
 <br>
 
 Widely available:
 
 - NVIDIA H200, B200, B300 - B300 systems are shipping.
-- AMD MI325X, MI350X and MI355X - neoclouds primarily, but large CSPs have started offering AMD too.
+- AMD MI325X, MI350X, and MI355X - neoclouds primarily, but large CSPs have started offering AMD too.
 - Intel Gaudi3 - on Intel’s cloud and via OEM servers.
 
 <br>
@@ -90,13 +90,13 @@ Regional:
 
 <br>
 
-In general most accelerators are supported by major frameworks like PyTorch or TensorFlow and the same code should run everywhere with small modifications as long as it doesn’t use any accelerator-specific functionality. For example, if your PyTorch application calls `torch.mm` - it should work everywhere, but if it includes custom CUDA kernels it’ll only work on NVIDIA GPUs and may be on the recent AMD MI-series.
+In general most accelerators are supported by major frameworks like PyTorch or TensorFlow and the same code should run everywhere with small modifications as long as it doesn’t use any accelerator-specific functionality. For example, if your PyTorch application calls `torch.mm` - it should work everywhere, but if it includes custom CUDA kernels it’ll only work on NVIDIA GPUs and maybe on the recent AMD MI-series.
 
 <br>
 
 - NVIDIA GPUs: all based on CUDA, which most training frameworks support. You can easily move between different NVIDIA GPUs and most things would work the same.
 - AMD MI250/MI3xx: with PyTorch using ROCm you can run most CUDA-based software as is. This is really the only inter-operable accelerator with the NVIDIA stack.
-- Intel Gaudi2/Gaudi3: if you use HF Transformers/Diffusers you can use optimum-habana. Trainer with NVIDIA GPUs it should be relatively easy to switch to train/infer on Gaudi2.
+- Intel Gaudi2/Gaudi3: if you use HF Transformers/Diffusers you can use optimum-habana. If you used the HF Trainer with NVIDIA GPUs, it should be relatively easy to switch to train/infer on Gaudi2.
 - Google TPU and AWS Trainium: both via XLA - PyTorch works, custom CUDA kernels don’t.
 - Huawei Ascend: via CANN, with MindSpore first-party and PyTorch adaptation alongside it.
 - Cerebras: is also working on PyTorch support via Cerebras Software Platform (CSoft) via XLA.
@@ -119,9 +119,9 @@ Also, in general, most ML code could be compiled into cross-platform formats lik
 
 - There exist two main ML workloads - training and inference. There is also the finetuning workload which is usually the same as training, unless a much lighter LORA-style finetuning is performed. The latter requires significantly fewer resources and time than normal finetuning.
 
-- In language models during inference the generation is performed in a sequence - one token at a time. So it has to repeat the same forward call thousands of times one smallish `matmul` (matrix multiplication or GEMM) at a time. And this can be done on  either an accelerator, like GPU, or some of the most recent CPUs, that can handle inference quite efficiently. During training the whole sequence length is processed in one huge `matmul` operation. So if the sequence length is 4k long, the training of the same model will require a compute unit that can handle 4k times more operations than inference and do it fast. Accelerators excel at this task. In fact the larger the matrices they have to multiply, the more efficient the compute.
+- In language models during inference the generation is performed in a sequence - one token at a time. So it has to repeat the same forward call thousands of times one smallish `matmul` (matrix multiplication or GEMM) at a time. And this can be done on either an accelerator, like GPU, or some of the most recent CPUs, that can handle inference quite efficiently. During training the whole sequence length is processed in one huge `matmul` operation. So if the sequence length is 4k long, the training of the same model will require a compute unit that can handle 4k times more operations than inference and do it fast. Accelerators excel at this task. In fact the larger the matrices they have to multiply, the more efficient the compute.
 
-- The other computational difference is that while both training and inference have to perform the same total amount of `matmuls` in the forward pass, in the backward pass, which is only done for training, an additional 2x times of `matmuls` is done to calculate the gradients with regards to inputs and weights. And an additional forward is performed if activations recomputation is used. Therefore the training process requires at 3-4x more `matmuls` than inference.
+- The other computational difference is that while both training and inference have to perform the same total amount of `matmuls` in the forward pass, in the backward pass, which is only done for training, an additional 2x times of `matmuls` is done to calculate the gradients with regards to inputs and weights. And an additional forward is performed if activations recomputation is used. Therefore the training process requires at least 3-4x more `matmuls` than inference.
 
 <br>
 
@@ -203,7 +203,7 @@ Also, in general, most ML code could be compiled into cross-platform formats lik
 ➡️ QPU: Quantum Processing Unit
 ➡️ RDU: Reconfigurable Dataflow Unit
 ➡️ SM: Streaming Multiprocessor - NVIDIA’s counterpart to AMD’s CU
-➡️ SRAM: Static Random Access Memory\
+➡️ SRAM: Static Random Access Memory
 ➡️ TBP: Typical Board Power or Total Board Power, depending on vendor
 ➡️ TDP: Thermal Design Power or Thermal Design Parameter
 ➡️ TGP: Total Graphics Power
@@ -230,7 +230,7 @@ The two metrics for a high ROI for ML training are:
 
 - The term TFLOPS defines how many trillions of `FloatingPointOperations` the chip can perform in a second. The more the better. There is a different definition for different data types. 
 
-- The term FLOPS could mean either the total number of `FloatingPointOperations`, e.g. when counting how many FLOPS a single Transformer iteration takes, and it could also mean `FloatingPointOperations` per second - so watch out for the context. When you read an accelerator spec it’s almost always a per second definition. When model architectures are discussed it’s usually just the total number of `FloatingPointOperations`.
+- The term FLOPS could mean either the total number of `FloatingPointOperations`, e.g. when counting how many FLOPS a single Transformer iteration takes, or it could also mean `FloatingPointOperations` per second - so watch out for the context. When you read an accelerator spec it’s almost always a per second definition. When model architectures are discussed it’s usually just the total number of `FloatingPointOperations`.
 
 <br>
 
@@ -250,7 +250,7 @@ num_compute_units - how many units there are in the device FLOPs per clock cycle
 
 - MAMF stands for Maximum Achievable Matmul FLOPS, which is a term coined by yours truly, and MSMF for Maximum Sustainable Matmul FLOPS - what the accelerator holds once it is saturated at its power limit. Both are very practical for those who do performance optimization work.
 
-- The accelerators use High Bandwidth Memory (HBM) which is a 3D version of SDRAM memory. For example, the 80GiB A100-SXM comes with HBM2e at 2.0TBps, and the 80GiB H100-SXM comes with HBM3 at 3.35TB.
+- The accelerators use High Bandwidth Memory (HBM) which is a 3D version of SDRAM memory. For example, the 80GiB A100-SXM comes with HBM2e at 2.0TBps, and the 80GiB H100-SXM comes with HBM3 at 3.35TBps.
 
 <br>
 
@@ -290,7 +290,7 @@ print(f"{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-bit bu
 
 - High performance cache is used for storing frequently used instructions and data. L1 is usually the smallest and fastest, then L2 is a bit larger and a bit slower and there can be an L3 cache which is even bigger and slower. All these caches massively reduce trips to HBM.
 
-- Clock speed, also known as clock rate this spec tells us at which frequency the card runs. As hardware becomes faster newer generations will typically increase the clock speed.
+- Clock speed, also known as clock rate, this spec tells us at which frequency the card runs. As hardware becomes faster newer generations will typically increase the clock speed.
 
 - Clock frequency is useful for calculating theoretical TFLOPS within an architecture, but raw MHz alone does not rank performance across different architectures.
 
@@ -302,7 +302,7 @@ print(f"{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-bit bu
 
 - Dynamic power is roughly proportional to clock frequency times the number of transistors that flip. High-entropy or "unpredictable" bit patterns flip more transistors per cycle than sparse, sorted, or all-zero patterns, so the same-shape matmul draws more power.
 
-- Model FLOPS Utilization (MFU) metric measures TFLOPS achieved against theoretical TFLOPS. Usually when one scores around 50% MFU it’s considered a win. But this gives us no indication how far are we from the real achievable throughput.
+- Model FLOPS Utilization (MFU) metric measures TFLOPS achieved against theoretical TFLOPS. Usually when one scores around 50% MFU it’s considered a win. But this gives us no indication how far we are from the real achievable throughput.
 
 - MAMF (Maximum Achievable Matmul FLOPS) is the rate a short burst reaches at the boost clock. Each shape gets 10 bursts of 20 back-to-back iterations, and each burst starts after 0.25s of idle so the SM clock climbs back to boost.
 
@@ -320,11 +320,11 @@ print(f"{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-bit bu
 
 - Possible parameter and optimizer state offloading when using frameworks like DeepSpeed. In which case quite a lot of CPU memory might be needed.
 
-- Activations calculated in the forward pass, and which need to be available for the backward path can also be offloaded to CPU, rather than discarded and then recomputed during the backward pass to save the unnecessary overhead.
+- Activations calculated in the forward pass, and which need to be available for the backward pass can also be offloaded to CPU, rather than discarded and then recomputed during the backward pass to save the unnecessary overhead.
 
 - `DataLoader` is usually one of the main users of CPU memory and at times it may consume very large amounts of memory. Typically there are at least 2x 8 DL workers running on each node, so you need enough memory to support at least 16 processes each holding some data.
 
-- The software itself and its dependent libraries uses a bit of CPU memory, but this amount is usually negligible.
+- The software itself and its dependent libraries use a bit of CPU memory, but this amount is usually negligible.
 
 <br>
 
@@ -337,7 +337,7 @@ print(f"{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-bit bu
 <br>
 
 
-- In synchronous IO the client submits an IO request and wait for it to be finished before start the next request.
+- In synchronous IO the client submits an IO request and waits for it to be finished before starting the next request.
 
 - In asynchronous IO the client may submit multiple IO requests one after another without waiting for any to finish first. This requires that the target device can queue up multiple IO requests.
 
@@ -464,9 +464,9 @@ Each node of the cluster has 3 networks, each running at a very different speed 
 
 - This is also known as scale-out networking.
 
-- As inter-node hardware used to be about of an order of magnitude slower than intra-node hardware in this universe Gbps are used instead of GBps. (1GBps = 8Gbps) (The links themselves are still about an order of magnitude apart, but the practical gap for collectives is much smaller, because an inter-node collective also does most of its work over the intra-node).
+- As inter-node hardware used to be about an order of magnitude slower than intra-node hardware in this universe Gbps are used instead of GBps. (1GBps = 8Gbps) (The links themselves are still about an order of magnitude apart, but the practical gap for collectives is much smaller, because an inter-node collective also does most of its work over the intra-node).
 
-- When it comes to inter-node networking hardware, there are the well established InfiniBand from NVIDIA and a few other players, various NVLink-based NVIDIA products and there are many new comers that mainly are coming from compute cloud providers who can’t compete on the slim margin renting out someone else’s hardware so they build their own (AWS EFA, GCP GPUDirect-TCPX), and there are also HPE and Cornelis Networks with recently updated products.
+- When it comes to inter-node networking hardware, there are the well established InfiniBand from NVIDIA and a few other players, various NVLink-based NVIDIA products and there are many newcomers that mainly are coming from compute cloud providers who can’t compete on the slim margin renting out someone else’s hardware so they build their own (AWS EFA, GCP GPUDirect-TCPX), and there are also HPE and Cornelis Networks with recently updated products.
 
 - Typically the more "hops" the message has to travel, the bigger the latency. 2 accelerators residing on the same node and connected directly to each other (e.g., NVLink) will have the least amount of latency. If their communication path traverses a PCIe switch the latency will be bigger. 2 accelerators residing on 2 different nodes sharing a single switch will have a bigger latency because there is a switch to traverse. The further they get away from each other, the more switches the message has to travel through, the bigger the latency.
 
@@ -517,7 +517,7 @@ These are frameworks allowing you to run SLURM on top of Kubernetes:
 
 - Open source system for automating deployment, scaling, and management of containerized applications.
 
-- In general IMHO kubernetes is the wrong environment for doing training work, with SLURM being a much more user-friendly orchestration. 
+- In general IMHO Kubernetes is the wrong environment for doing training work, with SLURM being a much more user-friendly orchestration. 
 
 <br>
 
@@ -547,7 +547,7 @@ These are frameworks allowing you to run SLURM on top of Kubernetes:
 ➡️ GAS: Gradient Accumulation Steps - how many forward/backward cycles to perform before one full iteration is complete
 ➡️ GBS: Global Batch Size - total batch size per iteration; may include gradient accumulation
 ➡️ PP: Pipeline Parallelism
-➡️ TFLOPS: Trillion FLOPs per second – FLOP
+➡️ TFLOPS: Trillion FLOPs per second (FLOP: Floating Point Operation)
 
 <br>
 
@@ -575,9 +575,9 @@ In the modern Machine Learning the various approaches to parallelism are used to
 
 - Data Parallelism (DP) - the same setup is replicated multiple times, and each being fed a slice of the data. The processing is done in parallel and all setups are synchronized at the end of each training step.
 
-- TensorParallelism (TP) - each tensor is split up into multiple chunks, so instead of having the whole tensor reside on a single GPU, each shard of the tensor resides on its designated GPU. During forward and backward processing the shards execute concurrently and exchange partial activations or gradients at layer-specific boundaries, often using all-reduce, all-gather, or reduce-scatter rather than synchronizing only at the end of the step. This is what one may call horizontal parallelism, as the splitting happens on horizontal level. 
+- TensorParallelism (TP) - each tensor is split up into multiple chunks, so instead of having the whole tensor reside on a single GPU, each shard of the tensor resides on its designated GPU. During forward and backward processing the shards execute concurrently and exchange partial activations or gradients at layer-specific boundaries, often using all-reduce, all-gather, or reduce-scatter rather than synchronizing only at the end of the step. This is what one may call horizontal parallelism, as the splitting happens on a horizontal level. 
 
-- PipelineParallelism (PP) - the model is split up vertically (layer-level) across multiple GPUs, so that only one or several layers of the model are places on a single GPU. Each GPU processes in parallel different stages of the pipeline and working on a small chunk of the batch.
+- PipelineParallelism (PP) - the model is split up vertically (layer-level) across multiple GPUs, so that only one or several layers of the model are placed on a single GPU. Each GPU processes in parallel different stages of the pipeline and works on a small chunk of the batch.
 
 - Zero Redundancy Optimizer (ZeRO) - Also performs sharding of the tensors somewhat similar to TP, except the whole tensor gets reconstructed in time for a forward or backward computation, therefore the model doesn’t need to be modified. It also supports various offloading techniques to compensate for limited GPU memory. Sharded DDP is another name for the foundational ZeRO concept as used by various other implementations of ZeRO.
 
@@ -615,7 +615,7 @@ In the modern Machine Learning the various approaches to parallelism are used to
 
 - Self-Attention, which is a key component of Transformers, has quadratic compute complexity with respect to sequence length for standard dense attention. Kernels that materialize the full sequence-by-sequence attention matrix also require quadratic temporary memory. Memory-efficient kernels such as `FlashAttention` avoid storing that matrix and keep attention memory linear in sequence length without removing the quadratic compute.
 
--  At sufficiently long sequence lengths, even a batch size of 1 may not fit on a single GPU, so sequence parallelism partitions work along the sequence dimension. This increases the supported sequence length, but does not make it unlimited: the practical limit still depends on aggregate accelerator memory, compute time, communication overhead, and kernel constraints.
+- At sufficiently long sequence lengths, even a batch size of 1 may not fit on a single GPU, so sequence parallelism partitions work along the sequence dimension. This increases the supported sequence length, but does not make it unlimited: the practical limit still depends on aggregate accelerator memory, compute time, communication overhead, and kernel constraints.
 
 - As this type of parallelism is orthogonal to the other parallelization types described in this document, it can be combined with any of them, leading to 4D, ZeRO-DP+SP and other combinations.
 
@@ -629,7 +629,7 @@ In the modern Machine Learning the various approaches to parallelism are used to
 
 - This adds another dimension for parallelization and can significantly speed things up for large batches that are likely to hit all of the experts. 
 
-- Instead of communicating model weights, in EP tokens are being communicated instead. EP leads to a more efficient compute as matrix multiplication then deal with bigger inputs.
+- Instead of communicating model weights, in EP tokens are being communicated instead. EP leads to a more efficient compute as matrix multiplication then deals with bigger inputs.
 
 <br>
 
@@ -693,7 +693,7 @@ A typical model trained in mixed precision with AdamW requires 18 bytes per mode
 
 <br>
 
-- 4 bytes * number of parameters for either `fp32` precision and in some frameworks with mixed half-precision training.
+- 4 bytes * number of parameters for either `fp32` precision or in some frameworks with mixed half-precision training.
 - 2 bytes * number of parameters for non-mixed half-precision and in some frameworks with mixed half-precision training.
 
 <br>
@@ -773,7 +773,7 @@ Where:
 
 <br>
 
-#### ­Memory-efficient optimizers
+#### Memory-efficient optimizers
 
 <br>
 
@@ -797,9 +797,9 @@ Where:
 
 <br>
 
-- Regardless of whether you own the ML training hardware or renting it by the hour, in this ever speeding up domain of ML, finishing the training in a timely matter is important. As such if while you were asleep one of the GPUs failed or the checkpoint storage run out of space which led to your training crashing, you’d have discovered upon waking that many training hours were lost.
+- Regardless of whether you own the ML training hardware or rent it by the hour, in this ever speeding up domain of ML, finishing the training in a timely manner is important. As such if while you were asleep one of the GPUs failed or the checkpoint storage ran out of space which led to your training crashing, you’d have discovered upon waking that many training hours were lost.
 
-- Due the prohibitively high cost of ML hardware, it’d be very difficult to provide redundancy fail-over solutions as it’s done in Web-services. Nevertheless making your training fault-tolerant is achievable with just a few simple recipes.
+- Due to the prohibitively high cost of ML hardware, it’d be very difficult to provide redundancy fail-over solutions as it’s done in Web-services. Nevertheless making your training fault-tolerant is achievable with just a few simple recipes.
 
 - Always plan to have more nodes than needed.
 
@@ -900,8 +900,8 @@ Integer formats used in quantization:
 
 - With NVIDIA A100 you can use MIG to emulate up to 7 instances of GPUs on just one real GPU, but for years you couldn’t use those instances for anything but standalone use - e.g. you couldn’t do DDP or any NCCL comms over those GPUs. 
 - NCCL 2.31 (2026) added experimental support for communicators that span MIG instances, so a single physical GPU can now stand in for a small multi-GPU node and you can run DDP, FSDP, ZeRO and any NCCL collective across its instances. 
-- Traffic between MIG instances never leaves the GPU - NCCL logs every channel as P2P/CUMEM with no socket or PCIe fallback anywhere in the run - so the limit is the memory bandwidth the instance owns, which is set by its memory slices and barely at all by its Sms.
-- Until NVIDIA overcomes the odd 7-instance per GPU limit, if you want to do a 3D parallelism, you need at least 8 GPUs or instances. So for a time being we have to use 2 GPUs to get to 8.
+- Traffic between MIG instances never leaves the GPU - NCCL logs every channel as P2P/CUMEM with no socket or PCIe fallback anywhere in the run - so the limit is the memory bandwidth the instance owns, which is set by its memory slices and barely at all by its SMs.
+- Until NVIDIA overcomes the odd 7-instance per GPU limit, if you want to do a 3D parallelism, you need at least 8 GPUs or instances. So for the time being we have to use 2 GPUs to get to 8.
 - Keep an emulated multi-GPU job inside a single physical GPU. Crossing to a second GPU costs a factor of 10 against 4 instances on one GPU (26.8 against 273.8GBps at 512MiB), and leaves you at 5% of what 8 real GPUs do. Though if you’re working with a tiny model and payload it probably doesn’t matter much for dev purposes.
 - Do keep in mind that this emulates the topology of a multi-GPU job and not its performance - each rank also gets only a fraction of the SMs and a fraction of the memory, so it’s a development and testing tool, not a way to measure throughput.
 
@@ -1047,7 +1047,7 @@ Examples:
 <br>
 
 - Processing the decoding stage one token at a time is extremely accelerator-inefficient. 
-- Batching multiple queries together improved the accelerator utilization and enables processing multiple requests at once.
+- Batching multiple queries together improves the accelerator utilization and enables processing multiple requests at once.
 - The maximum possible batch size depends on how much memory is left after loading the model weights and filling the KV-cache with intermediate states.
 
 <br>
@@ -1065,7 +1065,7 @@ Examples:
 
 <br>
 
-- Process where the generation engine removes completed results as soon as they are done and replacing them with new queries, without waiting for the whole batch to complete. 
+- Process where the generation engine removes completed results as soon as they are done and replaces them with new queries, without waiting for the whole batch to complete. 
 - So that a sequence in position 0 in the batch could be generating its 10th token, while a sequence in position 1 in the batch could be just starting its first token generation, and position 3 is producing its last token.
 - This improves the response time, since a sequence that already finished can be returned immediately and there is no need for a new prompt to wait for the next batch to become available. Of course, if all of the compute is fully busy, and there are no new openings in the batch, then some requests will have to wait before the compute will start processing those.
 
@@ -1075,7 +1075,7 @@ Examples:
 
 <br>
 
-- Paged Attention is very popular with inference servers as it allows for a very efficient accelerator memory utilization, by the virtue of approaching the accelerator memory like the OS memory using paging, which allowed dynamic memory allocation and prevents memory fragmentation.
+- Paged Attention is very popular with inference servers as it allows for a very efficient accelerator memory utilization, by the virtue of approaching the accelerator memory like the OS memory using paging, which allows dynamic memory allocation and prevents memory fragmentation.
 
 <br>
 
@@ -1085,11 +1085,9 @@ Examples:
 
 - The main decoding methods are:
 
-1️⃣ Greedy decoding: when the model always chooses the token with the highest probability. This is the fastest decoding method but it doesn’t always generate the best outcome, since it may choose a less ideal token path and miss out on a great
-future sequence of tokens. One of the main issues with this method is creation of loops, where the same sentence is repeated again and again.
+1️⃣ Greedy decoding: when the model always chooses the token with the highest probability. This is the fastest decoding method but it doesn’t always generate the best outcome, since it may choose a less ideal token path and miss out on a great future sequence of tokens. One of the main issues with this method is creation of loops, where the same sentence is repeated again and again.
 
-2️⃣ Beam search: overcomes the limitation of greedy decoding by generating multiple outputs at the same time, so instead of following the highest probability - with beam size of 3 it follows top 3 probabilities at each new token, then discards all but
-the 3 sub-paths out of 9 (3*3), that lead to the highest total probability of all tokens in the chain. Then at the end the path with the highest probability of all tokens is chosen. This method is slower than greedy decoding because it has to generate n times more tokens and it requires n times more memory.
+2️⃣ Beam search: overcomes the limitation of greedy decoding by generating multiple outputs at the same time, so instead of following the highest probability - with beam size of 3 it follows top 3 probabilities at each new token, then discards all but the 3 sub-paths out of 9 (3*3), that lead to the highest total probability of all tokens in the chain. Then at the end the path with the highest probability of all tokens is chosen. This method is slower than greedy decoding because it has to generate n times more tokens and it requires n times more memory.
 
 <br>
 
@@ -1174,7 +1172,7 @@ probs = softmax(scaled_logits)
 
 <br>
 
-- The time that passed since the user hit the Submit button (or Enter) and then (TTFT) and the moment they receive the first word.
+- The time that passed since the user hit the Submit button (or Enter) and the moment they receive the first word.
 - The length of TTFT is impacted by many elements, the key ones being the computation of the prefill stage (pre-processing the prompt) and whether the request got its processing immediately upon user request received or whether it had to wait in the queue.
 - It’s important to observe that TTFT w/o a load on a server can be very different from when a server is under a heavy load.
 - If normally the server sends the first token in 1 sec, if the server is already busy processing all the requests it can handle at once and there is a queue, the effective TTFT, other than for the first few requests, could easily be much, much longer. 
@@ -1186,7 +1184,7 @@ probs = softmax(scaled_logits)
 
 <br>
 
-- It measures how long does it take for a new token to be generated for a given user.
+- It measures how long it takes for a new token to be generated for a given user.
 - A relatively low Time Per Output Token (TPOT) is desired, but it doesn’t have to be too low. 
 - This time ideally should be close to the reading speed of the human who sent the request. So for example if you serve first graders the TPOT can be relatively high, but the more educated the person is the lower the TPOT should be to achieve a smooth reading experience.
 - The average tokens per word varies with the language, somewhat with the tokenizer, and most of all with the kind of text being generated. Here let’s consider an English tokenizer with about 1.5 tokens per word. Now we can convert words per minute (WPM) to tokens per minute (TPM).
@@ -1202,7 +1200,7 @@ probs = softmax(scaled_logits)
 <br>
 
 - This is how fast the system can pre-process the prompt - in tokens per second.
-- Assuming there is a negligible overhead of receiving and sending the request, in the absence of a queue where the incoming request gets immediately worked on TTFT is really the number of tokens in the prompt divided by the prefill tokens per seconds plus the time to generate the first token (which we can ignore as it’d be very fast).
+- Assuming there is a negligible overhead of receiving and sending the request, in the absence of a queue where the incoming request gets immediately worked on TTFT is really the number of tokens in the prompt divided by the prefill tokens per second plus the time to generate the first token (which we can ignore as it’d be very fast).
 - If there is a queue then prefill throughput isn’t enough, because then TTFT can be much longer as one has to add the time the request spent in the queue.
 
 <br>
@@ -1212,7 +1210,7 @@ probs = softmax(scaled_logits)
 <br>
 
 - This is how fast the system generates response tokens - in tokens per second.
-- This addresses, both the throughput and Time Per Output Token metrics.
+- This addresses both the throughput and Time Per Output Token metrics.
 - The response latency then is the number of tokens in the prompt divided by the prefill throughput plus the number of generated tokens divided by the decode throughput.
 
 <br>
@@ -1237,7 +1235,7 @@ probs = softmax(scaled_logits)
 5. Are the framework maintainers responsive to Issues and PRs?
 6. Will you be able to get your hands dirty and modify the framework to do what you need?
 7. Run some sort of load benchmarks for the desired workloads to know if the performance is adequate.
-8. Will you want to choose the best cost-effective accelerator down the road or are you OK being locked in into a specific vendor?
+8. Will you want to choose the best cost-effective accelerator down the road or are you OK being locked into a specific vendor?
 
 <br>
 
@@ -1293,7 +1291,7 @@ probs = softmax(scaled_logits)
 - **[vLLM](https://github.com/vllm-project/vllm)** (A high-throughput, memory-efficient inference and serving engine for LLMs)
 - **[SGLang](https://github.com/sgl-project/sglang)** (A high-performance serving framework for large language models and multimodal models)
 - **[llama.cpp](https://github.com/ggml-org/llama.cpp)** (LLM inference in C/C++)
-- **[NVDIA's Model Optimizer](https://github.com/NVIDIA/Model-Optimizer)** (Unified library of SOTA model optimization techniques like quantization, distillation, pruning, neural architecture search, speculative decoding, etc.)
+- **[NVIDIA's Model Optimizer](https://github.com/NVIDIA/Model-Optimizer)** (Unified library of SOTA model optimization techniques like quantization, distillation, pruning, neural architecture search, speculative decoding, etc.)
 - **[DeepInfer](https://github.com/deepseek-ai/DeepInfer)** (A high-performance, large-scale inference framework for DeepSeek models)
 - **[Transformers](https://github.com/huggingface/transformers)** (A framework for state-of-the-art machine learning models in text, vision, audio, and multimodal applications, supporting both inference and training)
 - **[oMLX](https://github.com/jundot/omlx)** (An LLM inference server with continuous batching and SSD caching for Apple Silicon)

@@ -190,7 +190,7 @@ def _pdf_chunk(data: bytes, page_texts: dict[int, str], first: int, last: int) -
 
 <br>
 
-- **Converse document names have rules.** A document block's `name` only allows letters, digits, single spaces, hyphens, parentheses and brackets, so `Q3 BOM (final)_v2.pdf` is rejected as is. I name blocks after the slice (`pages 1-8`) and put the real filename in the prompt.
+- **Converse document names have rules.** A document block's `name` only allows letters, digits, single spaces, hyphens, parentheses, and brackets, so `Q3 BOM (final)_v2.pdf` is rejected as is. I name blocks after the slice (`pages 1-8`) and put the real filename in the prompt.
 - **Text is indexed too.** Each page (or ~1 KB of prose, or 20 spreadsheet rows) also becomes a *passage* in a full-text index, so agents can still find context the extractor didn't turn into a record.
 - **Two text extractions, two jobs.** Plain text feeds passages and page grounding; layout-preserving text (`extraction_mode="layout"`, which keeps table columns apart) is what the model gets when a slice is too large to attach as a PDF.
 
@@ -374,7 +374,7 @@ def attribute_pages(parts: list[Part], page_texts: dict[int, str]) -> None:
 
 <br>
 
-### Throughput, throttling and retries
+### Throughput, throttling, and retries
 
 <br>
 
@@ -479,7 +479,7 @@ bedrock.create_model_invocation_job(
 
 <br>
 
-- Three tables, on top of `documents`, `parts` and `passages`:
+- Three tables, on top of `documents`, `parts`, and `passages`:
 
 ```sql
 CREATE TABLE entities (
@@ -879,7 +879,7 @@ def walk(entity_id: int, as_of: str | None = None, known_at: str | None = None,
 
 <br>
 
-- Two transports, same tools:
+- Two transports, same tools, and what the HTTP side needs:
 
 1️⃣ **stdio** for local MCP clients (desktop assistants, IDEs, agent frameworks), configured with the usual `mcpServers` entry pointing at `.venv/bin/adl-mcp`.
 2️⃣ **streamable HTTP** for remote agents.
@@ -971,7 +971,7 @@ def test_two_clocks(pipe, samples):
 2️⃣ **Queue**: an S3 event notification lands on **SQS**, with a **dead-letter queue** for poison files. Retries become free, and a broken PDF parks itself instead of blocking the line.
 3️⃣ **Workers**: an orchestrator (a sensor that drains the queue, or plain SQS consumers) parses and chunks. Partition work by load day or batch, **not per document**: per-document partitions do not survive millions of documents.
 4️⃣ **Bronze**: originals in S3, plus raw tables in **[Apache Iceberg](https://iceberg.apache.org/)** (for example on S3 Tables), each load recorded in a ledger. The `arrivals` table *is* that ledger.
-5️⃣ **Silver**: **[dbt](https://www.getdbt.com/)** types, conforms and joins, and this is where entity resolution against registries lives.
+5️⃣ **Silver**: **[dbt](https://www.getdbt.com/)** types, conforms, and joins, and this is where entity resolution against registries lives.
 6️⃣ **Enrich**: Bedrock writes one structured record per document (on demand for new files, batch for backfills).
 7️⃣ **Facts**: the link table, with exactly the schema above, as an Iceberg table. Iceberg's own snapshots give you a third, physical clock for free.
 8️⃣ **Gold**: marts copied into a serving store (Postgres for rows and the link table's current slice, OpenSearch for hybrid search).
@@ -1004,7 +1004,7 @@ A war story from building this shape: on Postgres, dbt replaces a model by renam
 <br>
 
 - The most underrated source of memory is the agent's own work.
-- If every agent run, its steps, its verdicts and what it is `waiting_on` are recorded in a **run ledger**, and that ledger flows into the lakehouse like any other source (hourly, through the data API, with identities hashed), memory gets new kinds of links for free:
+- If every agent run, its steps, its verdicts, and what it is `waiting_on` are recorded in a **run ledger**, and that ledger flows into the lakehouse like any other source (hourly, through the data API, with identities hashed), memory gets new kinds of links for free:
 
 - a run **is about** an entity (resolved to its opaque id, behind row-level access control);
 - a run **cited** a link, which leads to a document and a page;
@@ -1058,7 +1058,7 @@ A war story from building this shape: on Postgres, dbt replaces a model by renam
 | :--- | :--- | :--- | :--- | :--- |
 | **Postgres-native** | dbt writes link rows; a job embeds new chunks | pgvector, `tsvector`, the link table | GIN full-text, k-NN, recursive SQL | bitemporal columns, hand-built |
 | **AWS-native** | the pipeline pushes chunks and edges after each load | S3 Vectors, OpenSearch, Neptune Analytics | hybrid BM25 + k-NN; openCypher | hand-built on edges |
-| **Temporal KG engine** | each arrival sent as an episode; an LLM extracts | Graphiti on Neo4j, FalkorDB or Kuzu | semantic + keyword + graph walk | bi-temporal edges, built in |
+| **Temporal KG engine** | each arrival sent as an episode; an LLM extracts | Graphiti on Neo4j, FalkorDB, or Kuzu | semantic + keyword + graph walk | bi-temporal edges, built in |
 | **In-house (this PoC)** | arrival → extract → resolve → project | your tables on either of the first two | memory tools: find, walk, timeline, evidence | episodes + two-clock links |
 | **Managed retrieval** | a Bedrock Knowledge Base syncs an S3 prefix | Bedrock KB on S3 Vectors or OpenSearch | top-k retrieval, optional graph | none |
 

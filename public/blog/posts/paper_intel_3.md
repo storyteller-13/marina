@@ -42,7 +42,7 @@ As Anno Domini’s.
 
 <br>
 
-Today, we continue our informal discussion of the literature on recursive self-improvement and self-reference in the context of the work we are doing at **[NULLSTAR](https://www.nullstar.games/)** on self-improving harness engineering (more specifically, on the module **[PleiadesOS:TAYGETE](https://marina.nullstar.fun/blog/paper_intel_3.html)**). 
+Today, we continue our informal discussion of the literature on recursive self-improvement and self-reference in the context of the work we are doing at **[NULLSTAR](https://www.nullstar.games/)** on self-improving harness engineering (more specifically, on the module **[PleiadesOS:TAYGETE](https://marina.nullstar.fun/blog/idea_nullstar.html)**). 
 
 Across these fifteen 2026 papers, we build on what we explored in **[the last post](https://marina.nullstar.fun/blog/paper_intel_2.html)** and **[earlier this summer](https://marina.nullstar.fun/blog/paper_weng.html)**, while adding some modern (and very fresh) color to the topic.
 
@@ -98,7 +98,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - Component-level revision → mutation to callable procedures or designated modules while keeping surrounding orchestration outside the editable surface.
 
-- Repository-level search → context construction, orchestration loops, execution hooks, recovery, and termination to revision. Control over interactions among harness components, rather than the number of files edited. It extends mutation to the optimizer’s prompts, hooks, and tools.
+- Repository-level search → opens context construction, orchestration loops, execution hooks, recovery, and termination to revision. What defines it is control over interactions among harness components, rather than the number of files edited. It extends mutation to the optimizer’s prompts, hooks, and tools.
 
 <br>
 
@@ -213,7 +213,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 -  Deploying RSI in open-world settings still faces two critical challenges. First, open-world tasks are typically unseen during the harness design phase and novel at test time, leaving no ground-truth verifiers to reliably guide online harness edits. Second, the RSI process remains highly task-specific and fails to generalize to novel scenarios.
 
--  Harness2, a plug-and-play, recursive agent harnessing framework addresses these challenges through two connected levels of recursion: 1) Task-level recursion refines the current task’s harness using a contrastive Propose–Probe–Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion; 2) Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks.
+-  Harness2, a plug-and-play, recursive agent harnessing framework, addresses these challenges through two connected levels of recursion: 1) Task-level recursion refines the current task’s harness using a contrastive Propose–Probe–Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion; 2) Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks.
 
 <br>
 
@@ -247,7 +247,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - Source-level adaptation is a fundamentally more general medium: it is Turing-complete, a strict superset of every text-mutable scope, takes effect deterministically rather than through base-model compliance, and does not erode under long-context drift.
 
--  OpenClaw have matured from research demonstrations into real-world workers, deployed across Slack, Discord, web, and other channels to complete complex multi-step tasks for users. Yet once deployed, they remain largely static: they do not learn from how they are actually used, and the same failure modes recur across users until the next human-driven iteration ships a fix. 
+- Agents such as OpenClaw have matured from research demonstrations into real-world workers, deployed across Slack, Discord, web, and other channels to complete complex multi-step tasks for users. Yet once deployed, they remain largely static: they do not learn from how they are actually used, and the same failure modes recur across users until the next human-driven iteration ships a fix. 
 
 - A wave of self-evolving agents has emerged in response, letting agents evolve themselves after deployment. These systems leave one layer untouched. Their evolution scope is bounded to text-mutable artifacts—skill files, prompt configurations, memory schemas, and at most workflow graphs; the agent harness—routing, state management, dispatch, hooks, mediator, session lifecycle — is never modified by the agent itself. 
 
@@ -398,6 +398,7 @@ The evolved programs are retained as source code rather than summarized only by 
 - HarnessX is a foundry for composable, adaptive, and evolvable agent harnesses. HarnessX assembles typed harness primitives via a substitution algebra, adapts them through AEGIS, a trace-driven multi-agent evolution engine grounded in an operational mirror between symbolic adaptation and reinforcement learning, and closes the harness–model loop by turning trajectories into both harness updates and model training signal.
 
 - It begins with a modular foundation: harness primitives spanning context, tools, skills, control, and memory are described via typed interfaces and composed via a substitution algebra. This separates concerns that existing systems typically conflate. On top of this substrate, we introduce AEGIS, an observability-driven and auditable harness adaptation engine. Framing harness adaptation not as ad-hoc editing but as a learning problem over symbolic artifacts (prompts, tools, memory, and control policies) reveals that standard RL pathologies (reward hacking, catastrophic forgetting, under-exploration) become concrete design risks. To address these risks, AEGIS combines full trace observability with a four-stage pipeline (`Digester`, `Planner`, `Evolver`, and `Critic`) that compresses traces, plans adaptations, generates candidates, and assesses changes. Finally, we close the loop between harness adaptation and model training via harness-model co-evolution. Traces produced during harness adaptation serve as reinforcement-learning signal for model training, so that model improvements feed back into subsequent harness evolution.
+
 <br>
 
 ![](/blog/assets/m-i-3-22.webp)
@@ -549,7 +550,7 @@ Each trajectory alternates between harness mediation and model action. The harne
 
 <br>
 
-- ✨ By providing a structured framework for understanding and designing self-evolving agents, this survey establishes a roadmap for advancing more adaptive, capable, robust, and versatile agentic systems in both research and real-world deployments, and ultimately sheds light on the realization of *Artificial Super Intelligence* (ASI) where agents evolve autonomously and perform beyond human-level intelligence across a wide array of tasks.✨
+- ✨ By providing a structured framework for understanding and designing self-evolving agents, this survey establishes a roadmap for advancing more adaptive, capable, robust, and versatile agentic systems in both research and real-world deployments, and ultimately sheds light on the realization of *Artificial Super Intelligence* (ASI) where agents evolve autonomously and perform beyond human-level intelligence across a wide array of tasks. ✨
 
 - Analyze the mechanisms contributing to the self-evolving paradigm ranging from proto-evolution (e.g., iterative bootstrapping or feedback-driven prompting) to strong self-evolution (fully autonomous diagnosis and reconfiguration), allowing us to provide a comprehensive view of how diverse methods contribute to the "What, When, and How" of the paradigm’s progression toward full autonomy.
 
@@ -587,7 +588,7 @@ We conclude today's discussion with a few notable, related GitHub projects that 
 - **[DeepInfer: the high-performance inference framework that powers DeepSeek's large-scale production services](https://github.com/deepseek-ai/DeepInfer)** (also, check **[DeepSeek Harness (dsh): agent harness developed by DeepSeek AI and built on an everything-is-a-plugin architecture](https://github.com/deepseek-ai/deepseek-harness)**)
 - **[microsandbox: runs untrusted workloads inside fast, local microVMs: AI agents, user code, plugins, CI jobs, dev environments, scrapers, and automation](https://github.com/superradcompany/microsandbox)** (built on **[harbor: framework for evaluating and improving agents](https://github.com/harbor-framework/harbor)**)
 - **[Hybrid Reasoning Agents: LLM Agents that Think in latent space, Act through text](https://github.com/togethercomputer/HybridAgent)**
-- **[runbench: benchmark long horizon problem solving in an MMO](https://github.com/MaxBittker/runebench)**
+- **[runebench: benchmark long horizon problem solving in an MMO](https://github.com/MaxBittker/runebench)**
 - **[uji: a small lightweight composable coding harness in Lua](https://github.com/uji-labs/uji)**
 
 <br>

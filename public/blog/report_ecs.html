@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -214,7 +213,7 @@
 <p>More specifically, ECS separates three things that <strong><a target="_blank" rel="noopener noreferrer" href="https://en.wikipedia.org/wiki/Object-oriented_programming">object-oriented programming</a></strong> often bundles together:</p>
 <ol class="emoji-list">
 <li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text">Entity: identity (a unique identifier for something in the world; the behavior of an entity can be changed at runtime; it can contain zero or more components)</span></li>
-<li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text">Component: data without logic (a small piece of state attached to an entity; such as position, velocity, inventory, etc.; implementations typically use structs, classes, or associative arrays)</span></li>
+<li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text">Component: data without logic (a small piece of state attached to an entity, such as position, velocity, inventory, etc.; implementations typically use structs, classes, or associative arrays)</span></li>
 <li><span class="emoji-list-num">3️⃣</span><span class="emoji-list-text">System: logic for behavior (code that processes entities with the relevant components)</span></li>
 </ol>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -275,7 +274,7 @@ fn entropy_system(query: Query&lt;(Entity, &amp;Entropy)&gt;) {
 }
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p>Entities, components, and resources are stored in a <code>World</code>, which are like <code>std::collections</code>’s <code>HashSet</code> and <code>Vec</code>, and they expose operations to insert, read, write, and remove the data they store:</p>
+<p>Entities, components, and resources are stored in a <code>World</code>, which is like <code>std::collections</code>’s <code>HashSet</code> and <code>Vec</code>, and they expose operations to insert, read, write, and remove the data they store:</p>
 <pre><code>
 fn main() {
     let mut world = World::new();
@@ -305,7 +304,7 @@ let npc = world
         .id();
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p>Schedules run a set of systems according to some execution strategy (built in &quot;parallel executor&quot;, running as many of them in parallel as possible):</p>
+<p>Schedules run a set of systems according to some execution strategy (built-in &quot;parallel executor&quot;, running as many of them in parallel as possible):</p>
 <pre><code>
 // A Schedule executes systems against the World.
 let mut schedule = Schedule::default();

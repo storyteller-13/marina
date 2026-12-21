@@ -115,7 +115,7 @@ As always, below are a few highlights (for personal inventory), with a moderate 
 
 <br>
 
-* If u and v are integers chosen at random, the probability that `gcd(u, v) = 1` is `6 / π2 ≈.60793`.
+* If u and v are integers chosen at random, the probability that `gcd(u, v) = 1` is `6 / π^2 ≈ .60793`.
 
 * The execution time of Euclid’s algorithm depends on `T`, the number of times the division step `A2` is performed. The quantity `T` is also an important factor in the running time of other algorithms, such as the evaluation of functions satisfying a reciprocity formula. 
 
@@ -200,15 +200,15 @@ ii) x^{(n − 1)/p} mod ≠ 1 for all primes p that divide n − 1
 
 <br>
 
-* 👾 A completely rigorous and deterministic way to test for primality in polynomial time was finally discovered in 2002 by Manindra Agrawal, Neeraj Kayal, and Nitin Saxena → Let `r` be an integer such that `n⊥r` and the order of `n mod r` exceeds `(lgn)^2`. Then `n` is prime if and only if the polynomial congruence `(z + a)^n ≡ z^n + a` (modulo `z^r − 1`  and `n`) holds for `0 ≤ z ≤√r lg n`. 
+* 👾 A completely rigorous and deterministic way to test for primality in polynomial time was finally discovered in 2002 by Manindra Agrawal, Neeraj Kayal, and Nitin Saxena → Let `r` be an integer such that `n⊥r` and the order of `n mod r` exceeds `(lgn)^2`. Then `n` is prime if and only if the polynomial congruence `(z + a)^n ≡ z^n + a` (modulo `z^r − 1`  and `n`) holds for `0 ≤ a ≤ √r lg n`. 
 
-* Marin Mersenne’s Cogitata Physico-Mathematica (Mersenne numbers) → A number of the form `2^{n − 1}` cannot be prime unless `n` is prime, since `2^{uv} − 1` is divisible by `2^u − 1` → the numbers `2^{p − 1}` are prime for `p = 2, 3, 5, 7, 13, 17, 19, 31, 67, 127, 257`, and for no other `p` less than `257`. 
+* Marin Mersenne’s Cogitata Physico-Mathematica (Mersenne numbers) → A number of the form `2^n − 1` cannot be prime unless `n` is prime, since `2^{uv} − 1` is divisible by `2^u − 1` → the numbers `2^p − 1` are prime for `p = 2, 3, 5, 7, 13, 17, 19, 31, 67, 127, 257`, and for no other `p` less than `257`. 
 
 <br>
 
 ---
 
-### Polymomials
+### Polynomials
 
 <br>
 
@@ -240,7 +240,7 @@ ii) x^{(n − 1)/p} mod ≠ 1 for all primes p that divide n − 1
 
 <br>
 
-> 👾 *”The asymptotically best algorithms frequently turn out to be worst on all problems for which they are used.”* — Cantor and Zassenhaus (1981)
+> 👾 *“The asymptotically best algorithms frequently turn out to be worst on all problems for which they are used.”* — Cantor and Zassenhaus (1981)
 
 <br>
 

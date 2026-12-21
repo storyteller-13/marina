@@ -42,7 +42,7 @@ Within NP (non-deterministic polynomial time), he discusses three broad groups o
 2. Problems already known to be in P.
 3. NP-intermediate problems, such as integer factorization.
 
-This third class has become especially important in the era of quantum computing. Thanks to Shor's algorithm, we know that integer factorization can be solved efficiently on a sufficiently powerful quantum computer, which would break RSA encryption. However, because factoring is only a set of the NP class, this does not imply that quantum computers make P = NP.
+This third class has become especially important in the era of quantum computing. Thanks to Shor's algorithm, we know that integer factorization can be solved efficiently on a sufficiently powerful quantum computer, which would break RSA encryption. However, because factoring is only a problem in the NP class, this does not imply that quantum computers make P = NP.
 
 Instead, quantum computing poses a challenge to the original Church–Turing thesis. If factoring can indeed be solved efficiently on a quantum computer but not on a classical computer, then it would no longer be true that every efficiently realizable computation can be simulated efficiently by a classical Turing machine. This realization motivated the quantum version of the Extended Church–Turing thesis.
 

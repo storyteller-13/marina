@@ -9,7 +9,7 @@ A week ago, one of Anthropic's research groups published a paper titled [Verbali
 The paper is super, uber dense, and I will definitely return to it later (especially to take a closer look at the mathematics in the appendix). On top of that, its references introduced me to a dozen new papers on consciousness and interpretability, all of which have now made their way onto my reading list. For now, though, I wanted to write down my initial notes, which are presented below (and, conveniently, polished by — who else? — Claude, of course).
 
 :::ps
-A note to the curious anons. Besides being very familiar with Jacobians from Physics, most of the concepts in this paper were completely new to me (unfortunately, I don't know much about neuroscience). I had to stop and think about almost every sentence. You know that feeling when you encounter a concept for the first time, and it seems much harder than every subsequent reading? That's simply the nature of learning intricate subjects. You have to force yourself through that first difficult pass, and then each subsequent pass becomes progressively easier — and much more enjoyable.
+A note to the curious anons. Although I'm very familiar with Jacobians from Physics, most of the concepts in this paper were completely new to me (unfortunately, I don't know much about neuroscience). I had to stop and think about almost every sentence. You know that feeling when you encounter a concept for the first time, and it seems much harder than every subsequent reading? That's simply the nature of learning intricate subjects. You have to force yourself through that first difficult pass, and then each subsequent pass becomes progressively easier — and much more enjoyable.
 :::
 
 <br>
@@ -45,7 +45,7 @@ Language models maintain a privileged, limited set of internal representations �
 
 ---
 
-## 🧉  What Would a Workspace in an LLM Look Like?
+## 🧉 What Would a Workspace in an LLM Look Like?
 
 <br>
 
@@ -68,7 +68,7 @@ The researchers found workspace-like representations by first searching for verb
 <br>
 
 - **Residual stream basics**: at each token position, a transformer maintains a residual stream vector, progressively updated across layers — starting near "just the token identity" and ending as a directly readable next-token prediction (via the unembedding matrix).
-- **J-lens**: for each vocabulary token, computes a vector encoding the model's general disposition to verbalize that token — the  averaged linearized effect of an activation on token-production likelihood across many contexts (as opposed to a single-prompt Jacobian, which conflates general disposition with the concept's specific use in that context).
+- **J-lens**: for each vocabulary token, computes a vector encoding the model's general disposition to verbalize that token — the averaged linearized effect of an activation on token-production likelihood across many contexts (as opposed to a single-prompt Jacobian, which conflates general disposition with the concept's specific use in that context).
 - Considered a principled refinement of the logit lens, correcting for representational drift across layers.
 - Related to Hernandez et al.'s use of Jacobians for per-relation subject → object maps (e.g., "plays instrument"), but here applied to the general activation → output map rather than a single relation.
 - **J-space**: the set of points expressible as a sparse, nonnegative combination of J-lens vectors, with a sparsity parameter k (empirically ≤25 — the number of J-lens vectors meaningfully active at once). Geometrically a union of k-dimensional cones. Any activation can be decomposed into a J-space component (nearest point in J-space) and a non-J-space remainder.

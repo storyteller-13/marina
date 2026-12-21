@@ -48,69 +48,22 @@ img {
 .font-orbitron {
     font-family: 'Orbitron', monospace;
 }
-
-.text-0_7 { font-size: 0.7rem; }
-.text-0_8 { font-size: 0.8rem; }
-.text-0_9 { font-size: 0.9rem; }
 .text-1 { font-size: 1rem; }
-.text-1_1 { font-size: 1.1rem; }
-.text-1_2 { font-size: 1.2rem; }
-.text-1_5 { font-size: 1.5rem; }
 .text-1_6 { font-size: 1.6rem; }
-.text-2_5 { font-size: 2.5rem; }
-
-.nice-ff {
-    font-family: 'Orbitron', monospace !important;
-}
 
 .highlight-text {
     color: HotPink;
 }
 
-.hotpink-text {
-    color: HotPink;
-}
-
 /* Journey page footnote (bottom of content box) */
-p.journey-footnote {
-    font-size: 0.5rem !important;
-    font-weight: bold;
-    padding-bottom: 1.5rem;
-}
 
 /* Journey page hero title – ensure Orbitron applies */
-.journey-title {
-    font-family: 'Orbitron', monospace !important;
-    font-size: 1.6rem !important;
-}
 
 .success-text {
     color: rgb(18, 246, 87);
 }
 
 /* AI Scientist – animated gradient + glow */
-.ai-scientist-effect {
-    font-weight: 700;
-    background: linear-gradient(
-        90deg,
-        rgb(18, 246, 87),
-        #00d4ff,
-        HotPink,
-        rgb(18, 246, 87)
-    );
-    background-size: 300% 100%;
-    -webkit-background-clip: text;
-    background-clip: text;
-    color: transparent;
-    animation: ai-scientist-gradient 4s ease-in-out infinite;
-    text-shadow: 0 0 20px rgba(18, 246, 87, 0.4);
-    filter: drop-shadow(0 0 8px rgba(18, 246, 87, 0.5));
-}
-@keyframes ai-scientist-gradient {
-    0%, 100% { background-position: 0% 50%; }
-    50% { background-position: 100% 50%; }
-}
-
 /* Layout and positioning */
 .header-sticky {
     z-index: 3;
@@ -135,6 +88,20 @@ p.journey-footnote {
     z-index: 1;
 }
 
+/* The toggle is a native <button>: drop the browser's button look */
+button.profile-color-modes-toggle {
+    padding: 0;
+    border: 0;
+    background: none;
+    font: inherit;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+
+.profile-color-modes-toggle > span {
+    display: block;
+}
+
 .profile-color-modes-toggle:focus-visible {
     outline: 2px solid #0969da;
     outline-offset: 3px;
@@ -151,23 +118,6 @@ p.journey-footnote {
         display: flex !important;
         align-items: center;
     }
-
-    .lang-slot--mobile {
-        position: relative;
-        margin-left: auto;
-        margin-right: 0.55rem;
-        width: 42px;
-        height: 24px;
-    }
-}
-
-.lang-slot--404 {
-    position: fixed;
-    top: 1.25rem;
-    right: 1.25rem;
-    z-index: 5;
-    width: 42px;
-    height: 24px;
 }
 
 .sidebar-margin-right {
@@ -200,17 +150,8 @@ p.journey-footnote {
     position: sticky;
 }
 
-.news-title-center {
-    text-align: center;
-    display: block;
-}
-
 /* Box sidebar titles (e.g. Connect Professionally) + dev notes Draft Backlog – same pink as Current Motivation */
-.Box-header .highlight-text.news-title-center,
-.blog-draft-backlogs-heading .blog-draft-backlogs-title-text {
-    color: HotPink;
-}
-[data-color-mode=dark] .Box-header .highlight-text.news-title-center,
+
 [data-color-mode=dark] .blog-draft-backlogs-heading .blog-draft-backlogs-title-text {
     color: #ff9ecd;
 }
@@ -710,20 +651,6 @@ p.journey-footnote {
 }
 
 /* The awake dog wags its tail */
-.dog-tail {
-    transform-box: fill-box;
-    transform-origin: 0% 100%;
-    animation: dog-tail-wag 0.9s ease-in-out 4s infinite alternate;
-}
-
-@keyframes dog-tail-wag {
-    from { transform: rotate(-8deg); }
-    to { transform: rotate(10deg); }
-}
-
-@media (prefers-reduced-motion: reduce) {
-    .dog-tail { animation: none; }
-}
 
 /* Theme toggle in the phone nav bar */
 .profile-color-modes-toggle.mobile-theme-toggle {
@@ -983,53 +910,6 @@ body.error-404 {
     line-height: 1.55;
     margin-top: -0.4rem;
     margin-bottom: 1.8rem;
-}
-
-.blog-grid {
-    display: grid;
-    grid-template-columns: minmax(220px, 280px) minmax(0, 1fr);
-    gap: 1.5rem;
-}
-
-.blog-list {
-    display: flex;
-    flex-direction: column;
-    gap: 0.65rem;
-}
-
-.blog-post-link {
-    text-align: left;
-    border: 1px solid var(--color-border-default);
-    background: transparent;
-    border-radius: 10px;
-    padding: 0.7rem 0.85rem;
-    cursor: pointer;
-    transition: border-color 0.2s ease, transform 0.2s ease, background 0.2s ease;
-}
-
-.blog-post-link:hover,
-.blog-post-link.is-active {
-    border-color: #e85a4f;
-    background: rgba(232, 90, 79, 0.08);
-    transform: translateY(-1px);
-}
-
-.blog-post-link-title {
-    display: block;
-    font-weight: 600;
-    color: var(--color-fg-default);
-}
-
-.blog-post-link-date {
-    display: block;
-    margin-top: 0.2rem;
-    color: var(--color-fg-muted);
-    font-size: 0.82rem;
-}
-
-.blog-post-title {
-    margin-bottom: 0.15rem;
-    font-family: 'Orbitron', monospace;
 }
 
 /* Date and subtitle take the orange and green of the dog by the theme switch (github.min.css
@@ -1579,6 +1459,7 @@ body.error-404 {
 }
 
 .blog-draft-backlogs-heading .blog-draft-backlogs-title-text {
+    color: HotPink;
     display: inline-block;
     font-size: 1.5rem;
     line-height: 1.25;
@@ -1682,10 +1563,9 @@ body.error-404 {
     }
 }
 
-.blog-year-empty {
-    color: var(--color-fg-muted, #656d76);
-    font-size: 0.88rem;
-    margin: 0 0 3rem;
+/* A year with no posts yet (e.g. next year's section, added ahead of time) stays hidden */
+.blog-year-heading:has(+ .blog-year-posts:empty) {
+    display: none;
 }
 
 .blog-year-posts:has(.blog-line) {
@@ -1768,15 +1648,20 @@ body.error-404 {
     text-shadow: none;
 }
 
-@media (max-width: 900px) {
-    .blog-grid {
-        grid-template-columns: 1fr;
-    }
-}
-
 /* Clear the fixed bottom ticker (Q&A) at every width */
 html:has(.neon-slider-container) .application-main {
     padding-bottom: 48px;
+}
+
+/* Short screens (phones in landscape): the fixed ticker would eat too much of the view */
+@media (max-height: 500px) {
+    .neon-slider-container {
+        display: none;
+    }
+
+    html:has(.neon-slider-container) .application-main {
+        padding-bottom: 0;
+    }
 }
 
 /* Blog & notes — mobile readability */

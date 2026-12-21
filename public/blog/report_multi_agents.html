@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -197,7 +196,7 @@
 									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><p><img src="/blog/assets/ruscha.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="today-we-ll-look-through-my-swe-setup-here-in-san-francisco-with-many-agents-at-once-the-patterns-the-tools-what-breaks-and-what-a-sane-setup-looks-like-at-the-end-of-2026-then-we-ll-look-at-rex-the-new-terminal-and-multiplexer-from-superlogical-which-is-the-most-interesting-multiplayer-piece-i-ve-seen-this-year-i-m-also-a-big-fan-of-herdr-and-i-wrote-about-my-setup-here"><em>Today, we&#39;ll look through my SWE setup here in San Francisco, with <strong>many agents at once</strong>: the patterns, the tools, what breaks, and what a sane setup looks like at the end of 2026. Then we&#39;ll look at <strong><a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex">Rex</a></strong>, the new terminal and multiplexer from Superlogical, which is the most interesting multiplayer piece I&#39;ve seen this year (I&#39;m also a big fan of Herdr and I wrote about my setup <a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_herding.html">here</a>).</em></h4>
-<h4 id="a-year-ago-using-ai-to-code-meant-one-chat-one-agent-one-diff-today-it-s-three-five-ten-terminals-or-cards-each-with-an-agent-working-on-its-own-branch-and-a-human-in-the-middle-reading-diffs-answering-questions-and-merging-the-interesting-engineering-problem-moved-it-s-no-longer-can-the-model-write-this-function-it-s-how-do-i-run-a-small-team-of-agents-without-losing-my-mind-my-context-or-my-main-branch"><em>A year ago, &quot;using AI to code&quot; meant one chat, one agent, one diff. Today, it&#39;s three, five, ten terminals or cards, each with an agent working on its own branch, and a human in the middle reading diffs, answering questions and merging. The interesting engineering problem moved: it&#39;s no longer <strong>&quot;can the model write this function?&quot;</strong>, it&#39;s <strong>&quot;how do I run a small team of agents without losing my mind, my context, or my main branch?&quot;</strong></em></h4>
+<h4 id="a-year-ago-using-ai-to-code-meant-one-chat-one-agent-one-diff-today-it-s-three-five-ten-terminals-or-cards-each-with-an-agent-working-on-its-own-branch-and-a-human-in-the-middle-reading-diffs-answering-questions-and-merging-the-interesting-engineering-problem-moved-it-s-no-longer-can-the-model-write-this-function-it-s-how-do-i-run-a-small-team-of-agents-without-losing-my-mind-my-context-or-my-main-branch"><em>A year ago, &quot;using AI to code&quot; meant one chat, one agent, one diff. Today, it&#39;s three, five, ten terminals or cards, each with an agent working on its own branch, and a human in the middle reading diffs, answering questions, and merging. The interesting engineering problem moved: it&#39;s no longer <strong>&quot;can the model write this function?&quot;</strong>, it&#39;s <strong>&quot;how do I run a small team of agents without losing my mind, my context, or my main branch?&quot;</strong></em></h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>The stack we&#39;ll be riding through:</p>
 <ol class="emoji-list">
@@ -259,7 +258,7 @@
 </tr>
 <tr>
 <td><strong>Session layer</strong></td>
-<td>keep terminals alive, scriptable and observable</td>
+<td>keep terminals alive, scriptable, and observable</td>
 <td><a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex">Rex</a> (sessions, <a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/build/program-status">program status</a>, resume rules), <a target="_blank" rel="noopener noreferrer" href="https://github.com/tmux/tmux">tmux</a> before it</td>
 </tr>
 <tr>
@@ -509,7 +508,7 @@ scripts/verify.sh       one command: is the repo healthy?
 <li>The usual format is Michael Nygard&#39;s (2011): Title, Status, Context, Decision, and Consequences.</li>
 <li>Status goes from proposed to accepted, and later to superseded or deprecated.</li>
 <li>Old ADRs are never edited: a newer one replaces them, so the history of <em>why</em> stays intact.</li>
-<li>An agent can draft one (context, options, and tradeoffs), but a human makes and accepts the decision.</li>
+<li>An agent can draft one (context, options, and trade-offs), but a human makes and accepts the decision.</li>
 <li>Agents can write the documents, but the decisions belong to people.</li>
 </ul>
 </aside>
@@ -575,7 +574,7 @@ commit ──► tree (root)
 <li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text"><strong>Program status.</strong> Programs report whether they&#39;re <code>working</code>, <code>blocked</code> (waiting on you, with a kind like <code>permission</code> or <code>question</code>), <code>done</code>, or <code>error</code>. Rex shows it on tabs and in the session picker, sorting sessions into <em>working</em>, <em>waiting on you</em>, and <em>done</em>, and flags blocked agents. That&#39;s the attention problem, solved at the terminal layer. The <a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/build/program-status">Program Status Protocol</a> is just an escape sequence (<code>OSC 7501 ; state=blocked:kind=permission:... ST</code>), so any tool can speak it.</span></li>
 </ol>
 <ol class="emoji-list">
-<li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text"><strong>Automatic restarts.</strong> Programs tell Rex the command that resumes them, and after a server update, crash or reboot, Rex brings them back. Which commands it&#39;s <em>allowed</em> to run is up to your <strong>resume rules</strong>, with built-in rules for Claude Code, Codex, Copilot, Crush, Gemini, OpenCode, and Pi. (This is a security boundary, and the docs treat it like one.)</span></li>
+<li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text"><strong>Automatic restarts.</strong> Programs tell Rex the command that resumes them, and after a server update, crash, or reboot, Rex brings them back. Which commands it&#39;s <em>allowed</em> to run is up to your <strong>resume rules</strong>, with built-in rules for Claude Code, Codex, Copilot, Crush, Gemini, OpenCode, and Pi. (This is a security boundary, and the docs treat it like one.)</span></li>
 </ol>
 <ol class="emoji-list">
 <li><span class="emoji-list-num">3️⃣</span><span class="emoji-list-text"><strong>Agents can drive the terminal.</strong> <code>rex skill setup</code> installs a skill into Claude Code, Codex, OpenCode, and Pi (plus a session-start hook for Claude Code and Codex), so an agent knows it&#39;s in Rex, which session and terminal it&#39;s in (<code>REX_BLOCK</code>), and how to open tabs, split panes, type into another terminal, and read its screen (<a target="_blank" rel="noopener noreferrer" href="https://www.superlogical.com/rex/docs/automate/agent-skill">docs</a>). &quot;Run the tests beside you and fix whatever fails&quot; becomes a thing you can just say.</span></li>
@@ -1059,7 +1058,7 @@ rex -S ssh://me@spaceship ls
 <li><strong>Start with two agents, not ten.</strong> Every practitioner I trust says the same: learn the rhythm with two or three, then grow. The ceiling is your review bandwidth, not the tool.</li>
 <li><strong>One task, one branch, one worktree, one label.</strong> Never let two agents share a working directory. Name everything, because names are how you (and other agents) address work.</li>
 <li><strong>Make &quot;done&quot; mean &quot;tested&quot;.</strong> The agent should run the tests itself, in a pane you can read (<code>rex wait tests</code>), before it tells you it&#39;s finished. Reviewer agents are cheap; use them before you spend your own attention.</li>
-<li><strong>Invest in visibility.</strong> A dashboard that tells you which agent is blocked on a permission prompt saves more time than a smarter agent. Program status, notifications and a session picker sorted by &quot;waiting on you&quot; are underrated.</li>
+<li><strong>Invest in visibility.</strong> A dashboard that tells you which agent is blocked on a permission prompt saves more time than a smarter agent. Program status, notifications, and a session picker sorted by &quot;waiting on you&quot; are underrated.</li>
 <li><strong>Treat resume as a security boundary.</strong> Anything that restarts commands on your behalf is one. Keep resume rules narrow, and never auto-resume with permission checks disabled.</li>
 <li><strong>Tickets are a great orchestrator.</strong> If your team already lives in Linear, the Symphony pattern (ticket state as the state machine) gets you most of the way with very little new machinery.</li>
 <li><strong>Watch the bill.</strong> Ten agents means ten agents&#39; worth of tokens. Subagents for reading and summarizing, full sessions only for writing.</li>
@@ -1073,7 +1072,7 @@ rex -S ssh://me@spaceship ls
 <li>Where should merge conflicts between agents get resolved: by a refinery agent, by the orchestrator re-planning, or by a human?</li>
 <li>How should resume and permission rules be shared across a team, when the same agent runs on laptops, build boxes, and cloud sandboxes?</li>
 <li>When the session layer (Rex), the desk (Conductor, the Codex app, Grok Build), and the orchestrator (Symphony, Missions) all start doing each other&#39;s jobs, which one becomes the place we actually live?</li>
-<li>Today the terminal has to learn the state from the harness, or the harness has to speak the terminal&#39;s protocol natively.</li>
+<li>Should the terminal keep learning the state from the harness, or should the harness speak the terminal&#39;s protocol natively?</li>
 <li>How should an agent tell the world it&#39;s blocked? Today there are three channels, and none of them covers everything:</li>
 </ul>
 <ol class="emoji-list emoji-list--nested">

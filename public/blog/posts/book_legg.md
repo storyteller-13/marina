@@ -26,11 +26,11 @@ Spend time to come, when once our days are done.
 :::
 <br>
 
-#### Happy friday, my dear anon friend. 
+#### Happy Friday, my dear anon friend. 
 
 #### We’re back for another weekend’s collective research into human and machine superintelligence. Today, we’ll explore [the thesis of one of DeepMind’s co-founders](https://www.vetta.org/documents/Machine_Super_Intelligence.pdf), which concerns the “optimal behavior of agents in unknown computable environments,” also known as universal artificial intelligence. Very well written. 
 
-#### It was a [delightful](https://www.youtube.com/watch?v=uLu1cTKBspI) journey through the nature and measurement of intelligence, the concept and measure of universal artificial intelligence, the optimality of AIXI, the limits of computational agents, and the fundamental temporal difference learning. At another time, we might review [Legg's full publication list as well](https://www.vetta.org/publications/).
+#### It was a [delightful](https://www.youtube.com/watch?v=uLu1cTKBspI) journey through the nature and measurement of intelligence, the concept and measure of universal artificial intelligence, the optimality of AIXI, the limits of computational agents, and temporal difference learning without a learning rate. At another time, we might review [Legg's full publication list as well](https://www.vetta.org/publications/).
 
 <br>
 
@@ -64,7 +64,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 - A central question in the study of intelligence concerns whether intelligence should be viewed as one ability, or many. On one side of the debate are the theories that view intelligence as consisting of many different components and that identifying these components is important to understanding intelligence. Different theories propose different ways to do this. One of the first was Thurstone’s “multiple-factors” theory which considers seven “primary mental abilities”: verbal comprehension, word fluency, number facility, spatial visualisation, associative memory, perceptual speed and reasoning (Thurstone, 1938). Another approach is Sternberg’s “Triarchic Mind” which breaks intelligence down into analytical intelligence, creative intelligence, and practical intelligence (Sternberg, 1985), however this model is now considered outdated, even by Sternberg himself.
 
 
--  A recently popular approach is Gardner’s “multiple intelligences” where he argues that the components of human intelligence are sufficiently separate that they are actually different “intelligences”(Gardner, 1993). Based on the structure of the human brain he identifies these intelligences to be linguistic, musical, logical-mathematical, spatial, bodily kinaesthetic, intra-personal and inter-personal intelligence. Although Gardner’s theory of multiple intelligences has certainly captured the imagination of the public, it remains to be seen to what degree it will have a lasting impact in professional circles.
+-  A recently popular approach is Gardner’s “multiple intelligences” where he argues that the components of human intelligence are sufficiently separate that they are actually different “intelligences” (Gardner, 1993). Based on the structure of the human brain he identifies these intelligences to be linguistic, musical, logical-mathematical, spatial, bodily kinaesthetic, intra-personal and inter-personal intelligence. Although Gardner’s theory of multiple intelligences has certainly captured the imagination of the public, it remains to be seen to what degree it will have a lasting impact in professional circles.
 
 - At the other end of the spectrum is the work of Spearman and those that have followed in his approach. Here intelligence is seen as a very general mental ability that underlies and contributes to all other mental abilities. As evidence they point to the fact that an individual’s performance levels in reasoning, association, linguistic, spatial thinking, pattern identification etc. are positively correlated. Spearman called this positive statistical correlation between different mental abilities the “g-factor”, where g stands for “general intelligence” (Spearman, 1927). 
 
@@ -108,7 +108,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 <br>
 
-- Inductive inference is the process by which one observes the world and then infers the causes behind what has been observed. This is a key process by which we try to understand the universe and so naturally examples of it abound. Indeed much of science can be viewed as a process.
+- Inductive inference is the process by which one observes the world and then infers the causes behind what has been observed. This is a key process by which we try to understand the universe and so naturally examples of it abound. Indeed much of science can be viewed as a process of inductive inference.
 
 <br>
 
@@ -122,7 +122,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 - Bayes’ rule partially solves the induction problem by providing an equation for updating beliefs.
 
-- Although fundamental, the principles of Epicurus and Occam by themselves are insufficient to provide us with a mechanism for performing inductive inference. A major step forward in this direction came from the English mathematician and Presbyterian minister, Thomas Bayes (1702 – 1761). In inductive inference we seek to find the most likely hypothesis, or hypotheses, given the data → The Baye’s rule.
+- Although fundamental, the principles of Epicurus and Occam by themselves are insufficient to provide us with a mechanism for performing inductive inference. A major step forward in this direction came from the English mathematician and Presbyterian minister, Thomas Bayes (1702 – 1761). In inductive inference we seek to find the most likely hypothesis, or hypotheses, given the data → The Bayes’ rule.
 
 - To this day professional statisticians can be roughly divided into Bayesians who accept the rule, and classical statisticians who do not. The debate is a subtle and complex one and there are many different positions within each of the two camps. At the core of the debate is the very notion of what probability means, and in particular what the prior probability `P(h)` means.
 
@@ -145,7 +145,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 <br>
 
-- Solomonoff defined his prior distribution over sequences as follows: The prior probability that a sequence begins with a string `x ∈ B∗` is the probability that a universal Turing machine running a randomly generated program computes a sequence that begins with `x`. (…) Although  Solomonoff’s definition requires nothing more than random bits being fed into a universal Turing machine, we can see that the resulting distribution over sequences neatly formalises Occam’s razor.
+- Solomonoff defined his prior distribution over sequences as follows: The prior probability that a sequence begins with a string `x ∈ B∗` is the probability that a universal Turing machine running a randomly generated program computes a sequence that begins with `x`. (…) Although Solomonoff’s definition requires nothing more than random bits being fed into a universal Turing machine, we can see that the resulting distribution over sequences neatly formalises Occam’s razor.
 
 - Kolmogorov complexity has many powerful theoretical properties and is a central ingredient in the theory of universal artificial intelligence. Its most important property is that the complexity it assigns to strings and sequences does not depend too much on the choice of the universal Turing machine `U`. This comes from the fact that universal Turing machines are universal in the sense that they are able to simulate each other with a constant number of additional input bits. (…) The biggest problem with Kolmogorov complexity is that the value of `K` is not in general computable. It can only be approximated from above. The reason for this is that in general we cannot find the shortest program to compute a string `x` on `U` due to the halting problem. Intuitively, there might exist a very short program `p∗` such that `U(p∗) = x`, however we do not know this because `p∗` takes such a long time to run.
 
@@ -173,7 +173,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 - When approaching an inductive inference problem from a Bayesian perspective, the first step is to define `H`. The most obvious consideration is that `H` should be large enough to contain the correct hypothesis, or at least a sufficiently close one. Having selected `H`, the next problem is to define a good prior distribution over this space. The standard solution is to select a prior that is in some sense neutral about the relative likelihood of different hypotheses. This is known as the indifference principle.
 
-- The standard Bayesian approach is to try to find a symmetry group for the problem and a prior that is invariant under group transformations. However, in some cases there may be no obvious symmetry, and even if there is the resulting prior may be improper, meaning that the area under the distribution is no longer 1. Invariance under group transformations is a highly desirable but difficult property to attain. Remarkably, under simple group transformations `PMe` can be proven to be invariant, again up to a small  ultiplicative constant. For a proof of this, as well as further powerful properties of the universal prior distribution, see the paper that this section is based on (Hutter, 2007a).
+- The standard Bayesian approach is to try to find a symmetry group for the problem and a prior that is invariant under group transformations. However, in some cases there may be no obvious symmetry, and even if there is the resulting prior may be improper, meaning that the area under the distribution is no longer 1. Invariance under group transformations is a highly desirable but difficult property to attain. Remarkably, under simple group transformations `PMe` can be proven to be invariant, again up to a small multiplicative constant. For a proof of this, as well as further powerful properties of the universal prior distribution, see the paper that this section is based on (Hutter, 2007a).
 
 <br>
 
@@ -183,7 +183,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 - The total of all the prediction errors over the length of the infinite sequence `ω` is bounded by a constant. This implies rapid convergence for any unknown hypothesis that can be described by a computable distribution. This set includes all computable hypotheses over binary strings, which is essentially the set of all well defined hypotheses. If it were not for the fact that the universal prior `ξ` is not computable, Solomonoff induction would be the ultimate all purpose universal predictor.
 
-- The application of dominance to obtain powerful convergence results that lies at the heart of Solomonoff induction, and indeed universal artificial intelligence in general.
+- The application of dominance to obtain powerful convergence results lies at the heart of Solomonoff induction, and indeed universal artificial intelligence in general.
 
 - Although Solomonoff induction does not yield a prediction algorithm itself, it does provide a theoretical framework that can be used to understand various practical inductive inference methods. It is a kind of ideal, but unattainable, model of optimal inductive inference.
 
@@ -223,7 +223,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 <br>
 
-> *It can be shown that the space of all  enumerable chronological semi-measures can be effectively enumerated.*
+> *It can be shown that the space of all enumerable chronological semi-measures can be effectively enumerated.*
 
 > (Heaven and Hell) Imagine an environment where in the first cycle the agent is faced with two unmarked doors, one of which must be opened. One of these doors leads to “heaven” where the agent receives plentiful rewards, and the other leads to “hell” where the agent never gets any reward. Once a door is chosen there is no way to go back, the agent is stuck in either heaven or hell forever. This is no problem for `πμ` as it knows μ and so it knows which door to take to get to heaven. Thus it always achieves maximal future discounted reward. The agent `πξ` , on the other hand, must learn through experience. Of course once it has the necessary experience to make the right choice, it may already be too late. All `πξ` can do is to guess which door to take and hope for the best. Obviously the expected performance of `πξ` will be far below that of `πμ`.
 
@@ -257,7 +257,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 - Such environments are not affected by the agent’s actions → A Bernoulli scheme is an environment `(A, X , μ)` such that `∀ a x1:k,μ(ax<kaxk) = μ(xk)`. As the random variables `x1, x2, . . .` are independent and identically distributed (i.i.d.), one may think of a Bernoulli scheme as being an i.i.d. process.
 
--  Markov chain is an environment `(A, X , μ)` that is a Bernoulli scheme `∀ ax1`, and `∀ ax1:k` with `k > 1`.
+- A Markov chain is an environment `(A, X , μ)` that behaves like a Bernoulli scheme for the first perception (`∀ ax1`), and in which every later perception (`∀ ax1:k` with `k > 1`) depends only on the previous observation.
 
 - From the definitions of Bernoulli schemes and Markov chains it is clear that in both of these classes an agent is “passive”, in the sense that its actions have no effect on the environment’s behaviour. The difference between the two classes is the size of the history that is relevant to determining the next perception.
 
@@ -269,9 +269,9 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 - Bandit environment → The simplest active environment is one where the next perception `xk` depends on only the last action `ak`. Bandit environments are weaker than Markov chains as future perceptions do not depend on past observations.
 
-- A (stationary) Markov Decision Process (MDP) is an environment `(A, X , μ)` that is a Bernoulli scheme that the agent does not act before the first perception.
+- A (stationary) Markov Decision Process (MDP) is an environment `(A, X , μ)` in which each perception depends only on the previous observation and the agent’s last action (the first perception is unaffected, as the agent does not act before it).
 
-- `nth` order Markov chains to standard Markov chains, except that now we have to deal with the complication of having actions in the history.
+- `nth` order MDPs are defined analogously to `nth` order Markov chains, except that now we have to deal with the complication of having actions in the history.
 
 <br>
 
@@ -408,7 +408,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 - The empirical future discounted reward of a state sk is the sum of actual rewards following from state `sk` in time steps `k, k + 1, . . .,` where the rewards are discounted as they go into the future.
 
-- The optimal value of `λ` for our algorithm, which we will call `HL(λ)`. In order to understand how well `HL(λ)` scales as the number of states increases, we ran the previous experiment again but with 51 states. As the movement through the states is almost entirely a random walk with reward on just two transitions, estimating the value function on this Markov chain is significantly more difficult than before, even though the total number of states has not grown all that much.
+- Instead of a hand-tuned learning rate, the update rule is derived automatically in our algorithm, which we will call `HL(λ)`. In order to understand how well `HL(λ)` scales as the number of states increases, we ran the previous experiment again but with 51 states. As the movement through the states is almost entirely a random walk with reward on just two transitions, estimating the value function on this Markov chain is significantly more difficult than before, even though the total number of states has not grown all that much.
 
 - Reinforcement learning algorithms such as Watkins’ version of `Q(λ)` (Watkins, 1989) and `Sarsa(λ)` (Rummery and Niranjan, 1994; Rummery, 1995) are based on temporal difference updates. This suggests that new reinforcement learning algorithms based on `HL(λ)` should be possible.
 
@@ -420,9 +420,9 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 <br>
 
-- If the human brain is merely a ‘meat machine’, as some have put it, it is certainly not the most powerful intelligence possible. To start with, there is the issue of scale: a typical adult human brain weights about 1.4 kg and consumes just 25 watts of power (Kandel et al., 2000). This is ideal for a mobile intelligence, however an artificial intelligence need not be mobile and thus could be orders of magnitude larger and more energy intensive. At present a large supercomputer can fill a room twice the size of a basketball court and consume 10 megawatts of power. With a few billion dollars much larger machines could be built. Google, for example, is currently constructing a data centre next to a power station in Oregon that will cover two football fields and have cooling  towers four stories high (Markoff and Hansell, 2005). Biology never had the option of building brains on such an enormous scale.
+- If the human brain is merely a ‘meat machine’, as some have put it, it is certainly not the most powerful intelligence possible. To start with, there is the issue of scale: a typical adult human brain weighs about 1.4 kg and consumes just 25 watts of power (Kandel et al., 2000). This is ideal for a mobile intelligence, however an artificial intelligence need not be mobile and thus could be orders of magnitude larger and more energy intensive. At present a large supercomputer can fill a room twice the size of a basketball court and consume 10 megawatts of power. With a few billion dollars much larger machines could be built. Google, for example, is currently constructing a data centre next to a power station in Oregon that will cover two football fields and have cooling towers four stories high (Markoff and Hansell, 2005). Biology never had the option of building brains on such an enormous scale.
 
-- A breakthrough in this area might occur is impossible to predict, and the same is true of other theoretical approaches. Perhaps with the right theoretical insight Bayesian networks, prediction with expert advice, artificial neural networks, reasoning engines, or any one of a dozen other techniques will suddenly advance in a dramatic way. Although some progress in all of these areas is a near certainty, true breakthroughs by their very nature are rare and highly unpredictable. Furthermore, even if a huge breakthrough did occur, whether existing computer hardware would be sufficient to support the creation of highly intelligent machines would depend on the nature of this new algorithm. In summary, although we cannot rule out the possibility of a large breakthrough leading to intelligent machines, there is little we can do to estimate how likely this is.
+- When a breakthrough in this area might occur is impossible to predict, and the same is true of other theoretical approaches. Perhaps with the right theoretical insight Bayesian networks, prediction with expert advice, artificial neural networks, reasoning engines, or any one of a dozen other techniques will suddenly advance in a dramatic way. Although some progress in all of these areas is a near certainty, true breakthroughs by their very nature are rare and highly unpredictable. Furthermore, even if a huge breakthrough did occur, whether existing computer hardware would be sufficient to support the creation of highly intelligent machines would depend on the nature of this new algorithm. In summary, although we cannot rule out the possibility of a large breakthrough leading to intelligent machines, there is little we can do to estimate how likely this is.
 
 <br>
 
@@ -432,7 +432,7 @@ As I go over today's material, below are my highlights — with a moderate attem
 
 ----
 
-#### Thank you, Dr. Legg, for a very good day of wondering logic!
+#### Thank you, Dr. Legg, for a very good day of wondering about logic!
 
 #### ⬛️
 

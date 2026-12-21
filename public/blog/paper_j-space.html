@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -197,13 +196,13 @@
 									<div id="post-content" class="blog-post-content markdown-body" data-rendered="true"><p>A week ago, one of Anthropic&#39;s research groups published a paper titled <a target="_blank" rel="noopener noreferrer" href="http://transformer-circuits.pub/2026/workspace/index.html">Verbalizable Representations Form a Global Workspace in Language Models</a>. Since one of my hobbies is to study interpretability, I thought it was an important read, so I decided to write a quick review here.</p>
 <p>The paper is super, uber dense, and I will definitely return to it later (especially to take a closer look at the mathematics in the appendix). On top of that, its references introduced me to a dozen new papers on consciousness and interpretability, all of which have now made their way onto my reading list. For now, though, I wanted to write down my initial notes, which are presented below (and, conveniently, polished by — who else? — Claude, of course).</p>
 <aside class="blog-ps" aria-label="P.S.">
-<p><span class="blog-ps-label">P.S.</span> A note to the curious anons. Besides being very familiar with Jacobians from Physics, most of the concepts in this paper were completely new to me (unfortunately, I don&#39;t know much about neuroscience). I had to stop and think about almost every sentence. You know that feeling when you encounter a concept for the first time, and it seems much harder than every subsequent reading? That&#39;s simply the nature of learning intricate subjects. You have to force yourself through that first difficult pass, and then each subsequent pass becomes progressively easier — and much more enjoyable.</p>
+<p><span class="blog-ps-label">P.S.</span> A note to the curious anons. Although I&#39;m very familiar with Jacobians from Physics, most of the concepts in this paper were completely new to me (unfortunately, I don&#39;t know much about neuroscience). I had to stop and think about almost every sentence. You know that feeling when you encounter a concept for the first time, and it seems much harder than every subsequent reading? That&#39;s simply the nature of learning intricate subjects. You have to force yourself through that first difficult pass, and then each subsequent pass becomes progressively easier — and much more enjoyable.</p>
 </aside>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
 <p><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#core-thesis">🧉 Core Thesis</a></li><li><a href="#global-workspace-theory-from-human-cognition">🧉 Global Workspace Theory from Human Cognition</a></li><li><a href="#what-would-a-workspace-in-an-llm-look-like">🧉  What Would a Workspace in an LLM Look Like?</a></li><li><a href="#the-jacobian-lens">🧉 The Jacobian Lens</a></li><li><a href="#findings">🧉 Findings</a></li><li><a href="#limitations">🧉 Limitations</a></li><li><a href="#broader-theoretical-connections">🧉 Broader Theoretical Connections</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#core-thesis">🧉 Core Thesis</a></li><li><a href="#global-workspace-theory-from-human-cognition">🧉 Global Workspace Theory from Human Cognition</a></li><li><a href="#what-would-a-workspace-in-an-llm-look-like">🧉 What Would a Workspace in an LLM Look Like?</a></li><li><a href="#the-jacobian-lens">🧉 The Jacobian Lens</a></li><li><a href="#findings">🧉 Findings</a></li><li><a href="#limitations">🧉 Limitations</a></li><li><a href="#broader-theoretical-connections">🧉 Broader Theoretical Connections</a></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -221,7 +220,7 @@
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h2 id="what-would-a-workspace-in-an-llm-look-like">🧉  What Would a Workspace in an LLM Look Like?</h2>
+<h2 id="what-would-a-workspace-in-an-llm-look-like">🧉 What Would a Workspace in an LLM Look Like?</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>The paper proposes five properties a candidate LLM &quot;workspace&quot; should satisfy:</p>
 <ol>
@@ -238,7 +237,7 @@
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li><strong>Residual stream basics</strong>: at each token position, a transformer maintains a residual stream vector, progressively updated across layers — starting near &quot;just the token identity&quot; and ending as a directly readable next-token prediction (via the unembedding matrix).</li>
-<li><strong>J-lens</strong>: for each vocabulary token, computes a vector encoding the model&#39;s general disposition to verbalize that token — the  averaged linearized effect of an activation on token-production likelihood across many contexts (as opposed to a single-prompt Jacobian, which conflates general disposition with the concept&#39;s specific use in that context).</li>
+<li><strong>J-lens</strong>: for each vocabulary token, computes a vector encoding the model&#39;s general disposition to verbalize that token — the averaged linearized effect of an activation on token-production likelihood across many contexts (as opposed to a single-prompt Jacobian, which conflates general disposition with the concept&#39;s specific use in that context).</li>
 <li>Considered a principled refinement of the logit lens, correcting for representational drift across layers.</li>
 <li>Related to Hernandez et al.&#39;s use of Jacobians for per-relation subject → object maps (e.g., &quot;plays instrument&quot;), but here applied to the general activation → output map rather than a single relation.</li>
 <li><strong>J-space</strong>: the set of points expressible as a sparse, nonnegative combination of J-lens vectors, with a sparsity parameter k (empirically ≤25 — the number of J-lens vectors meaningfully active at once). Geometrically a union of k-dimensional cones. Any activation can be decomposed into a J-space component (nearest point in J-space) and a non-J-space remainder.</li>

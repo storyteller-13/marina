@@ -27,15 +27,15 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 ---
 
-##  🪆 1. INTRODUCTION
+## 🪆 1. INTRODUCTION
 
 <br>
 
-> *A human-centered approach must be in part an empirical science, involving observations and hypotheses about human behavior. A rationalist1 approach involves a combination of mathematics and engineering.*
+> *A human-centered approach must be in part an empirical science, involving observations and hypotheses about human behavior. A rationalist approach involves a combination of mathematics and engineering.*
 
 <br>
 
-* The following  six disciplines compose most of AI -> the (total) Turing Test, proposed by Alan Turing (1950), was designed to provide a satisfactory operational definition of intelligence:
+* The following six disciplines compose most of AI -> the (total) Turing Test, proposed by Alan Turing (1950), was designed to provide a satisfactory operational definition of intelligence:
 
 ```
 1. natural language processing to enable it to communicate successfully in English;
@@ -77,11 +77,11 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-*  Descartes (1596–1650) gave the first clear discussion of the distinction between mind and matter and of the problems that arise. One problem with a purely physical conception of the mind is that it seems to leave little room for free will: if the mind is governed entirely by physical laws, then it has no more free will than a rock “deciding” to fall toward the center of the earth. Descartes was a strong advocate of the power of reasoning in understanding the world, a philosophy now called rationalism, and one that counts Aristotle and Leibnitz as members. But Descartes was also a proponent of dualism. He held that there is a part of the human mind (or soul or spirit) that is outside of nature, exempt from physical laws. Animals, on the other hand, did not possess this dual quality; they could be treated as machines. An alternative to dualism is materialism, which holds that the brain’s operation according to the laws of Physics constitutes the mind. Free will is simply the way that the perception of available choices appears to the choosing entity.
+* Descartes (1596–1650) gave the first clear discussion of the distinction between mind and matter and of the problems that arise. One problem with a purely physical conception of the mind is that it seems to leave little room for free will: if the mind is governed entirely by physical laws, then it has no more free will than a rock “deciding” to fall toward the center of the earth. Descartes was a strong advocate of the power of reasoning in understanding the world, a philosophy now called rationalism, and one that counts Aristotle and Leibnitz as members. But Descartes was also a proponent of dualism. He held that there is a part of the human mind (or soul or spirit) that is outside of nature, exempt from physical laws. Animals, on the other hand, did not possess this dual quality; they could be treated as machines. An alternative to dualism is materialism, which holds that the brain’s operation according to the laws of Physics constitutes the mind. Free will is simply the way that the perception of available choices appears to the choosing entity.
 
 * Aristotle argued (in De Motu Animalium) that actions are justified by a logical connection between goals and knowledge of the action’s outcome.
 
-* The idea of formal logic can be traced back to the philosophers of ancient Greece, but its mathematical development really began with the work of George Boole (1815–1864), who worked out the details of propositional, or Boolean, logic (Boole, 1847). In 1879, Gottlob Frege (1848–1925) extended Boole’s logic to include objects and relations, creating the first- order logic that is used today. Alfred Tarski (1902–1983) introduced a theory of reference that shows how to relate the objects in a logic to objects in the real world.
+* The idea of formal logic can be traced back to the philosophers of ancient Greece, but its mathematical development really began with the work of George Boole (1815–1864), who worked out the details of propositional, or Boolean, logic (Boole, 1847). In 1879, Gottlob Frege (1848–1925) extended Boole’s logic to include objects and relations, creating the first-order logic that is used today. Alfred Tarski (1902–1983) introduced a theory of reference that shows how to relate the objects in a logic to objects in the real world.
 
 * In 1930, Kurt Gödel (1906–1978) showed that there exists an effective procedure to prove any true statement in the first-order logic of Frege and Russell, but that first-order logic could not capture the principle of mathematical induction needed to characterize the natural numbers. In 1931, Gödel showed that limits on deduction do exist. His incompleteness theorem showed that in any formal theory as strong as Peano arithmetic (the elementary theory of natural numbers), there are true statements that are undecidable in the sense that they have no proof within the theory.
 
@@ -97,11 +97,11 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-* The mathematical treatment of “preferred outcomes” or utility was first formalized by L´eon Walras (pronounced “Valrasse”) (1834-1910) and was improved by Frank Ramsey (1931) and later by John von Neumann and Oskar Morgenstern in their book The Theory of Games and Economic Behavior (1944).
+* The mathematical treatment of “preferred outcomes” or utility was first formalized by Léon Walras (pronounced “Valrasse”) (1834-1910) and was improved by Frank Ramsey (1931) and later by John von Neumann and Oskar Morgenstern in their book The Theory of Games and Economic Behavior (1944).
 
 * Decision theory, which combines probability theory with utility theory, provides a formal and complete framework for decisions (economic or otherwise) made under uncertainty—that is, in cases where probabilistic descriptions appropriately capture the decision maker’s environment. This is suitable for “large” economies where each agent need pay no attention to the actions of other agents as individuals. For “small” economies, the situation is much more like a game: the actions of one player can significantly affect the utility of another (either positively or negatively).
 
-* Von Neumann and Morgenstern’s development of game theory (see also Luce and Raiffa, 1957) included the surprising result that, for some games, a rational agent should adopt policies that are (or least appear to be) randomized. Unlike decision theory, game theory does not offer an unambiguous prescription for selecting actions. The work of Richard Bellman (1957) formalized a class of sequential decision problems called Markov decision processes.
+* Von Neumann and Morgenstern’s development of game theory (see also Luce and Raiffa, 1957) included the surprising result that, for some games, a rational agent should adopt policies that are (or at least appear to be) randomized. Unlike decision theory, game theory does not offer an unambiguous prescription for selecting actions. The work of Richard Bellman (1957) formalized a class of sequential decision problems called Markov decision processes.
 
 * The truly amazing conclusion is that a collection of simple cells can lead to thought, action, and consciousness or, in the pithy words of John Searle (1992), brains cause minds. The only real alternative theory is mysticism: that minds operate in some mystical realm that is beyond physical science.
 
@@ -109,7 +109,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 * Cognitive psychology, which views the brain as an information-processing device, can be traced back at least to the works of William James (1842–1910). He insisted that perception involved a form of unconscious logical inference.
 
-* Kenneth Craik (1943), specified the three key steps of a knowledge-based agent: (1) the stimulus must be translated into an internal representation, (2) the representation is manipulated by cognitive processes to derive new internal representations, and (3) these are in turn retranslated back into action.
+* Kenneth Craik (1943) specified the three key steps of a knowledge-based agent: (1) the stimulus must be translated into an internal representation, (2) the representation is manipulated by cognitive processes to derive new internal representations, and (3) these are in turn retranslated back into action.
 
 * Charles Babbage (1792–1871) designed two machines, neither of which he completed. The Difference Engine was intended to compute mathematical tables for engineering and scientific projects. Babbage’s Analytical Engine was far more ambitious: it included addressable memory, stored programs, and conditional jumps and was the first artifact capable of universal computation. Babbage’s colleague Ada Lovelace, daughter of the poet Lord Byron, was perhaps the world’s first programmer. (The programming language Ada is named after her.) She wrote programs for the unfinished Analytical Engine and even speculated that the machine could play chess or compose music.
 
@@ -137,7 +137,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-* The first work that is now generally recognized as AI was done by Warren McCulloch and Walter Pitts (1943).  They proposed a model of artificial neurons in which each neuron is characterized as being “on” or “off,” with a switch to “on” occurring in response to stimulation by a sufficient number of neighboring neurons. The state of a neuron was conceived of as “factually equivalent to a proposition which proposed its adequate stimulus.” They showed, for example, that any computable function could be computed by some network of connected neurons, and that all the logical connectives (and, or, not, etc.) could be implemented by simple net structures.
+* The first work that is now generally recognized as AI was done by Warren McCulloch and Walter Pitts (1943). They proposed a model of artificial neurons in which each neuron is characterized as being “on” or “off,” with a switch to “on” occurring in response to stimulation by a sufficient number of neighboring neurons. The state of a neuron was conceived of as “factually equivalent to a proposition which proposed its adequate stimulus.” They showed, for example, that any computable function could be computed by some network of connected neurons, and that all the logical connectives (and, or, not, etc.) could be implemented by simple net structures.
 
 * Two undergraduate students at Harvard, Marvin Minsky and Dean Edmonds, built the first neural network computer in 1950. The SNARC, as it was called, used 3000 vacuum tubes and a surplus automatic pilot mechanism from a B-24 bomber to simulate a network of 40 neurons.
 
@@ -228,19 +228,19 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 * The job of AI is to design an agent program that implements the agent function—the mapping from percepts to actions. We assume this program will run on some sort of computing device with physical sensors and actuators—we call this the architecture: agent= architecture + program.
 
-* Simple reflex agent: these agents select actions on the basis of the current percept, ignoring the rest of the percept history, using  a condition–action rule: if car-in-front-is-braking then initiate-braking. Escape from infinite loops is possible if the agent can randomize its actions. In single-agent environments, randomization is usually not rational. It is a useful trick that helps a simple reflex agent in some situations, but in most cases we can do much better with more sophisticated deterministic agents.
+* Simple reflex agent: these agents select actions on the basis of the current percept, ignoring the rest of the percept history, using a condition–action rule: if car-in-front-is-braking then initiate-braking. Escape from infinite loops is possible if the agent can randomize its actions. In single-agent environments, randomization is usually not rational. It is a useful trick that helps a simple reflex agent in some situations, but in most cases we can do much better with more sophisticated deterministic agents.
 
 * Model-based reflex agent: Updating this internal state information as time goes by requires two kinds of knowledge to be encoded in the agent program. First, we need some information about how the world evolves independently of the agent. Second, we need some information about how the agent’s own actions affect the world. This knowledge about “how the world works”—whether implemented in simple Boolean circuits or in complete scientific theories—is called a model of the world.
 
 * Goal-based agents: the agent needs some sort of goal information that describes situations that are desirable. The agent program can combine this with the model (the same information as was used in the model-based reflex agent) to choose actions that achieve the goal. Search and planning are the subfields of AI devoted to finding action sequences that achieve the agent’s goals.
 
-* Utility-based agents: An agent’s utility function is essentially an internalization of the performance measure. If the internal utility function and the external performance measure are in agreement, then an agent that chooses actions to maximize its utility will be rational according to the external performance measure. An agent that possesses an explicit utility function can make rational decisions with a general-purpose algorithm that does not depend on the specific utility function being maximized. In this way, the “global” definition of rationality—designating as rational those agent functions that have the highest performance—is turned into a “local” constraint o rational-agent designs that can be expressed in a simple program.
+* Utility-based agents: An agent’s utility function is essentially an internalization of the performance measure. If the internal utility function and the external performance measure are in agreement, then an agent that chooses actions to maximize its utility will be rational according to the external performance measure. An agent that possesses an explicit utility function can make rational decisions with a general-purpose algorithm that does not depend on the specific utility function being maximized. In this way, the “global” definition of rationality—designating as rational those agent functions that have the highest performance—is turned into a “local” constraint on rational-agent designs that can be expressed in a simple program.
 
 * Various ways that the components can represent the environment that the agent inhabits: we can place the representations along an axis of increasing complexity and expressive power—atomic, factored, and structured.
 
 * In an atomic representation each state of the world is indivisible—it has no internal structure. Algorithms underlying search and game-playing, Hidden Markov models and Markov decision processes all work with atomic representations—or, at least, they treat representations as if they were atomic.
 
-* A factored representation splits up each state into a fixed set of variables or attributes, each of which can have a value. While two different atomic states have nothing in common—they are just different black boxes—two different factored states can share some attributes. With factored representations, we can also represent uncertainty. Many important areas of AI are based on factored representations, including constraint satisfaction algorithms, propositional logic, planning, Bayesian networks, and the machine learning.
+* A factored representation splits up each state into a fixed set of variables or attributes, each of which can have a value. While two different atomic states have nothing in common—they are just different black boxes—two different factored states can share some attributes. With factored representations, we can also represent uncertainty. Many important areas of AI are based on factored representations, including constraint satisfaction algorithms, propositional logic, planning, Bayesian networks, and machine learning.
 
 * Structured representations underlie relational databases and first-order logic, first-order probability models, knowledge-based learning and much of natural language understanding. In fact, almost everything that humans express in natural language concerns objects and their relationships.
 
@@ -364,7 +364,7 @@ function GRAPH-SEARCH(problem) returns a solution, or failure
 
 <br>
 
-* Breadth-first search is a simple strategy in which the root node is expanded first, then all the successors of the root node are expanded next, then their successors, and so on. In general, all the nodes are expanded at a given depth in the search tree before any nodes at the next level are expanded. The memory requirements are bigger problem for breadth-first search than is the execution time. Exponential-complexity search problems cannot be solved by uninformed methods for any but the smallest instances.
+* Breadth-first search is a simple strategy in which the root node is expanded first, then all the successors of the root node are expanded next, then their successors, and so on. In general, all the nodes are expanded at a given depth in the search tree before any nodes at the next level are expanded. The memory requirements are a bigger problem for breadth-first search than is the execution time. Exponential-complexity search problems cannot be solved by uninformed methods for any but the smallest instances.
 
 * Instead of expanding the shallowest node, uniform-cost search expands the node n with the lowest path cost g(n). This is done by storing the frontier as a priority queue ordered by g. Uniform-cost search does not care about the number of steps a path has, but only about their total cost. Therefore, it will get stuck in an infinite loop if there is a path with an infinite sequence of zero-cost actions—for example, a sequence of NoOp actions (think completeness).
 
@@ -392,7 +392,7 @@ function GRAPH-SEARCH(problem) returns a solution, or failure
 
 * Iterative-deepening A* (IDA*) algorithm: adapt the idea of iterative deepening to the heuristic search context -> cutoff is not the depth, but the f-cost (g + h).
 
-* Recursive best-first search (RBFS) is a simple recursive algorithm that attempts to mimic the operation of standard best-first search, but using only linear space. Its optimal algorithm if the heuristic function h(n) is admissible. Its space complexity is linear in the depth of the deepest optimal solution, but its time complexity is rather difficult to characterize.
+* Recursive best-first search (RBFS) is a simple recursive algorithm that attempts to mimic the operation of standard best-first search, but using only linear space. It's an optimal algorithm if the heuristic function h(n) is admissible. Its space complexity is linear in the depth of the deepest optimal solution, but its time complexity is rather difficult to characterize.
 
 * RBFS (recursive best-first search) and SMA* (simplified memory-bounded A*) are robust, optimal search algorithms that use limited amounts of memory; given enough time, they can solve problems that A* cannot solve because it runs out of memory.
 
@@ -424,7 +424,7 @@ function GRAPH-SEARCH(problem) returns a solution, or failure
 
 <br>
 
-> Local search -> think state-space landscape  -> global and local minimums and maximums (on the objective function).
+> Local search -> think state-space landscape -> global and local minimums and maximums (on the objective function).
 
 <br>
 
@@ -484,9 +484,9 @@ function REPRODUCE(x, y) returns an individual
 
 <br>
 
-* For many problems, the most effective algorithm is the venerable Newton–Raphson method. This is a general technique for finding roots of functions—that is, solving equations of the form g(x)= 0. It works by computing a new estimate for the root x according to Newton’s formula x ←x−g(x)/g (x).
+* For many problems, the most effective algorithm is the venerable Newton–Raphson method. This is a general technique for finding roots of functions—that is, solving equations of the form g(x)= 0. It works by computing a new estimate for the root x according to Newton’s formula x ← x − g(x)/g′(x).
 
-* To find a maximum or minimum of f, we need to find x such that the gradient is zero (i.e., ∇f(x)= 0). Thus, g(x) in Newton’s formula becomes ∇f(x), and the update equation can be written in matrix–vector form as x ←x−Hf-1 (x)∇f(x), where Hf (x) is the Hessian matrix of second derivatives, whose elements Hij are given by ∂2f/∂xi∂xj. 
+* To find a maximum or minimum of f, we need to find x such that the gradient is zero (i.e., ∇f(x)= 0). Thus, g(x) in Newton’s formula becomes ∇f(x), and the update equation can be written in matrix–vector form as x ← x − H_f^{-1}(x)∇f(x), where H_f(x) is the Hessian matrix of second derivatives, whose elements H_ij are given by ∂²f/∂x_i∂x_j. 
 
 * 👾 Convex optimization: allows the constraint region to be any convex region and the objective to be any function that is convex within the constraint region. Under certain conditions, convex optimization problems are also polynomially solvable and may be feasible in practice with thousands of variables.
 
@@ -512,7 +512,7 @@ function REPRODUCE(x, y) returns an individual
 
 * The key concept required for solving partially observable problems is the belief state, representing the agent’s current belief about the possible physical states it might be in, given the sequence of actions and percepts up to that point. 
 
-* 👾 When the agent’s percepts provide no information at all, we have what is called a sensorless problem or sometimes a conformant problem. At first, one might think the sensorless what state it’s in; in fact, sensorless problems are quite often solvable: To solve sensorless problems, we search in the space of belief states rather than physical states. Moreover, sensorless agents can be surprisingly useful, primarily because they don’t rely on sensors working properly.
+* 👾 When the agent’s percepts provide no information at all, we have what is called a sensorless problem or sometimes a conformant problem. At first, one might think the sensorless agent has no hope of solving a problem if it has no idea what state it’s in; in fact, sensorless problems are quite often solvable: To solve sensorless problems, we search in the space of belief states rather than physical states. Moreover, sensorless agents can be surprisingly useful, primarily because they don’t rely on sensors working properly.
 
 <br>
 
@@ -536,11 +536,11 @@ function REPRODUCE(x, y) returns an individual
 
 * Online search is a necessary idea for unknown environments, where the agent does not know what states exist or what its actions do. In this state of ignorance, the agent faces an exploration problem and must use its actions as experiments in order to learn enough to make deliberation worthwhile.
 
-* Like depth-first search, hill-climbing search has the property of locality in its node expansions. In fact, because it keeps just one current state in memory, hill-climbing search is already an online search algorithm!Unfortunately, it is not very useful in its simplest form because it leaves the agent sitting at local maxima with nowhere to go. Moreover, random restarts cannot be used, because the agent cannot transport itself to a new state.
+* Like depth-first search, hill-climbing search has the property of locality in its node expansions. In fact, because it keeps just one current state in memory, hill-climbing search is already an online search algorithm! Unfortunately, it is not very useful in its simplest form because it leaves the agent sitting at local maxima with nowhere to go. Moreover, random restarts cannot be used, because the agent cannot transport itself to a new state.
 
 * A random walk simply selects at random one of the available actions from the current state; preference can be given to actions that have not yet been tried.
 
-* Augmenting hill climbing with memory rather than randomness turns out to be a more effective approach.  The basic idea is to store a “current best estimate” H(s) of the cost to reach the goal from each state that has been visited. 
+* Augmenting hill climbing with memory rather than randomness turns out to be a more effective approach. The basic idea is to store a “current best estimate” H(s) of the cost to reach the goal from each state that has been visited. 
 
 <br>
 
@@ -562,7 +562,7 @@ function REPRODUCE(x, y) returns an individual
 
 <br>
 
-* Games, like the real world, therefore require the ability to make some decision even when calculating the optimal decision is infeasible. Games also penalize inefficiency severely. Whereas an implementation of A search that is half as efficient will simply take twice as long to run to completion, a chess program that is half as efficient in using its available time probably will be beaten into the ground, other things being equal. 
+* Games, like the real world, therefore require the ability to make some decision even when calculating the optimal decision is infeasible. Games also penalize inefficiency severely. Whereas an implementation of A* search that is half as efficient will simply take twice as long to run to completion, a chess program that is half as efficient in using its available time probably will be beaten into the ground, other things being equal. 
 
 <br>
 
@@ -611,7 +611,7 @@ function MIN-VALUE(state) returns a utility value
 
 * Alpha–beta pruning. When applied to a standard minimax tree, it returns the same move as minimax would, but prunes away branches that cannot possibly influence the final decision.
 
-* α  = the value of the best (i.e., highest-value) choice we have found so far at any choice point along the path for MAX. β = the value of the best (i.e., lowest-value) choice we have found so far at any choice point along the path for MIN.
+* α = the value of the best (i.e., highest-value) choice we have found so far at any choice point along the path for MAX. β = the value of the best (i.e., lowest-value) choice we have found so far at any choice point along the path for MIN.
 
 * Alpha–beta can solve a tree roughly twice as deep as minimax in the same amount of time. 
 
@@ -699,7 +699,7 @@ function MIN-VALUE(state) returns a utility value
 
 <br>
 
-* A constraint satisfaction problem consists of three components, X,D, and C: X is a set of variables, {X1,... ,Xn}, D is a set of domains, {D1,... ,Dn}, one for each variable, C is a set of constraints that specify allowable combinations of values. Each domain Di consists of a set of allowable values, {v1,... ,vk} for variable Xi. Each constraint Ci consists of a pair ⟨scope,rel⟩, where scope is a tuple of variables that participate in the constraint and rel is a relation that defines the values that those variables can take on.
+* A constraint satisfaction problem consists of three components, X, D, and C: X is a set of variables, {X1,... ,Xn}, D is a set of domains, {D1,... ,Dn}, one for each variable, C is a set of constraints that specify allowable combinations of values. Each domain Di consists of a set of allowable values, {v1,... ,vk} for variable Xi. Each constraint Ci consists of a pair ⟨scope,rel⟩, where scope is a tuple of variables that participate in the constraint and rel is a relation that defines the values that those variables can take on.
 
 <br>
 
@@ -719,7 +719,7 @@ function MIN-VALUE(state) returns a utility value
 
 * Dual graph transformation: create a new graph in which there will be one variable for each constraint in the original graph, one binary constraint for each pair of constraints in the original graph that share variables.
 
-* One of the most common global constraints is Alldiﬀ, which says that all of the variables involved in the constraint must have different values (e.g., a row or column of sudoku).
+* One of the most common global constraints is Alldiff, which says that all of the variables involved in the constraint must have different values (e.g., a row or column of sudoku).
 
 * In regular state-space search, an algorithm can do only one thing: search. In CSPs there is a choice: an algorithm can search (choose a new variable assignment from several possibilities) or do a specific type of inference called constraint propagation: using the constraints to reduce the number of legal values for a variable, which in turn can reduce the legal values for another variable, and so on.
 
@@ -766,7 +766,7 @@ function BACKTRACK(assignment, csp) returns a solution, or failure
 
 <br>
 
-* One of the simplest forms of inference is called forward checking. Whenever a variable X is assigned, the forward-checking process establishes arc consistency for it: for each unassigned variable Y that is connected to X by a constraint, delete from Y ’s domain any value that is inconsistent with the value chosen for X. Because forward checking only does arc consistency inferences, there is no reason to do forward checking if we have already done arc consistency as a preprocessing step.
+* One of the simplest forms of inference is called forward checking. Whenever a variable X is assigned, the forward-checking process establishes arc consistency for it: for each unassigned variable Y that is connected to X by a constraint, delete from Y’s domain any value that is inconsistent with the value chosen for X. Because forward checking only does arc consistency inferences, there is no reason to do forward checking if we have already done arc consistency as a preprocessing step.
 
 <br>
 
@@ -808,7 +808,7 @@ function MIN-CONFLICTS(csp, max steps) returns a solution or failure
 
 <br>
 
-> 💡 A cycle outset (feedback vertex set) is a set of vertices whose removal makes a graph acyclic (the remaining graphs has no cycles -> tree). A minimum cycle outset is the cycle outset with the smallest number of vertices. Finding such s set is the Minimum Feedback Vertex Set problem, NP-hard.
+> 💡 A cycle cutset (feedback vertex set) is a set of vertices whose removal makes a graph acyclic (the remaining graph has no cycles -> tree). A minimum cycle cutset is the cycle cutset with the smallest number of vertices. Finding such a set is the Minimum Feedback Vertex Set problem, NP-hard.
 
 <br>
 
@@ -818,7 +818,7 @@ function MIN-CONFLICTS(csp, max steps) returns a solution or failure
 
 <br>
 
->  ✨ Constraint satisfaction problems (CSPs) represent a state with a set of variable/value pairs and represent the conditions for a solution by a set of constraints on the variables. Many important real-world problems can be described as CSPs. A number of inference techniques use the constraints to infer which variable/value pairs are consistent and which are not. These include node, arc, path, and k-consistency. Backtracking search, a form of depth-first search, is commonly used for solving CSPs. Inference can be interwoven with search. The minimum-remaining-values and degree heuristics are domain-independent methods for deciding which variable to choose next in a backtracking search. The least-constraining-value heuristic helps in deciding which value to try first for a given variable. Backtracking occurs when no legal assignment can be found for a variable. Conflict-directed backjumping backtracks directly to the source of the problem. Local search using the min-conflicts heuristic has also been applied to constraint satisfaction problems with great success. The complexity of solving a CSP is strongly related to the structure of its constraint graph. Tree-structured problems can be solved in linear time. Cutset conditioning can reduce a general CSP to a tree-structured one and is quite efficient if a small cutset can be found. Tree decomposition techniques transform the CSP into a tree of subproblems and are efficient if the tree width of the constraint graph is small.✨
+> ✨ Constraint satisfaction problems (CSPs) represent a state with a set of variable/value pairs and represent the conditions for a solution by a set of constraints on the variables. Many important real-world problems can be described as CSPs. A number of inference techniques use the constraints to infer which variable/value pairs are consistent and which are not. These include node, arc, path, and k-consistency. Backtracking search, a form of depth-first search, is commonly used for solving CSPs. Inference can be interwoven with search. The minimum-remaining-values and degree heuristics are domain-independent methods for deciding which variable to choose next in a backtracking search. The least-constraining-value heuristic helps in deciding which value to try first for a given variable. Backtracking occurs when no legal assignment can be found for a variable. Conflict-directed backjumping backtracks directly to the source of the problem. Local search using the min-conflicts heuristic has also been applied to constraint satisfaction problems with great success. The complexity of solving a CSP is strongly related to the structure of its constraint graph. Tree-structured problems can be solved in linear time. Cutset conditioning can reduce a general CSP to a tree-structured one and is quite efficient if a small cutset can be found. Tree decomposition techniques transform the CSP into a tree of subproblems and are efficient if the tree width of the constraint graph is small.✨
 
 <br>
 
@@ -854,7 +854,7 @@ function MIN-CONFLICTS(csp, max steps) returns a solution or failure
 
 <br>
 
-*  logical entailment -> a sentence follows logically from another sentence -> α |= β -> α entails the sentence β, or in every model in which α is true, β is also true -> logical inference.
+* logical entailment -> a sentence follows logically from another sentence -> α |= β -> α entails the sentence β, or in every model in which α is true, β is also true -> logical inference.
 
 * An inference algorithm that derives only entailed sentences is called sound or truth-preserving.
 
@@ -936,7 +936,7 @@ OPERATOR PRECEDENCE : ¬, ∧, ∨, ⇒, ⇔
 
 <br>
 
-> 👾 *Horn clause: a disjunction of literals of which at most one is positive. Horn clauses are closed under resolution: if you resolve two Horn clauses, you get back a Horn clause.  Inference with Horn clauses can be done through the forward-chaining and backward-chaining algorithms. Deciding entailment with Horn clauses can be done in time that is linear in the size of the knowledge base!*
+> 👾 *Horn clause: a disjunction of literals of which at most one is positive. Horn clauses are closed under resolution: if you resolve two Horn clauses, you get back a Horn clause. Inference with Horn clauses can be done through the forward-chaining and backward-chaining algorithms. Deciding entailment with Horn clauses can be done in time that is linear in the size of the knowledge base!*
 
 <br>
 
@@ -1026,7 +1026,7 @@ function PL-FC-ENTAILS?(KB, q) returns true or false
 
 <br>
 
-* Propositional logic does not scale to environments of unbounded size because it lacksnthe expressive power to deal concisely with time, space, and universal patterns of relationships among objects.
+* Propositional logic does not scale to environments of unbounded size because it lacks the expressive power to deal concisely with time, space, and universal patterns of relationships among objects.
 
 <br>
 
@@ -1034,7 +1034,7 @@ function PL-FC-ENTAILS?(KB, q) returns true or false
 
 <br>
 
-* We use the word fluent (from the Latin fluens, flowing) to refer an aspect of the world that changes.
+* We use the word fluent (from the Latin fluens, flowing) to refer to an aspect of the world that changes.
 
 * This specific manifestation of the frame problem is sometimes called the representational frame problem.
 
@@ -1048,7 +1048,7 @@ function PL-FC-ENTAILS?(KB, q) returns true or false
 
 <br>
 
-> 👾 *Truth tables as a method of testing validity or unsatisfiability in propositional logic were introduced independently by Emil Post (1921) and Ludwig Wittgenstein (1922). In the 1930s, a great deal of progress was made on inference methods for first-order logic. In particular, Godel (1930) showed that a complete procedure for inference in first-order logic could be obtained via a reduction to propositional logic, using Herbrand’s theorem (Herbrand, 1930).*
+> 👾 *Truth tables as a method of testing validity or unsatisfiability in propositional logic were introduced independently by Emil Post (1921) and Ludwig Wittgenstein (1922). In the 1930s, a great deal of progress was made on inference methods for first-order logic. In particular, Gödel (1930) showed that a complete procedure for inference in first-order logic could be obtained via a reduction to propositional logic, using Herbrand’s theorem (Herbrand, 1930).*
 
 <br>
 
@@ -1137,7 +1137,7 @@ OPERATOR PRECEDENCE : ¬, = , ∧, ∨, ⇒, ⇔
 
 <br>
 
-> 👾 *An ontology in AI is a machine-readable knowledge model that defines concepts, their properties, and their relationships so intelligent system can understand and reason about information.*
+> 👾 *An ontology in AI is a machine-readable knowledge model that defines concepts, their properties, and their relationships so intelligent systems can understand and reason about information.*
 
 <br>
 
@@ -1179,11 +1179,11 @@ OPERATOR PRECEDENCE : ¬, = , ∧, ∨, ⇒, ⇔
 
 * Universal Instantiation -> we can infer any sentence obtained by substituting a ground term (a term without variables) for the variable.
 
-*  Existential Instantiation, the variable is replaced by a single new constant symbol -> applying the existential instantiation rule just gives a name to that object -> the new name is called a Skolem constant -> the new knowledge base is not logically equivalent to the old, but it can be shown to be inferentially equivalent in the sense that it is satisfiable exactly when the original knowledge base is satisfiable.
+* Existential Instantiation, the variable is replaced by a single new constant symbol -> applying the existential instantiation rule just gives a name to that object -> the new name is called a Skolem constant -> the new knowledge base is not logically equivalent to the old, but it can be shown to be inferentially equivalent in the sense that it is satisfiable exactly when the original knowledge base is satisfiable.
 
 <br>
 
-> ⭐️ *In logic, entailment is the relationship where the truth of one statement (or set of statements) guarantees the truth of another statement). Semantic entailment is based on meaning or truth of all interpretations (models). Syntactic derivation is based on formal proof rules. For sound and complete logical systems, these notions coincide.*
+> ⭐️ *In logic, entailment is the relationship where the truth of one statement (or set of statements) guarantees the truth of another statement. Semantic entailment is based on meaning or truth of all interpretations (models). Syntactic derivation is based on formal proof rules. For sound and complete logical systems, these notions coincide.*
 
 <br>
 
@@ -1195,7 +1195,7 @@ OPERATOR PRECEDENCE : ¬, = , ∧, ∨, ⇒, ⇔
 
 <br>
 
-> *Generalized Modus Ponems is an inference rule combining multiple premises with variable substitution (unification) used in first-order logic, rule-based expert systems, and forward-chaining and backward-chaining inference algorithms.*
+> *Generalized Modus Ponens is an inference rule combining multiple premises with variable substitution (unification) used in first-order logic, rule-based expert systems, and forward-chaining and backward-chaining inference algorithms.*
 
 <br>
 
@@ -1209,7 +1209,7 @@ OPERATOR PRECEDENCE : ¬, = , ∧, ∨, ⇒, ⇔
 
 * Predicate indexing is useful when there are many predicate symbols but only a few clauses for each symbol.
 
-* Subsumption lattice -> the child of any node in the lattice is obtained from its parent by a single substitution; and the “highest” common descendant of any two nodes is the result of applying their most general unifier. The portion of the lattice above any ground fact can be constructed systematically.  Function symbols and variables in the sentences to be stored introduce still more interesting lattice structures.
+* Subsumption lattice -> the child of any node in the lattice is obtained from its parent by a single substitution; and the “highest” common descendant of any two nodes is the result of applying their most general unifier. The portion of the lattice above any ground fact can be constructed systematically. Function symbols and variables in the sentences to be stored introduce still more interesting lattice structures.
 
 * For a predicate with n arguments, however, the lattice contains O(2^n) nodes. 
 
@@ -1230,7 +1230,7 @@ Greedy(y).
 ```
 <br>
 
-*  Three possible sources of inefficiency for forward-chaining algorithm: 1) the “inner loop” of the algorithm involves finding all possible unifiers such that the premise of a rule unifies with a suitable set of facts in the knowledge base (pattern matching).; 2) the algorithm rechecks every rule on every iteration to see whether its premises are satisfied, even if very few additions are made to the knowledge base on each iteration.; 3) the algorithm might generate many facts that are irrelevant to the goal. 
+* Three possible sources of inefficiency for forward-chaining algorithm: 1) the “inner loop” of the algorithm involves finding all possible unifiers such that the premise of a rule unifies with a suitable set of facts in the knowledge base (pattern matching); 2) the algorithm rechecks every rule on every iteration to see whether its premises are satisfied, even if very few additions are made to the knowledge base on each iteration; 3) the algorithm might generate many facts that are irrelevant to the goal. 
 
 * We can express every finite-domain CSP as a single definite clause together with some associated ground facts. Matching a definite clause against a set of facts is NP-hard. -> forward chaining has an NP-hard matching problem in its inner loop but a data complexity that is polynomial.
 
@@ -1240,7 +1240,7 @@ Greedy(y).
 
 <br>
 
-> 👾 *The rete algorithm preprocesses the set of rules in the knowledge base to construct a sort of dataflow network in which each node is a literal from rule premise. Variable bindings flow through the network and are filtered out when they fail to match a literal.  If two literals in a rule share a variable, then the bindings from each literal are filtered through an equality node.*
+> 👾 *The rete algorithm preprocesses the set of rules in the knowledge base to construct a sort of dataflow network in which each node is a literal from rule premise. Variable bindings flow through the network and are filtered out when they fail to match a literal. If two literals in a rule share a variable, then the bindings from each literal are filtered through an equality node.*
 
 <br>
 
@@ -1282,7 +1282,7 @@ Greedy(y).
 
 <br>
 
-> *Skolemination is a method used to eliminate existential quantifiers by replacing quantified variables with Skolem constants or functions.*
+> *Skolemization is a method used to eliminate existential quantifiers by replacing quantified variables with Skolem constants or functions.*
 
 <br>
 

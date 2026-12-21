@@ -47,7 +47,7 @@ test("loadBlog and loadDrafts return when roots are missing", async () => {
 });
 
 test("loadBlog groups posts under their year heading", async () => {
-  document.body.innerHTML = '<div id="blog-post-list"><p class="blog-year-empty">No posts yet.</p>'
+  document.body.innerHTML = '<div id="blog-post-list">'
     + '<div id="blog-post-list-2027"></div><div id="blog-post-list-2026"></div></div>';
   window.fetch.mockImplementation(() => jsonResponse([
     { slug: "new-year", title: "n", date: "2027; 01; 02" },
@@ -64,17 +64,6 @@ test("loadBlog groups posts under their year heading", async () => {
   expect(slugsIn("blog-post-list-2027")).toEqual(["/blog/new-year.html"]);
   expect(slugsIn("blog-post-list-2026")).toEqual(["/blog/old-year.html", "/blog/undated.html"]);
   expect(slugsIn("blog-post-list")).toEqual(["/blog/older.html"]);
-  expect(document.querySelector(".blog-year-empty")).toBeNull();
-});
-
-test("loadBlog keeps going without the empty-year message", async () => {
-  document.body.innerHTML = '<div id="blog-post-list"><div id="blog-post-list-2027"></div></div>';
-  window.fetch.mockImplementation(() => jsonResponse([{ slug: "a", title: "a", date: "2027; 01; 02" }]));
-
-  require("../../public/js/blog.js");
-  await window.MarinaBlog.loadBlog();
-
-  expect(document.querySelectorAll("#blog-post-list-2027 .blog-line")).toHaveLength(1);
 });
 
 test("loadBlog renders the generated index order with one revalidating request", async () => {

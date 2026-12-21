@@ -22,7 +22,7 @@ As always, please remember our rules:
 <br>
 
 :::ps
-Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api schema --json` and `herdr config check`) in December 2026. Herdr moves fast, so check the field names on your version before trusting my [`jq`](https://jqlang.org/) paths.
+Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api schema --json`, and `herdr config check`) in December 2026. Herdr moves fast, so check the field names on your version before trusting my [`jq`](https://jqlang.org/) paths.
 :::
 
 <br>
@@ -45,7 +45,7 @@ Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api sch
 | :--- | :--- | :--- |
 | **Hub** | `prefix+a` | a gum menu in a Herdr popup: every action below from one key |
 | **Switch** | `prefix+j` | an attention queue: a fuzzy-searchable [fzf](https://github.com/junegunn/fzf) list of all agents, blocked first, with a live preview of each screen |
-| **Agent beside me** | `prefix+alt+c/x/p/o` | Claude Code, Codex, Pi or OpenCode in a split, same directory |
+| **Agent beside me** | `prefix+alt+c/x/p/o` | Claude Code, Codex, Pi, or OpenCode in a split, same directory |
 | **Review** | `prefix+alt+r` | a second opinion on my uncommitted diff from another model family |
 | **Plan** | hub | a task planner turns a rough goal into one crew task or a list of fleet tasks, then launches it |
 | **Crew** | hub | planner → builder → reviewer in one tab, looping until the reviewer approves |
@@ -84,12 +84,12 @@ Everything below was checked against Herdr 0.9.5 (`herdr --help`, `herdr api sch
 
 <br>
 
-- Herdr looks like [tmux](https://singularity.nullstar.fun/tmux-shortcuts-cheatsheet.html) at first glance (workspaces, tabs, panes, a prefix key), and Omarchy's default config even maps tmux's sessions, windows and panes onto it one to one.
+- Herdr looks like [tmux](https://singularity.nullstar.fun/tmux-shortcuts-cheatsheet.html) at first glance (workspaces, tabs, panes, a prefix key), and Omarchy's default config even maps tmux's sessions, windows, and panes onto it one to one.
 - The difference is that it is built around the agents living in the panes:
 
-1️⃣ **It knows the state of every agent.** The sidebar shows each agent as working, blocked (an approval or a question), done or idle, and with the official hooks installed (`herdr integration install claude`, `codex`, `pi`, `opencode`) those states come straight from the agent instead of being guessed from the screen.
+1️⃣ **It knows the state of every agent.** The sidebar shows each agent as working, blocked (an approval or a question), done, or idle, and with the official hooks installed (`herdr integration install claude`, `codex`, `pi`, `opencode`) those states come straight from the agent instead of being guessed from the screen.
 2️⃣ **Everything is a CLI call that returns JSON.** `herdr agent list`, `herdr pane split --direction right --no-focus`, `herdr agent read <name> --source recent-unwrapped`. Agents get stable names (`plan-ab12`), so scripts and other agents can target them.
-3️⃣ **`agent prompt --wait` is the whole orchestration primitive.** It types the prompt, presses enter, and returns when the agent settles back to idle, done or blocked. If the agent never starts working, it says so (`agent_prompt_stalled`) instead of hanging.
+3️⃣ **`agent prompt --wait` is the whole orchestration primitive.** It types the prompt, presses enter, and returns when the agent settles back to idle, done, or blocked. If the agent never starts working, it says so (`agent_prompt_stalled`) instead of hanging.
 4️⃣ **Worktrees are first-class.** `herdr worktree create --branch agent/<task>` makes the checkout *and* a workspace for it, and hands back the pane to start an agent in.
 5️⃣ **It ships a skill for agents.** `herdr --skill` prints the instructions an agent needs to drive Herdr itself, including the safety rules (never close what you didn't create, never answer a dialog without asking).
 

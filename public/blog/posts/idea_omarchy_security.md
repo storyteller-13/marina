@@ -4,7 +4,7 @@ subtitle: Intermediate to Advanced AI Engineers | Today's Word: Safety · Sicher
 date: 2026; 11; 13
 ---
 
-> [🎧](https://www.youtube.com/watch?v=5NckzRLftkU) *"One must still have chaos in oneself to be able to give birth to a dancing star."* — Friedrich Nietzsche on *Thus Spoke Zarathustra*
+> [🎧](https://www.youtube.com/watch?v=5NckzRLftkU) *"One must still have chaos in oneself to be able to give birth to a dancing star."* — Friedrich Nietzsche in *Thus Spoke Zarathustra*
 
 <br>
 

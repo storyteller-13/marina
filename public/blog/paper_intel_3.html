@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -210,7 +209,7 @@
 <p class="blog-poem-attribution">— Emily Dickinson</p>
 </div>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p>Today, we continue our informal discussion of the literature on recursive self-improvement and self-reference in the context of the work we are doing at <strong><a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/"><span class="brand">NULLSTAR</span></a></strong> on self-improving harness engineering (more specifically, on the module <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/paper_intel_3.html">PleiadesOS:TAYGETE</a></strong>).</p>
+<p>Today, we continue our informal discussion of the literature on recursive self-improvement and self-reference in the context of the work we are doing at <strong><a target="_blank" rel="noopener noreferrer" href="https://www.nullstar.games/"><span class="brand">NULLSTAR</span></a></strong> on self-improving harness engineering (more specifically, on the module <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/idea_nullstar.html">PleiadesOS:TAYGETE</a></strong>).</p>
 <p>Across these fifteen 2026 papers, we build on what we explored in <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/paper_intel_2.html">the last post</a></strong> and <strong><a target="_blank" rel="noopener noreferrer" href="https://marina.nullstar.fun/blog/paper_weng.html">earlier this summer</a></strong>, while adding some modern (and very fresh) color to the topic.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>As I go over the material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
@@ -253,7 +252,7 @@
 <li>Component-level revision → mutation to callable procedures or designated modules while keeping surrounding orchestration outside the editable surface.</li>
 </ul>
 <ul>
-<li>Repository-level search → context construction, orchestration loops, execution hooks, recovery, and termination to revision. Control over interactions among harness components, rather than the number of files edited. It extends mutation to the optimizer’s prompts, hooks, and tools.</li>
+<li>Repository-level search → opens context construction, orchestration loops, execution hooks, recovery, and termination to revision. What defines it is control over interactions among harness components, rather than the number of files edited. It extends mutation to the optimizer’s prompts, hooks, and tools.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h3 id="theory-of-harness-self-evolution">Theory of Harness Self-Evolution</h3>
@@ -348,7 +347,7 @@
 <li>Deploying RSI in open-world settings still faces two critical challenges. First, open-world tasks are typically unseen during the harness design phase and novel at test time, leaving no ground-truth verifiers to reliably guide online harness edits. Second, the RSI process remains highly task-specific and fails to generalize to novel scenarios.</li>
 </ul>
 <ul>
-<li>Harness2, a plug-and-play, recursive agent harnessing framework addresses these challenges through two connected levels of recursion: 1) Task-level recursion refines the current task’s harness using a contrastive Propose–Probe–Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion; 2) Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks.</li>
+<li>Harness2, a plug-and-play, recursive agent harnessing framework, addresses these challenges through two connected levels of recursion: 1) Task-level recursion refines the current task’s harness using a contrastive Propose–Probe–Compose step that reliably guides edits without ground-truth verifiers, and can be scaled further via parallel or sequential recursion; 2) Harnessing-level recursion then extracts experience from these edits to update a continual improvement harness, enabling the agent to better adapt to future tasks.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/m-i-3-11.webp" alt="" loading="lazy" decoding="async"></p>
@@ -377,7 +376,7 @@
 <li>Source-level adaptation is a fundamentally more general medium: it is Turing-complete, a strict superset of every text-mutable scope, takes effect deterministically rather than through base-model compliance, and does not erode under long-context drift.</li>
 </ul>
 <ul>
-<li>OpenClaw have matured from research demonstrations into real-world workers, deployed across Slack, Discord, web, and other channels to complete complex multi-step tasks for users. Yet once deployed, they remain largely static: they do not learn from how they are actually used, and the same failure modes recur across users until the next human-driven iteration ships a fix.</li>
+<li>Agents such as OpenClaw have matured from research demonstrations into real-world workers, deployed across Slack, Discord, web, and other channels to complete complex multi-step tasks for users. Yet once deployed, they remain largely static: they do not learn from how they are actually used, and the same failure modes recur across users until the next human-driven iteration ships a fix.</li>
 </ul>
 <ul>
 <li>A wave of self-evolving agents has emerged in response, letting agents evolve themselves after deployment. These systems leave one layer untouched. Their evolution scope is bounded to text-mutable artifacts—skill files, prompt configurations, memory schemas, and at most workflow graphs; the agent harness—routing, state management, dispatch, hooks, mediator, session lifecycle — is never modified by the agent itself.</li>
@@ -632,7 +631,7 @@
 <p><img src="/blog/assets/m-i-3-26.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>✨ By providing a structured framework for understanding and designing self-evolving agents, this survey establishes a roadmap for advancing more adaptive, capable, robust, and versatile agentic systems in both research and real-world deployments, and ultimately sheds light on the realization of <em>Artificial Super Intelligence</em> (ASI) where agents evolve autonomously and perform beyond human-level intelligence across a wide array of tasks.✨</li>
+<li>✨ By providing a structured framework for understanding and designing self-evolving agents, this survey establishes a roadmap for advancing more adaptive, capable, robust, and versatile agentic systems in both research and real-world deployments, and ultimately sheds light on the realization of <em>Artificial Super Intelligence</em> (ASI) where agents evolve autonomously and perform beyond human-level intelligence across a wide array of tasks. ✨</li>
 </ul>
 <ul>
 <li>Analyze the mechanisms contributing to the self-evolving paradigm ranging from proto-evolution (e.g., iterative bootstrapping or feedback-driven prompting) to strong self-evolution (fully autonomous diagnosis and reconfiguration), allowing us to provide a comprehensive view of how diverse methods contribute to the &quot;What, When, and How&quot; of the paradigm’s progression toward full autonomy.</li>
@@ -663,7 +662,7 @@
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/deepseek-ai/DeepInfer">DeepInfer: the high-performance inference framework that powers DeepSeek&#39;s large-scale production services</a></strong> (also, check <strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/deepseek-ai/deepseek-harness">DeepSeek Harness (dsh): agent harness developed by DeepSeek AI and built on an everything-is-a-plugin architecture</a></strong>)</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/superradcompany/microsandbox">microsandbox: runs untrusted workloads inside fast, local microVMs: AI agents, user code, plugins, CI jobs, dev environments, scrapers, and automation</a></strong> (built on <strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/harbor-framework/harbor">harbor: framework for evaluating and improving agents</a></strong>)</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/togethercomputer/HybridAgent">Hybrid Reasoning Agents: LLM Agents that Think in latent space, Act through text</a></strong></li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/MaxBittker/runebench">runbench: benchmark long horizon problem solving in an MMO</a></strong></li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/MaxBittker/runebench">runebench: benchmark long horizon problem solving in an MMO</a></strong></li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/uji-labs/uji">uji: a small lightweight composable coding harness in Lua</a></strong></li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>

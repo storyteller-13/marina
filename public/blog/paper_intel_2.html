@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -207,7 +206,7 @@
 <p>As I go over today&#39;s material, below are my highlights — with a moderate attempt at coherence — for my personal inventory (and perhaps as a way to connect with other friendly AI scientists and builders out there who love talking about the same things). As always, please remember our rules:</p>
 <p><strong>🤖 If you see a 👾, it means I found something particularly cool or learned something new.</strong><br><strong>🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.</strong><br><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#gödel-machines-self-referential-universal-problem-solvers-making-provably-optimal-self-improvements-j-schmidhuber-2006">🦾 Gödel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements (J. Schmidhuber, 2006)</a></li><li><a href="#open-problems-in-universal-induction-intelligence-m-hutter-2009">🦾 Open Problems in Universal Induction &amp; Intelligence (M. Hutter, 2009)</a></li><li><a href="#gödel-agent-a-self-referential-agent-framework-for-recursively-self-improvement-x-yin-et-al-2025">🦾 Gödel Agent: A Self-Referential Agent Framework for Recursively Self-Improvement (X. Yin et al., 2025)</a></li><li><a href="#the-darwin-gödel-machine-ai-that-improves-itself-by-rewriting-its-own-code-sakana-ai-2025">🦾 The Darwin Gödel Machine: AI that improves itself by rewriting its own code (Sakana AI, 2025)</a></li><li><a href="#huxley-gödel-machine-human-level-coding-agents-development-by-an-approximation-of-optimal-self-improving-machine-w-wang-et-al-2025">🦾 Huxley-Gödel Machine: Human-Level Coding Agents Development by an Approximation of Optimal Self-Improving Machine (W. Wang et al., 2025)</a></li><li><a href="#darwinx-evolving-agent-harnesses-through-natural-selection-y-zhang-et-al-2026">🦾 DarwinX: Evolving Agent Harnesses Through Natural Selection (Y. Zhang et al., 2026)</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#gödel-machines-self-referential-universal-problem-solvers-making-provably-optimal-self-improvements-j-schmidhuber-2006">🦾 Gödel Machines: Self-Referential Universal Problem Solvers Making Provably Optimal Self-Improvements (J. Schmidhuber, 2006)</a></li><li><a href="#open-problems-in-universal-induction-intelligence-m-hutter-2009">🦾 Open Problems in Universal Induction &amp; Intelligence (M. Hutter, 2009)</a></li><li><a href="#gödel-agent-a-self-referential-agent-framework-for-recursive-self-improvement-x-yin-et-al-2025">🦾 Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement (X. Yin et al., 2025)</a></li><li><a href="#the-darwin-gödel-machine-ai-that-improves-itself-by-rewriting-its-own-code-sakana-ai-2025">🦾 The Darwin Gödel Machine: AI that improves itself by rewriting its own code (Sakana AI, 2025)</a></li><li><a href="#huxley-gödel-machine-human-level-coding-agents-development-by-an-approximation-of-optimal-self-improving-machine-w-wang-et-al-2025">🦾 Huxley-Gödel Machine: Human-Level Coding Agents Development by an Approximation of Optimal Self-Improving Machine (W. Wang et al., 2025)</a></li><li><a href="#darwinx-evolving-agent-harnesses-through-natural-selection-y-zhang-et-al-2026">🦾 DarwinX: Evolving Agent Harnesses Through Natural Selection (Y. Zhang et al., 2026)</a></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -314,7 +313,7 @@
 <li>✨ The initial input to the Gödel machine is the representation of a connected graph with a large number of nodes linked by edges of various lengths. Within given time <code>T</code> it should find a cyclic path connecting all nodes. The only real-valued reward will occur at time <code>T</code>. It equals <code>1</code> divided by the length of the best path found so far (<code>0</code> if none was found). There are no other inputs. The by-product of maximizing expected reward is to find the shortest path findable within the limited time, given the initial bias. ✨</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<blockquote><p><em>Gödel Machine vs Universal Search → Unlike the fully self-referential Gödel machine, Levin’s Universal Search has a hardwired, unmodifiable meta-algorithm that cannot improve itself. It is asymptotically optimal for inversion problems whose solutions can be quickly verified in <code>O(n)</code> time (where <code>n</code> is the solution size), but it will always suffer from the same huge constant slowdown factors (typically <code>&gt;&gt; 101000</code>) buried in the <code>O()</code>-notation. The Gödel machine is applicable to general lifelong reinforcement learning tasks where Universal Search is not asymptotically optimal, and not even applicable, since in RL the evaluation of some behavior’s value in principle consumes the learner’s entire life.</em></p></blockquote>
+<blockquote><p><em>Gödel Machine vs Universal Search → Unlike the fully self-referential Gödel machine, Levin’s Universal Search has a hardwired, unmodifiable meta-algorithm that cannot improve itself. It is asymptotically optimal for inversion problems whose solutions can be quickly verified in <code>O(n)</code> time (where <code>n</code> is the solution size), but it will always suffer from the same huge constant slowdown factors (typically <code>≫ 10^1000</code>) buried in the <code>O()</code>-notation. The Gödel machine is applicable to general lifelong reinforcement learning tasks where Universal Search is not asymptotically optimal, and not even applicable, since in RL the evaluation of some behavior’s value in principle consumes the learner’s entire life.</em></p></blockquote>
 <blockquote><p><em>Gödel Machine vs AIXI → Unlike Gödel machines, Hutter’s recent AIXI model generally needs unlimited computational resources per input update. It combines Solomonoff’s universal prediction scheme with an <code>expectimax</code> computation. While AIXI clarifies certain theoretical limits of machine learning, it is computationally intractable, especially when <code>M</code> includes all computable distribution.</em></p></blockquote>
 <blockquote><p><em>Gödel Machine vs <code>HSEARCH</code> and <code>AIXI(t,l)</code> → Hutter’s non-self-referential but still <code>O()</code>-optimal ‘fastest’ algorithm for all well-defined problems <code>HSEARCH</code> uses a hardwired brute force proof searcher and ignores the costs of proof search. Hutter’s <code>AIXI(t,l)</code> is related. In discrete cycle <code>k = 1, 2, 3, . . .</code> of <code>AIXI(t,l)</code>’s lifetime, action <code>y(k)</code> results in perception <code>x(k)</code> and reward <code>r(k)</code>, where all quantities may depend on the complete history. The theorem provers of <code>HSEARCH</code> and <code>AIXI(t,l)</code> are hardwired, non-self-referential, unmodifiable meta-algorithms that cannot improve themselves. It is the self-referential aspects of the Gödel machine that relieve us of much of the burden of careful algorithm design required for <code>AIXI(t,l)</code> and <code>HSEARCH</code>.</em></p></blockquote>
 <blockquote><p>✨ <em>In recent years the topic of consciousness has gained some credibility as a serious research issue, at least in philosophy and neuroscience. However, there is a lack of technical justifications of consciousness: so far nobody has shown that consciousness is really useful for solving problems, although problem solving is considered of central importance in philosophy. The fully self-referential Gödel machine may be viewed as providing just such a technical justification. It is “conscious” or “self-aware” in the sense that its entire behavior is open to self-introspection, and modifiable. It may ‘step outside of itself’ by executing self-changes that are provably good, where the proof searcher itself is subject to analysis and change through the proof techniques it tests.</em> ✨</p></blockquote>
@@ -326,19 +325,19 @@
 <blockquote><p><em>What do we need (from a mathematical point of view) to construct a universal optimal learning agent interacting with an arbitrary unknown environment? The theory, coined AIXI, developed in this decade and says: All you need is Occam, Epicurus, Turing, Bayes, Solomonoff, Kolmogorov, and Bellman: Sequential decision theory (Bellman’s equation) formally solves the problem of rational agents in uncertain worlds if the true environmental probability distribution is known. If the environment is unknown, Bayesians replace the true distribution by a weighted mixture of distributions from some (hypothesis) class. Using the large class of all (semi)measures that are (semi)computable on a Turing machine bears in mind Epicurus, who teaches not to discard any (consistent) hypothesis. In order not to ignore Occam, who would select the simplest hypothesis, Solomonoff defined a universal prior that assigns high/low prior weight to simple/complex environments, where Kolmogorov quantifies complexity. All other concepts and phenomena attributed to intelligence are emergent. All together, this solves all conceptual problems, and “only” computational problems remain.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Intelligence Aspects of AIXI ➡️ Intelligence can have many faces. As argued in, it is plausible that AIXI possesses all or at least most properties an intelligent rational agent should possess. Some of the following properties could and should be investigated mathematically: creativity, problem solving, pattern recognition, classification, learning, induction, deduction, building analogies, optimization, surviving in an environment, language processing, planning.</li>
+<li>Intelligence Aspects of AIXI ➡️ Intelligence can have many faces. As argued in the paper, it is plausible that AIXI possesses all or at least most properties an intelligent rational agent should possess. Some of the following properties could and should be investigated mathematically: creativity, problem solving, pattern recognition, classification, learning, induction, deduction, building analogies, optimization, surviving in an environment, language processing, planning.</li>
 </ul>
 <ul>
 <li>There are many fields that try to understand the phenomenon of intelligence and whose insights help in creating intelligent systems: Cognitive psychology and behaviorism, philosophy of mind, neuroscience, linguistics, anthropology, machine learning, logic, computer science, biological evolution, and others. In computer science, most AI research is bottom-up; extending and improving existing or developing new algorithms and increasing their range of applicability; an interplay between experimentation on toy problems and theory, with occasional real-world applications.</li>
 </ul>
 <ul>
-<li>The agent perspective of AI brings some order and unification in the large variety of problems the fields wants to address, but it is only a framework rather than a complete theory. In the absence of a perfect (stochastic) model of the environment, machine learning techniques are needed and employed. Apart from AIXI, there is no general theory for learning agents. This resulted in an ever increasing number of limited models and algorithms in the past.</li>
+<li>The agent perspective of AI brings some order and unification in the large variety of problems the field wants to address, but it is only a framework rather than a complete theory. In the absence of a perfect (stochastic) model of the environment, machine learning techniques are needed and employed. Apart from AIXI, there is no general theory for learning agents. This resulted in an ever increasing number of limited models and algorithms in the past.</li>
 </ul>
 <ul>
 <li>The information-theoretic approach to AI ➡️ Solomonoff induction and AIXI are mathematical top-down approaches. The price for this generality is that the full models are computationally intractable, and investigations have to be mostly theoretical at this stage. From a different perspective, UAI strictly separates the conceptual and algorithmic AI questions.</li>
 </ul>
 <ul>
-<li>Two analogies may help: Von Neumann’s optimal minimax strategy is a conceptual solution of zero-sum games, but is infeasible for most interesting zero-sum games. Nevertheless most algorithms are based on approximations of this ideal. In Physics, the quest for a “theory of everything” (TOE) lead to extremely successful unified theories, despite their computational intractability. The role of UAI in AI should be understood as analogous to the role of minimax in zero-sum games or of the TOE in Physics.</li>
+<li>Two analogies may help: Von Neumann’s optimal minimax strategy is a conceptual solution of zero-sum games, but is infeasible for most interesting zero-sum games. Nevertheless most algorithms are based on approximations of this ideal. In Physics, the quest for a “theory of everything” (TOE) led to extremely successful unified theories, despite their computational intractability. The role of UAI in AI should be understood as analogous to the role of minimax in zero-sum games or of the TOE in Physics.</li>
 </ul>
 <ul>
 <li>Algorithmic information theory offers answers to the following two key scientific questions: (1) The problem of induction, which is what science itself is mostly about: Induction ≈ finding regularities in data ≈ understanding the world ≈ science. (2) Understanding intelligence, the key property that distinguishes humans from animals and inanimate things. This modern mathematical approach to both questions (1) and (2) is quite different to the more traditional philosophical, logic-based, engineering, psychological, or neurological approaches. Among the few other mathematical approaches, none captures rational intelligence as completely as the AIXI model does. Still, a lot of questions remain open.</li>
@@ -348,7 +347,7 @@
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
-<h1 id="gödel-agent-a-self-referential-agent-framework-for-recursively-self-improvement-x-yin-et-al-2025">🦾 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2410.04444">Gödel Agent: A Self-Referential Agent Framework for Recursively Self-Improvement (X. Yin et al., 2025)</a></h1>
+<h1 id="gödel-agent-a-self-referential-agent-framework-for-recursive-self-improvement-x-yin-et-al-2025">🦾 <a target="_blank" rel="noopener noreferrer" href="https://arxiv.org/pdf/2410.04444">Gödel Agent: A Self-Referential Agent Framework for Recursive Self-Improvement (X. Yin et al., 2025)</a></h1>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/gm2.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -362,19 +361,18 @@
 <li>Experimental results across multiple domains demonstrate that Gödel agents can achieve continuous self-improvement, surpassing manually crafted agents in performance, efficiency, and generalizability.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/gm3.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <blockquote><p><em>Let <code>E ∈ S</code> denote a specific environment state, where <code>S</code> denotes the set of all possible environments the agent will encounter. For example, an environment can be a mathematical problem with ground truth solutions. We denote the policy that an agent follows to solve a problem in the current environment by <code>π ∈ Π</code>, where <code>Π</code> is the set of all possible policies the agent can follow. A hand-designed agent is not capable of updating its policy and following the same policy <code>π</code> all the time, regardless of environmental feedback. In contrast, a meta-learning optimized agent updates its policy based on a meta-learning algorithm <code>I</code> at training time based on the feedback it receives from the environment. A self-referential Gödel Agent updates both the policy <code>π</code> and the meta-learning algorithm <code>I</code> recursively. The main idea is that, after each update, the whole code base of the agent is rewritten to accommodate any possible changes. Here we call this self-updatable meta-learning algorithm <code>I</code> a self-referential learning algorithm.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>The agent&#39;s recursive design requires the specification of an initial agent algorithm <code>(π0, I0)</code>, detailed as follows: 1) A initial agent policy <code>π0</code> to perform the desired task within the environment <code>E</code>, and 2) A self-referential learning algorithm <code>I0</code> for recursively querying an LLM to rewrite its own code based on the environmental feedback.</li>
+<li>The agent&#39;s recursive design requires the specification of an initial agent algorithm <code>(π0, I0)</code>, detailed as follows: 1) An initial agent policy <code>π0</code> to perform the desired task within the environment <code>E</code>, and 2) A self-referential learning algorithm <code>I0</code> for recursively querying an LLM to rewrite its own code based on the environmental feedback.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/gm4.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>The set of actions <code>A</code> for the action function <code>o</code> to execute needs to include the following four actions: 1) <code>self_inspect</code>: Introspect and read the agent’s current algorithm <code>(πt, It)</code>, 2) <code>interact</code>: Interact with the environment by calling the utility function <code>U</code> to assess the performance of the current policy <code>πt</code>, 3) <code>self­_update</code>: Alter and update <code>(πt, It)</code> with an LLM and produce <code>(πt+1, It+1)</code>, 4) <code>continue_improve</code>: If no other actions can be taken, recursively invoke the decision algorithm <code>f</code> to produce new actions.</li>
+<li>The set of actions <code>A</code> for the action function <code>o</code> to execute needs to include the following four actions: 1) <code>self_inspect</code>: Introspect and read the agent’s current algorithm <code>(πt, It)</code>, 2) <code>interact</code>: Interact with the environment by calling the utility function <code>U</code> to assess the performance of the current policy <code>πt</code>, 3) <code>self_update</code>: Alter and update <code>(πt, It)</code> with an LLM and produce <code>(πt+1, It+1)</code>, 4) <code>continue_improve</code>: If no other actions can be taken, recursively invoke the decision algorithm <code>f</code> to produce new actions.</li>
 </ul>
 <ul>
 <li>Gödel Agent achieves self-awareness by inspecting runtime memory, particularly local and global variables in Python. This capability allows the agent to extract and interpret the variables, functions, and classes that constitute both the environment and the agent itself, according to the modular structure of the system. By introspecting these elements, the agent gains an understanding of its own operational state and can adapt accordingly.</li>
@@ -398,7 +396,7 @@
 <blockquote><p>✨ <em>The Darwin Gödel Machine is a self-improving coding agent that rewrites its own code to improve performance on programming tasks. It creates various self-improvements, such as a patch validation step, better file viewing, enhanced editing tools, generating and ranking multiple solutions to choose the best one, and adding a history of what has been tried before (and why it failed) when making new changes.</em> ✨</p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>This first DGM is a coding agent that has the ability to ➡️ 1) Read and Modify Its Own Code: It understands and can modify its own Python codebase to try to self-improve (e.g., adding a new tool, or suggesting a different workflow), 2) Evaluate if the Change Improves Performance: Proposed new versions of itself are evaluated on coding benchmarks (like SWE-bench and Polyglot),  3) Open-endedly Explore the AI Design Space: New agents are added to an ever-expanding archive of interesting agents.</li>
+<li>This first DGM is a coding agent that has the ability to ➡️ 1) Read and Modify Its Own Code: It understands and can modify its own Python codebase to try to self-improve (e.g., adding a new tool, or suggesting a different workflow), 2) Evaluate if the Change Improves Performance: Proposed new versions of itself are evaluated on coding benchmarks (like SWE-bench and Polyglot), 3) Open-endedly Explore the AI Design Space: New agents are added to an ever-expanding archive of interesting agents.</li>
 </ul>
 <ul>
 <li>Harnessing the power of open-ended algorithms, future self-modifications can then branch off from any agent in this growing archive, allowing for parallel exploration of many different evolutionary paths. This open-ended exploration helps DGM discover truly novel solutions and avoid getting trapped in suboptimal designs.</li>
@@ -419,7 +417,7 @@
 <blockquote><p><em>In the context of recursive self-improvement (RSI), a clade, borrowing from Julian Huxley’s evolutionary thinking, can be understood as a lineage of intelligent systems that share a common ancestor but evolve into increasingly differentiated descendants through successive rounds of self-improvement. Each generation inherits the capabilities and modifications of its predecessors while potentially developing new architectures, strategies, and optimization mechanisms. By analogy with biological evolution, an RSI clade could branch into distinct families of self-improving agents, each following its own evolutionary trajectory while retaining traces of its original design.</em></p></blockquote>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Inspired by Huxley’s concept of clade, we propose a metric,  clade-metaproductivity (CMP), that aggregates the benchmark performances of the descendants of an agent as an indicator of its potential for self-improvement. In our self-improving coding agent development setting, access to the true CMP is sufficient to simulate how the Gödel Machine would behave under certain assumptions. We introduce the Huxley-Gödel Machine (HGM), which, by estimating CMP and using it as guidance, searches the tree of self-modifications.</li>
+<li>Inspired by Huxley’s concept of clade, we propose a metric, clade-metaproductivity (CMP), that aggregates the benchmark performances of the descendants of an agent as an indicator of its potential for self-improvement. In our self-improving coding agent development setting, access to the true CMP is sufficient to simulate how the Gödel Machine would behave under certain assumptions. We introduce the Huxley-Gödel Machine (HGM), which, by estimating CMP and using it as guidance, searches the tree of self-modifications.</li>
 </ul>
 <ul>
 <li>A central challenge is how to decide which self-modifications to accept. The Gödel machine offers a theoretically optimal answer: accept only modifications that provably increase the expected long-term utility. While this provides a sound blueprint, its reliance on formal proofs makes it practically challenging.</li>
@@ -449,7 +447,7 @@
 <p><img src="/blog/assets/gm8.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>What is the right selection process for evolving a heterogeneous coding agent? Two failure modes motivate our design. First, path dependence: single-lineage self-editors are biased by early edits and plateau/ Second, cross-task interference: an edit that fixes one family of tasks silently regresses another, so evolution over a mixed task distribution stagnates. The wider the distribution, the sharper the pathology: many prompt and tool changes win on a small subset yet lose on the full benchmark, so the selection criterion must reflect the final benchmark rather than a narrow local objective. Darwin Agent Team respond by isolating variants, keeping task families apart, which contains the interference but leaves the resulting specialists in separate lineages.</li>
+<li>What is the right selection process for evolving a heterogeneous coding agent? Two failure modes motivate our design. First, path dependence: single-lineage self-editors are biased by early edits and plateau. Second, cross-task interference: an edit that fixes one family of tasks silently regresses another, so evolution over a mixed task distribution stagnates. The wider the distribution, the sharper the pathology: many prompt and tool changes win on a small subset yet lose on the full benchmark, so the selection criterion must reflect the final benchmark rather than a narrow local objective. Darwin Agent Team respond by isolating variants, keeping task families apart, which contains the interference but leaves the resulting specialists in separate lineages.</li>
 </ul>
 <ul>
 <li>DarwinX treats self-evolution as selection over harness variants: the archive is the substrate, and the selection rule over it is the contribution. Archives of self-modifying agents are by now common ground, inherited from open-ended and quality-diversity search, and DGM is their most prominent agent-side realization. What such systems leave unsettled is how a candidate earns its place. DGM mutates one parent at a time and scores the child against it, so lineages that solve complementary tasks are never brought back together, and a gain carries no obligation to hold what it displaces. DarwinX makes that obligation explicit: it searches the harness rather than whole-agent code, admits a child only under a preserve-and-extend contract that bounds what a win may cost elsewhere, and recombines complementary specialists across lineages.</li>
@@ -473,7 +471,7 @@
 <p><img src="/blog/assets/gm10.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>The same framework holds across four regimes of increasing separation between evolution signal and test, for an average gain of about 17 points, the model frozen throughout. Terminal-Bench 2.1 rises from 75.5% to 83.2% on GPT-5.5, and to a leaderboard-frontier 84.7% on GPT-5.6 Sol; TerminalWorld held-out from 25 to 28 of 41  tasks, the best result on the split; WebArena-Infinity audit-clean pass@1 from 43.5% to 93.0% as invalid trajectories fall from 293 to 17, so capability and compliance improve together; and Terminal-Bench 2.1 harness run unchanged on SWE-bench Verified reaches 84.2% with no in-domain feedback. TerminalWorld also gives the clearest evidence for the population design: specialists solve 24 to 27 of the held-out tasks, and the merged harness beats every one.</li>
+<li>The same framework holds across four regimes of increasing separation between evolution signal and test, for an average gain of about 17 points, the model frozen throughout. Terminal-Bench 2.1 rises from 75.5% to 83.2% on GPT-5.5, and to a leaderboard-frontier 84.7% on GPT-5.6 Sol; TerminalWorld held-out from 25 to 28 of 41 tasks, the best result on the split; WebArena-Infinity audit-clean pass@1 from 43.5% to 93.0% as invalid trajectories fall from 293 to 17, so capability and compliance improve together; and Terminal-Bench 2.1 harness run unchanged on SWE-bench Verified reaches 84.2% with no in-domain feedback. TerminalWorld also gives the clearest evidence for the population design: specialists solve 24 to 27 of the held-out tasks, and the merged harness beats every one.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>

@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -213,7 +212,7 @@
 <p>As always, please remember the rules:</p>
 <p><strong>🤖 If these notes look cool to you, it&#39;s your ✦moral duty✦ to read the original resources.</strong><br><strong>🤖 Just another blog, but not your usual blog: they&#39;re living notes that I change as I fancy.</strong></p>
 <div class="blog-spacer" aria-hidden="true"></div>
-<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-a-data-layer-and-not-just-rag-or-just-memory">🦑 Why a Data Layer, and Not &quot;Just RAG&quot; or &quot;Just Memory&quot;</a></li><li><a href="#architecture">🦑 Architecture</a></li><li><a href="#ingestion">🦑 Ingestion</a></li><li><a href="#bedrock">🦑 Bedrock</a><ul><li><a href="#converse-inference-profiles-and-iam">Converse, inference profiles, and IAM</a></li><li><a href="#structured-output-by-forcing-a-tool-call">Structured output by forcing a tool call</a></li><li><a href="#never-trust-the-model-s-output-types">Never trust the model&#39;s output types</a></li><li><a href="#truncation-is-a-signal-not-an-error">Truncation is a signal, not an error</a></li><li><a href="#merging-chunk-results-into-document-facts">Merging chunk results into document facts</a></li><li><a href="#grounding-never-trust-a-page-number">Grounding: never trust a page number</a></li><li><a href="#throughput-throttling-and-retries">Throughput, throttling and retries</a></li><li><a href="#prompt-caching">Prompt caching</a></li><li><a href="#embeddings">Embeddings</a></li><li><a href="#batch-inference">Batch inference</a></li></ul></li><li><a href="#the-data-layer">🦑 The Data Layer</a><ul><li><a href="#the-schema">The schema</a></li><li><a href="#two-clocks">Two clocks</a></li><li><a href="#entity-resolution">Entity resolution</a></li><li><a href="#projection-derive-diff-apply">Projection: derive, diff, apply</a></li><li><a href="#parts-lists-as-snapshots">Parts lists as snapshots</a></li><li><a href="#the-memory-tools">The memory tools</a></li></ul></li><li><a href="#search-that-respects-identifiers">🦑 Search That Respects Identifiers</a></li><li><a href="#mcp-the-agent-s-contract">🦑 MCP: The Agent&#39;s Contract</a></li><li><a href="#testing-an-llm-pipeline-without-calling-the-llm">🦑 Testing an LLM Pipeline Without Calling the LLM</a></li><li><a href="#the-production-shape">🦑 The Production Shape</a></li><li><a href="#agent-memory-on-top">🦑 Agent Memory on Top</a><ul><li><a href="#runs-become-memory">Runs become memory</a></li><li><a href="#ideas-worth-borrowing-from-memory-systems">Ideas worth borrowing from memory systems</a></li></ul></li><li><a href="#five-ways-to-build-it-and-how-to-choose">🦑 Five Ways to Build It, and How to Choose</a><ul><li><a href="#measure-every-path-the-same-way">Measure every path the same way</a></li><li><a href="#a-phased-plan">A phased plan</a></li></ul></li><li><a href="#open-questions">🦑 Open Questions</a></li><li><a href="#running-it">🦑 Running It</a></li></ul></nav>
+<nav class="post-summary" aria-label="Summary"><p><strong>Summary</strong></p><ul><li><a href="#why-a-data-layer-and-not-just-rag-or-just-memory">🦑 Why a Data Layer, and Not &quot;Just RAG&quot; or &quot;Just Memory&quot;</a></li><li><a href="#architecture">🦑 Architecture</a></li><li><a href="#ingestion">🦑 Ingestion</a></li><li><a href="#bedrock">🦑 Bedrock</a><ul><li><a href="#converse-inference-profiles-and-iam">Converse, inference profiles, and IAM</a></li><li><a href="#structured-output-by-forcing-a-tool-call">Structured output by forcing a tool call</a></li><li><a href="#never-trust-the-model-s-output-types">Never trust the model&#39;s output types</a></li><li><a href="#truncation-is-a-signal-not-an-error">Truncation is a signal, not an error</a></li><li><a href="#merging-chunk-results-into-document-facts">Merging chunk results into document facts</a></li><li><a href="#grounding-never-trust-a-page-number">Grounding: never trust a page number</a></li><li><a href="#throughput-throttling-and-retries">Throughput, throttling, and retries</a></li><li><a href="#prompt-caching">Prompt caching</a></li><li><a href="#embeddings">Embeddings</a></li><li><a href="#batch-inference">Batch inference</a></li></ul></li><li><a href="#the-data-layer">🦑 The Data Layer</a><ul><li><a href="#the-schema">The schema</a></li><li><a href="#two-clocks">Two clocks</a></li><li><a href="#entity-resolution">Entity resolution</a></li><li><a href="#projection-derive-diff-apply">Projection: derive, diff, apply</a></li><li><a href="#parts-lists-as-snapshots">Parts lists as snapshots</a></li><li><a href="#the-memory-tools">The memory tools</a></li></ul></li><li><a href="#search-that-respects-identifiers">🦑 Search That Respects Identifiers</a></li><li><a href="#mcp-the-agent-s-contract">🦑 MCP: The Agent&#39;s Contract</a></li><li><a href="#testing-an-llm-pipeline-without-calling-the-llm">🦑 Testing an LLM Pipeline Without Calling the LLM</a></li><li><a href="#the-production-shape">🦑 The Production Shape</a></li><li><a href="#agent-memory-on-top">🦑 Agent Memory on Top</a><ul><li><a href="#runs-become-memory">Runs become memory</a></li><li><a href="#ideas-worth-borrowing-from-memory-systems">Ideas worth borrowing from memory systems</a></li></ul></li><li><a href="#five-ways-to-build-it-and-how-to-choose">🦑 Five Ways to Build It, and How to Choose</a><ul><li><a href="#measure-every-path-the-same-way">Measure every path the same way</a></li><li><a href="#a-phased-plan">A phased plan</a></li></ul></li><li><a href="#open-questions">🦑 Open Questions</a></li><li><a href="#running-it">🦑 Running It</a></li></ul></nav>
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -440,7 +439,7 @@ def _pdf_chunk(data: bytes, page_texts: dict[int, str], first: int, last: int) -
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li><strong>Converse document names have rules.</strong> A document block&#39;s <code>name</code> only allows letters, digits, single spaces, hyphens, parentheses and brackets, so <code>Q3 BOM (final)_v2.pdf</code> is rejected as is. I name blocks after the slice (<code>pages 1-8</code>) and put the real filename in the prompt.</li>
+<li><strong>Converse document names have rules.</strong> A document block&#39;s <code>name</code> only allows letters, digits, single spaces, hyphens, parentheses, and brackets, so <code>Q3 BOM (final)_v2.pdf</code> is rejected as is. I name blocks after the slice (<code>pages 1-8</code>) and put the real filename in the prompt.</li>
 <li><strong>Text is indexed too.</strong> Each page (or ~1 KB of prose, or 20 spreadsheet rows) also becomes a <em>passage</em> in a full-text index, so agents can still find context the extractor didn&#39;t turn into a record.</li>
 <li><strong>Two text extractions, two jobs.</strong> Plain text feeds passages and page grounding; layout-preserving text (<code>extraction_mode=&quot;layout&quot;</code>, which keeps table columns apart) is what the model gets when a slice is too large to attach as a PDF.</li>
 </ul>
@@ -603,7 +602,7 @@ def attribute_pages(parts: list[Part], page_texts: dict[int, str]) -&gt; None:
             part.page = min(hits, key=lambda p: abs(p - (part.page or p)))
 </code></pre>
 <div class="blog-spacer" aria-hidden="true"></div>
-<h3 id="throughput-throttling-and-retries">Throughput, throttling and retries</h3>
+<h3 id="throughput-throttling-and-retries">Throughput, throttling, and retries</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>Three chunks of a document run concurrently, and two documents at a time: gentle enough for default quotas.</li>
@@ -709,7 +708,7 @@ bedrock.create_model_invocation_job(
 <h3 id="the-schema">The schema</h3>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Three tables, on top of <code>documents</code>, <code>parts</code> and <code>passages</code>:</li>
+<li>Three tables, on top of <code>documents</code>, <code>parts</code>, and <code>passages</code>:</li>
 </ul>
 <pre><code class="language-sql">
 CREATE TABLE entities (
@@ -1134,7 +1133,7 @@ def walk(entity_id: int, as_of: str | None = None, known_at: str | None = None,
 </ol>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Two transports, same tools:</li>
+<li>Two transports, same tools, and what the HTTP side needs:</li>
 </ul>
 <ol class="emoji-list emoji-list--nested">
 <li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text"><strong>stdio</strong> for local MCP clients (desktop assistants, IDEs, agent frameworks), configured with the usual <code>mcpServers</code> entry pointing at <code>.venv/bin/adl-mcp</code>.</span></li>
@@ -1218,7 +1217,7 @@ def test_two_clocks(pipe, samples):
 <li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text"><strong>Queue</strong>: an S3 event notification lands on <strong>SQS</strong>, with a <strong>dead-letter queue</strong> for poison files. Retries become free, and a broken PDF parks itself instead of blocking the line.</span></li>
 <li><span class="emoji-list-num">3️⃣</span><span class="emoji-list-text"><strong>Workers</strong>: an orchestrator (a sensor that drains the queue, or plain SQS consumers) parses and chunks. Partition work by load day or batch, <strong>not per document</strong>: per-document partitions do not survive millions of documents.</span></li>
 <li><span class="emoji-list-num">4️⃣</span><span class="emoji-list-text"><strong>Bronze</strong>: originals in S3, plus raw tables in <strong><a target="_blank" rel="noopener noreferrer" href="https://iceberg.apache.org/">Apache Iceberg</a></strong> (for example on S3 Tables), each load recorded in a ledger. The <code>arrivals</code> table <em>is</em> that ledger.</span></li>
-<li><span class="emoji-list-num">5️⃣</span><span class="emoji-list-text"><strong>Silver</strong>: <strong><a target="_blank" rel="noopener noreferrer" href="https://www.getdbt.com/">dbt</a></strong> types, conforms and joins, and this is where entity resolution against registries lives.</span></li>
+<li><span class="emoji-list-num">5️⃣</span><span class="emoji-list-text"><strong>Silver</strong>: <strong><a target="_blank" rel="noopener noreferrer" href="https://www.getdbt.com/">dbt</a></strong> types, conforms, and joins, and this is where entity resolution against registries lives.</span></li>
 <li><span class="emoji-list-num">6️⃣</span><span class="emoji-list-text"><strong>Enrich</strong>: Bedrock writes one structured record per document (on demand for new files, batch for backfills).</span></li>
 <li><span class="emoji-list-num">7️⃣</span><span class="emoji-list-text"><strong>Facts</strong>: the link table, with exactly the schema above, as an Iceberg table. Iceberg&#39;s own snapshots give you a third, physical clock for free.</span></li>
 <li><span class="emoji-list-num">8️⃣</span><span class="emoji-list-text"><strong>Gold</strong>: marts copied into a serving store (Postgres for rows and the link table&#39;s current slice, OpenSearch for hybrid search).</span></li>
@@ -1240,7 +1239,7 @@ def test_two_clocks(pipe, samples):
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>The most underrated source of memory is the agent&#39;s own work.</li>
-<li>If every agent run, its steps, its verdicts and what it is <code>waiting_on</code> are recorded in a <strong>run ledger</strong>, and that ledger flows into the lakehouse like any other source (hourly, through the data API, with identities hashed), memory gets new kinds of links for free:</li>
+<li>If every agent run, its steps, its verdicts, and what it is <code>waiting_on</code> are recorded in a <strong>run ledger</strong>, and that ledger flows into the lakehouse like any other source (hourly, through the data API, with identities hashed), memory gets new kinds of links for free:</li>
 </ul>
 <ul>
 <li>a run <strong>is about</strong> an entity (resolved to its opaque id, behind row-level access control);</li>
@@ -1370,7 +1369,7 @@ def test_two_clocks(pipe, samples):
 <tr>
 <td><strong>Temporal KG engine</strong></td>
 <td>each arrival sent as an episode; an LLM extracts</td>
-<td>Graphiti on Neo4j, FalkorDB or Kuzu</td>
+<td>Graphiti on Neo4j, FalkorDB, or Kuzu</td>
 <td>semantic + keyword + graph walk</td>
 <td>bi-temporal edges, built in</td>
 </tr>

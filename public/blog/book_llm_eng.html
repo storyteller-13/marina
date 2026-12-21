@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -218,7 +217,7 @@
 <li>Introduction and several examples of how to use ZenML for orchestrating ML pipelines, storing and versioning ML pipelines as outputs, and attaching metadata to artifacts for better observability (an artifact is any file produced during the machine learning lifecycle, such as datasets, trained models, checkpoints, or logs).</li>
 </ul>
 <ul>
-<li>FTI pipeline: 1) Feature (Pandas, Polars, Spark, DBT, Flink, Bytewax); 2) Training (PyTorch, TensorFlow, Scikit-Learn, XGBoost, Jax); 3) Inference (PyTorch, TensorFlow, Skit-Learn, XGBoost, Jax).</li>
+<li>FTI pipeline: 1) Feature (Pandas, Polars, Spark, DBT, Flink, Bytewax); 2) Training (PyTorch, TensorFlow, Scikit-Learn, XGBoost, Jax); 3) Inference (PyTorch, TensorFlow, Scikit-Learn, XGBoost, Jax).</li>
 </ul>
 <ul>
 <li>Use <a target="_blank" rel="noopener noreferrer" href="https://github.com/comet-ml/opik">CometML&#39;s Opik</a> for prompt monitoring, or <a target="_blank" rel="noopener noreferrer" href="https://langfuse.com">Langfuse</a>, or <a target="_blank" rel="noopener noreferrer" href="https://rungalileo.io">Galileo</a>, or <a target="_blank" rel="noopener noreferrer" href="https://www.langchain.com/langsmith">LangSmith</a>.</li>
@@ -237,7 +236,7 @@
 <li>Fundamental problems that RAG solves: 1) Hallucinations, 2) Old or private information -&gt; Any LLM is bound to understand the data it was trained on (parameterized knowledge). Even if the LLM can perfectly answer what happened in the past, it won&#39;t have access to the newest data or any other external sources on which it wasn&#39;t trained.</li>
 </ul>
 <ul>
-<li>A <a target="_blank" rel="noopener noreferrer" href="https://huyenchip.com/2024/07/25/genai-platform.html">RAG system is composed of three modules independent of each other</a>: 1) Ingestion pipeline (batch or streaming pipeline used to populate the vector DB), 2) Retrieval pipeline (queries the vector DB and retrieves relevant entries to the user&#39;s input), and 3) Generation pipeline (uses the retrieved data to augment the prompt and an LLM to generate answers - by the top K&#39;s most similar entries, comparing the embeddings from the vector storage with the user&#39;s input vector and by using a distance metric to compare two vectors (Euclidean, Manhattan, or cosine distance).</li>
+<li>A <a target="_blank" rel="noopener noreferrer" href="https://huyenchip.com/2024/07/25/genai-platform.html">RAG system is composed of three modules independent of each other</a>: 1) Ingestion pipeline (batch or streaming pipeline used to populate the vector DB), 2) Retrieval pipeline (queries the vector DB and retrieves relevant entries to the user&#39;s input), and 3) Generation pipeline (uses the retrieved data to augment the prompt and an LLM to generate answers - by the top K&#39;s most similar entries, comparing the embeddings from the vector storage with the user&#39;s input vector and by using a distance metric to compare two vectors (Euclidean, Manhattan, or cosine distance)).</li>
 </ul>
 <ul>
 <li>One-hot encoding converts categorical variables into a binary matrix representation. Each category is represented as a unique binary vector. For each categorical variable, a binary vector is created with a length equal to the number of unique categories, where all values are zero except for the index corresponding to the specific category, which is set to one. It can lead to a high-dimensional feature space if the categorical variable has many unique values, making the method impractical.</li>
@@ -268,7 +267,7 @@
 <li>Memory usage depends on several factors, including model size, training techniques, and optimization methods. At its simplest, using a single-GPU setting, the memory required can be estimated using the following formula: Memory = parameters + gradients + optimizer states + activations.</li>
 </ul>
 <ul>
-<li>For a basic setup using 32-bit floating point (fp32) precision, we can estimate: 1) Parameters: Learnable weights and biases (weights in the attention mechanisms, feed-forward layers, and embedding layers - cost: 4 bytes/parameter (FP32) or 2 bytes/parameter (FP16/BF16)); 2) Gradients: the partial derivatives of the loss function with respect to each model parameter (cost: 4 bytes/parameter); 3) Optimizer states: additional values maintained by optimization algorithms like Adam or AdamW (help in adapting the learning rate for each parameter and navigating the loss landscape more effectively - cost: 8 bytes/parameter); 4) Activations: the intermediate outputs of each layer in the neural network during the forward pass(e.g., the outputs of attention mechanisms, feed-forward layers, and normalization layers - cost: variable, but often negligible for small batch sizes).</li>
+<li>For a basic setup using 32-bit floating point (fp32) precision, we can estimate: 1) Parameters: Learnable weights and biases (weights in the attention mechanisms, feed-forward layers, and embedding layers - cost: 4 bytes/parameter (FP32) or 2 bytes/parameter (FP16/BF16)); 2) Gradients: the partial derivatives of the loss function with respect to each model parameter (cost: 4 bytes/parameter); 3) Optimizer states: additional values maintained by optimization algorithms like Adam or AdamW (help in adapting the learning rate for each parameter and navigating the loss landscape more effectively - cost: 8 bytes/parameter); 4) Activations: the intermediate outputs of each layer in the neural network during the forward pass (e.g., the outputs of attention mechanisms, feed-forward layers, and normalization layers - cost: variable, but often negligible for small batch sizes).</li>
 </ul>
 <ul>
 <li>Several techniques can be employed to reduce memory usage during LLM fine-tuning: 1) Model parallelism spreads the workload across multiple GPUs, though it adds some overhead; 2) Gradient accumulation enables larger effective batch sizes without proportional memory increase; 3) Memory-efficient optimizers like 8-bit Adam can reduce the footprint of optimizer states; 4) Activation checkpointing trades computation for memory by recalculating certain activations. Using mixed precision with model parallelism might reduce costs to around 14-15 bytes per parameter, compared to the 16-byte baseline.</li>
@@ -280,22 +279,22 @@
 <li>To implement LoRA effectively, we need to select the correct hyperparameters and target modules. LoRA comes with two hyperparameters: 1) Rank: Determines the size of the LoRA matrices (larger ranks capture more diverse tasks but could lead to overfitting); and 2) Alpha: scaling factor applied to the LoRA update.</li>
 </ul>
 <ul>
-<li>Initially, LoRA was primarily focused on modifying the attention mechanism, specifically the query (Q) and value (V) matrices in transformer layers. However, LoRA dan also be applied to other key components of the model: 1) Key (K) matrices in attention layers; 2) Output projection layers (often denoted as O) in attention mechanisms; 3) Feed-forward or Multi-Layer Perceptron (MLP) blocks between attention layers; and 4) Linear output layers.</li>
+<li>Initially, LoRA was primarily focused on modifying the attention mechanism, specifically the query (Q) and value (V) matrices in transformer layers. However, LoRA can also be applied to other key components of the model: 1) Key (K) matrices in attention layers; 2) Output projection layers (often denoted as O) in attention mechanisms; 3) Feed-forward or Multi-Layer Perceptron (MLP) blocks between attention layers; and 4) Linear output layers.</li>
 </ul>
 <ul>
-<li>When fine-tuning LLMs, the learning rate is the most important hyperparameter -&gt; control much the model&#39;s parameters are updated during training. It typically ranges from very small values like 1e-6 to larger values like 1e-3. A common starting point for transformer models is often around 1e-5. If the learning rate is too low, training progresses slowly and may get stuck in suboptimal solutions. Conversely, if it&#39;s too high, training can become unstable or diverge, leading to poor performance. The learning rate scheduler adjusts the learning rate throughout the training process. The two most common types of schedulers are linear and cosine.</li>
+<li>When fine-tuning LLMs, the learning rate is the most important hyperparameter -&gt; control how much the model&#39;s parameters are updated during training. It typically ranges from very small values like 1e-6 to larger values like 1e-3. A common starting point for transformer models is often around 1e-5. If the learning rate is too low, training progresses slowly and may get stuck in suboptimal solutions. Conversely, if it&#39;s too high, training can become unstable or diverge, leading to poor performance. The learning rate scheduler adjusts the learning rate throughout the training process. The two most common types of schedulers are linear and cosine.</li>
 </ul>
 <ul>
 <li>The batch size determines the # of samples processed before the model&#39;s weights are updated. Typical sizes for fine-tuning range from 1 to 32, with common values being 1, 2, 4, 8, or 16. Larger batch sizes lead to more stable gradient estimates and can improve training speed, as they provide a better approximation of the true gradient of the entire dataset (however, they also require more memory, which can be a limiting factor on GPUs with less VRAM).</li>
 </ul>
 <ul>
-<li>To overcome memory constraints from larger batch sizes -&gt; use gradient accumulation can be used -&gt; performs multiple forward and backward passes with smaller mini-batches, accumulating the gradients over these steps before applying a single update to the model’s parameters -&gt; particularly useful when working with large models or limited GPU memory (e.g., if you want to achieve an effective batch size of 32 but your GPU can only handle 8 samples at a time: set the gradient accumulation steps to 4 -&gt; you’ll process 4 mini-batches of 8 samples each, accumulating the gradients).</li>
+<li>To overcome memory constraints from larger batch sizes -&gt; gradient accumulation can be used -&gt; performs multiple forward and backward passes with smaller mini-batches, accumulating the gradients over these steps before applying a single update to the model’s parameters -&gt; particularly useful when working with large models or limited GPU memory (e.g., if you want to achieve an effective batch size of 32 but your GPU can only handle 8 samples at a time: set the gradient accumulation steps to 4 -&gt; you’ll process 4 mini-batches of 8 samples each, accumulating the gradients).</li>
 </ul>
 <ul>
 <li>The number of epochs -&gt; represents the number of complete passes through the entire training dataset -&gt; for fine-tuning, the typical range is 1 to 10 epochs, with many successful runs using 2 to 5 epochs (more epochs allow the model to refine its learning, improving performance).</li>
 </ul>
 <ul>
-<li>Optimizers adjust the model&#39;s parameters to minimize the loss function AdamW 8-bit performs comparably to the 32-bit version while using less GPU memory. It combines adaptive learning rates with weight decay regularization, often leading to better training stability and model performance.</li>
+<li>Optimizers adjust the model&#39;s parameters to minimize the loss function. AdamW 8-bit performs comparably to the 32-bit version while using less GPU memory. It combines adaptive learning rates with weight decay regularization, often leading to better training stability and model performance.</li>
 </ul>
 <ul>
 <li>Weight decay works by adding a penalty for large weights to the loss function, encouraging the model to learn simpler, more generalizable features. This helps the model avoid relying too heavily on any single input feature, which can improve its performance on unseen data.</li>
@@ -345,7 +344,7 @@
 <li>After pre-training, it is common to use a suite of evaluations to evaluate the base model, for instance: 1) MMLU (knowledge, Tests models on multiple-choice questions across 57 subjects, from elementary to professional levels); 2) HellaSwag (reasoning, Challenges models to complete a given situation with the most plausible ending from multiple choices); 3) ARC-C (reasoning, Evaluates models on grade-school-level multiple-choice science questions requiring causal reasoning); 4) Winogrande (reasoning, Assesses common sense reasoning through pronoun resolution in carefully crafted sentences); and 5) PIQA (reasoning; Measures physical common sense understanding through questions about everyday physical interactions).</li>
 </ul>
 <ul>
-<li>Benchmarks targetting capabilities connected to the ability of fine-tuned models to understand and answer questions: 1) IFEval (instruction following, Assesses a model’s ability to follow instructions with particular constraints); 2) Chatbot Arena (conversation, A framework where humans vote for the best answer to an instruction); 3) AlpacaEval (instruction following, Automatic evaluation for fine-tuned models that is highly correlated with Chatbot Arena); 4) MT-Bench (conversation, Evaluates models on multi-turn conversations, testing their ability to maintain context and provide coherent responses); and 5) GAIA (agentic, Tests a wide range of abilities like tool use and web browsing).</li>
+<li>Benchmarks targeting capabilities connected to the ability of fine-tuned models to understand and answer questions: 1) IFEval (instruction following, Assesses a model’s ability to follow instructions with particular constraints); 2) Chatbot Arena (conversation, A framework where humans vote for the best answer to an instruction); 3) AlpacaEval (instruction following, Automatic evaluation for fine-tuned models that is highly correlated with Chatbot Arena); 4) MT-Bench (conversation, Evaluates models on multi-turn conversations, testing their ability to maintain context and provide coherent responses); and 5) GAIA (agentic, Tests a wide range of abilities like tool use and web browsing).</li>
 </ul>
 <ul>
 <li>Classification tasks also benefit from classic metrics: 1) Accuracy: refers to the proportion of correctly predicted instances compared to the total instances; 2) Precision: The ratio of true positive predictions to the total positive predictions made by the model; 3) Recall: The ratio of true positive predictions to the total actual positive instances; and 4) F1 Score: The harmonic mean of precision and recall, used to balance both metrics.</li>
@@ -376,25 +375,25 @@
 <li>The Transformer architecture is based on the attention mechanism, which scales quadratically with the number of input tokens (or sequence length) -&gt; inefficient for longer sequences, where the size of the KV cache can blow up.</li>
 </ul>
 <ul>
-<li>PagedAttention (Kwon, Li, et al. 2023) —&gt; addresses memory challenges by drawing inspiration from virtual memory and aging in operating systems -&gt; it partitions the KV cache into blocks, eliminating the need for contiguous memory allocation -&gt; each block contains the keys and values for a fixed number of tokens -&gt; during attention computation, the paged attention kernel efficiently fetched these blocks, regardless of their physical memory location —&gt; the partitioning allows for near-optimal memory utilization -&gt; this is useful for batching more sequences together, which increases throughput and GPU utilization —&gt; this block-based approach naturally supports memory sharing across multiple output sequences generated from the same prompt.</li>
+<li>PagedAttention (Kwon, Li, et al. 2023) —&gt; addresses memory challenges by drawing inspiration from virtual memory and paging in operating systems -&gt; it partitions the KV cache into blocks, eliminating the need for contiguous memory allocation -&gt; each block contains the keys and values for a fixed number of tokens -&gt; during attention computation, the paged attention kernel efficiently fetches these blocks, regardless of their physical memory location —&gt; the partitioning allows for near-optimal memory utilization -&gt; this is useful for batching more sequences together, which increases throughput and GPU utilization —&gt; this block-based approach naturally supports memory sharing across multiple output sequences generated from the same prompt.</li>
 </ul>
 <ul>
-<li>FlashAttention-2 (Tri Dao, 2023) -&gt; key innovations are designed to address the quadratic runtime and memory constraints in traditional attention —&gt; by dividing input and output matrices into smaller blocks, it ensures that these blocks can fit into the GPU’s on-chip SRAM, which is much faster than high-banditdh memory —&gt; reduces the frequency of data transfers between the GPU&#39;s main memory and its processing units —&gt; this is combined with online softmax, which computers the softmax function independently for each block of attention scores matrix, rather than for the entire matrix at once.</li>
+<li>FlashAttention-2 (Tri Dao, 2023) -&gt; key innovations are designed to address the quadratic runtime and memory constraints in traditional attention —&gt; by dividing input and output matrices into smaller blocks, it ensures that these blocks can fit into the GPU’s on-chip SRAM, which is much faster than high-bandwidth memory —&gt; reduces the frequency of data transfers between the GPU&#39;s main memory and its processing units —&gt; this is combined with online softmax, which computes the softmax function independently for each block of attention scores matrix, rather than for the entire matrix at once.</li>
 </ul>
 <ul>
 <li>Model parallelism allows to distribute the memory and compute requirements of LLMs across multiple GPUs  —&gt; this enables the training and inference of models too large to fit on a single device, while improving performance in terms of throughput (tokens per second) —&gt; there are 3 main approaches to model parallelism, each involving splitting the model weights and computation into different ways: data parallelism, pipeline parallelism, and tensor parallelism.</li>
 </ul>
 <ul>
-<li>Pipeline parallelism (Huang et al., 2023) -&gt; distributing the computational load of training and running large neural networks across multiple GPUs —&gt; unlike DP that replicates the entire model on each GPU, PP partitions the model&#39;s layers across different GPU —&gt; this approach allows each GPU to handle a specific portion of the model, reducing the memory burden of each GPU —&gt; pipeline bubbles&quot; the bubbles arise when some GPUs are idle, waiting for activations from preceding layers -&gt; this idle time can reduce the overall efficiency of the process.</li>
+<li>Pipeline parallelism (Huang et al., 2023) -&gt; distributing the computational load of training and running large neural networks across multiple GPUs —&gt; unlike DP that replicates the entire model on each GPU, PP partitions the model&#39;s layers across different GPUs —&gt; this approach allows each GPU to handle a specific portion of the model, reducing the memory burden of each GPU —&gt; &quot;pipeline bubbles&quot;: the bubbles arise when some GPUs are idle, waiting for activations from preceding layers -&gt; this idle time can reduce the overall efficiency of the process.</li>
 </ul>
 <ul>
-<li>Megatron-LM (2019) -&gt; distribute the computation of LLM layers across multiple devices —&gt; in contrast to pipeline parallelism, it splits the weight matrices found in individual layers —&gt; enables simultaneously computations, significantly reducing memory bottlenecks and increasing processing speed. Large matrices, such as the weight matrices in MLPs or the attention heads in self-attention layers are portioned across several GPUs - each GPU holds a portion of these matrices and perform computations on its slide.</li>
+<li>Megatron-LM (2019) -&gt; distribute the computation of LLM layers across multiple devices —&gt; in contrast to pipeline parallelism, it splits the weight matrices found in individual layers —&gt; enables simultaneous computations, significantly reducing memory bottlenecks and increasing processing speed. Large matrices, such as the weight matrices in MLPs or the attention heads in self-attention layers, are partitioned across several GPUs - each GPU holds a portion of these matrices and performs computations on its slice.</li>
 </ul>
 <ul>
-<li>In the context of self-attention layers, TP is particularly efficient due to the inherent parallelism of attention heads — each GPU can computer a subset of these heads independently, allowing the model to process large sequences more effectively  - this makes TP more efficient Etna pipeline parallelism, which requires waiting for the completion of previous layers.</li>
+<li>In the context of self-attention layers, TP is particularly efficient due to the inherent parallelism of attention heads — each GPU can compute a subset of these heads independently, allowing the model to process large sequences more effectively  - this makes TP more efficient than pipeline parallelism, which requires waiting for the completion of previous layers.</li>
 </ul>
 <ul>
-<li>Data, tensor, and pipeline parallelism are orthogonal techniques that can be combined: 1) Pipeline parallelism provides the greatest memory reduction but sacrifices efficiency due to pipeline bubbles; 2) If low latency, prioritize tensor parallelism and accepting a larger memory footprint; and 3) A model may be split depth-wise into a few pipeline stages, with tensor parallelism used within each stage.</li>
+<li>Data, tensor, and pipeline parallelism are orthogonal techniques that can be combined: 1) Pipeline parallelism provides the greatest memory reduction but sacrifices efficiency due to pipeline bubbles; 2) If low latency matters, prioritize tensor parallelism and accept a larger memory footprint; and 3) A model may be split depth-wise into a few pipeline stages, with tensor parallelism used within each stage.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="model-quantization">Model Quantization</h4>
@@ -405,7 +404,7 @@
 <li>Quantization represents the weights and activations of a neural network using lower-precision data types —&gt; focuses on reducing the precision of the model&#39;s weights and activations and reduced memory footprint while accelerating inference.</li>
 </ul>
 <ul>
-<li>Larger models with 30Bi parameters can outperform smaller models (7b-13b) in terms of quality when quantized to 2- or 3- bit precision.</li>
+<li>Larger models with 30B+ parameters can outperform smaller models (7b-13b) in terms of quality when quantized to 2- or 3- bit precision.</li>
 </ul>
 <ul>
 <li>Post-training quantization (PTQ): 1) Weights of a pre-trained model are directly converted to a lower precision format without retraining; and 2) Easy to implement, may result in performance degradation.</li>
@@ -414,7 +413,7 @@
 <li>Quantization-Aware Training (QAT): 1) Quantization during the training or fine-tuning stage, allowing the model to adapt to the lower precision weights; and 2) Better performance but requires additional computation resources and representative training data.</li>
 </ul>
 <ul>
-<li>Active-aware eight quantization: 1) Identifies and protects the most important weights which are determined based on activation magnitude instead of weight magnitude; and 2) Apply optimal per-channel scaling to these salient weights, without relying on back propagation or reconstruction, ensuring that the LLM does not overt the calibration set.</li>
+<li>Activation-aware weight quantization: 1) Identifies and protects the most important weights which are determined based on activation magnitude instead of weight magnitude; and 2) Apply optimal per-channel scaling to these salient weights, without relying on back propagation or reconstruction, ensuring that the LLM does not overfit the calibration set.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -437,10 +436,10 @@
 <h2 id="inference-pipeline-deployment">INFERENCE PIPELINE DEPLOYMENT</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Requirements: 1) Throughput (Number of inference requests a system can process in a given period, Requests per second); 2) Latency (Time for a system to process a single inference request from when it is received until the result is return); 3) Data; and 4) Infrastructure (For high throughput -&gt; scalable infrastructure to manage large data volumes and high request rates, possibly through parallel processing, distributed systems, and high-end GPU).</li>
+<li>Requirements: 1) Throughput (Number of inference requests a system can process in a given period, Requests per second); 2) Latency (Time for a system to process a single inference request from when it is received until the result is returned); 3) Data; and 4) Infrastructure (For high throughput -&gt; scalable infrastructure to manage large data volumes and high request rates, possibly through parallel processing, distributed systems, and high-end GPU).</li>
 </ul>
 <ul>
-<li>Inference deployment types: 1) Online real-time inference (HTTP requests, with a REST API or gRPC server); 2) Asynchronous inference (Queued HTTP requests, handled asynchronously); and 3) Offline batch transforms (Manually ran or scheduled job).</li>
+<li>Inference deployment types: 1) Online real-time inference (HTTP requests, with a REST API or gRPC server); 2) Asynchronous inference (Queued HTTP requests, handled asynchronously); and 3) Offline batch transforms (Manually run or scheduled job).</li>
 </ul>
 <ul>
 <li>Tools: <a target="_blank" rel="noopener noreferrer" href="https://github.com/Dao-AILab/">Dao-AILab</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/bitsandbytes-foundation/bitsandbytes">bitsandbytes</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/huggingface/safetensors">safetensors</a>.</li>
@@ -459,13 +458,13 @@
 <li>ML metadata store (Tracks information related to model training, such as model configurations, training data, testing data, and performance metrics, e.g. Comet ML, MLflow).</li>
 </ul>
 <ul>
-<li>ML pipeline orchestrator (Automating the sequence of steps in ML projects, e.g., ZenML, airflow, prefect, dragster).</li>
+<li>ML pipeline orchestrator (Automating the sequence of steps in ML projects, e.g., ZenML, airflow, prefect, Dagster).</li>
 </ul>
 <ul>
 <li>Input guardrails: Protect against exposing private information to external APIs and executing harmful prompts that could compromise your system (model jailbreaking). Output guardrails: Catch failed outputs that don&#39;t respect your application&#39;s standards.</li>
 </ul>
 <ul>
-<li>Prompt monitoring (Opik and Langfuse): when generating an answer with LLM, don’t for the whole answer to be generated, but stream the output token by token. Tracking the latency of generating answer -&gt; Time to first token, Time between tokens, Tokens per second, Time per output token, and Total latency.</li>
+<li>Prompt monitoring (Opik and Langfuse): when generating an answer with LLM, don’t wait for the whole answer to be generated, but stream the output token by token. Tracking the latency of generating answer -&gt; Time to first token, Time between tokens, Tokens per second, Time per output token, and Total latency.</li>
 </ul>
 <ul>
 <li><a target="_blank" rel="noopener noreferrer" href="https://ml-ops.org/content/mlops-principles">Continuous Training (CT) pipeline</a> (ZenML, Metaflow, Dagster, Airflow): Leverages the code managed by the CI/CD pipeline to automate your data, training, and model-serving process, where the data and model dimensions are present only in the AI world.</li>
@@ -474,16 +473,16 @@
 <li>Monitor: 1) Model configuration (Consider both the LLM and other models used within the RAG layer, Log model IDs and temperature); 2) Total number of tokens; and 3) Duration of each step.</li>
 </ul>
 <ul>
-<li>Model tests: 1) The shapes of the input and model output tensors; 2) That the loss decreases after one batch or more of training; 3) Overfit on a small batch, and the loss approaches zero; 4) The training pipeline works on all support devices, such as CPU and GPU; and 5) Early stopping an d checkpoint logic works.</li>
+<li>Model tests: 1) The shapes of the input and model output tensors; 2) That the loss decreases after one batch or more of training; 3) Overfit on a small batch, and the loss approaches zero; 4) The training pipeline works on all supported devices, such as CPU and GPU; and 5) Early stopping and checkpoint logic works.</li>
 </ul>
 <ul>
-<li>Logs: 1) Document the system configurations; 2) Record the query, results, and intermediate outputs; 3) Log when a component begins, e ends, crashes; and 4) Ensure that each log entry is tagged and identified in a way that clarifies its origin within the system.</li>
+<li>Logs: 1) Document the system configurations; 2) Record the query, results, and intermediate outputs; 3) Log when a component begins, ends, or crashes; and 4) Ensure that each log entry is tagged and identified in a way that clarifies its origin within the system.</li>
 </ul>
 <ul>
-<li>Drifts: proxy metrics that help detecting potential issues with the prediction model in time without requiring any ground truths/labels. Types: 1) Data drift -&gt; or covariate shift - when the distribution of the production data deviates from that of the training data; 2) Target drift -&gt; shifts in output distribution - the shift could involve changes in the shape of the distribution or the additional and removal of classes in categorical tasks; and 3) Concept drift —&gt; concept drift —&gt; makes our model ineffective because the patterns it learned to associate inputs with outputs become outdated.</li>
+<li>Drifts: proxy metrics that help detecting potential issues with the prediction model in time without requiring any ground truths/labels. Types: 1) Data drift -&gt; or covariate shift - when the distribution of the production data deviates from that of the training data; 2) Target drift -&gt; shifts in output distribution - the shift could involve changes in the shape of the distribution or the addition and removal of classes in categorical tasks; and 3) Concept drift —&gt; concept drift —&gt; makes our model ineffective because the patterns it learned to associate inputs with outputs become outdated.</li>
 </ul>
 <ul>
-<li>Drifts can be detected and measured by 1) A reference window (the collection of data points used as a baseline to compare against the production data distributions); or 2) A test windows.</li>
+<li>Drifts can be detected and measured by 1) A reference window (the collection of data points used as a baseline to compare against the production data distributions); or 2) A test window.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="section">⬛️</h4></div>

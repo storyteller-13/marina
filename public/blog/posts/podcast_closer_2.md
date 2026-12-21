@@ -22,7 +22,7 @@ In the third and final post, we will review **[Quantum & Dimensions](https://loc
 
 <br>
 
-As I go over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
+As I went over the material, I wrote down a few highlights — with a moderate attempt at coherence — for my personal inventory. Plus, as always, remember the rules:
 
 **🤖 If you see a 👾, it means I found something particularly cool or learned something new.**
 **🤖 If you see a ✨, it means things that are so cool that they need a lil glitter around them.**
@@ -53,7 +53,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Any physical system capable of implementing the right state transitions implements the same computation. This is the technical root of multiple realizability, and it is what makes a computational theory of mind conceivable at all.
 
-* Turing does suggest there is no mystery about consciousness, notes a paradox attending any attempt to localize it, and holds only that these mysteries need not be solved before his question can be answered. He is therefore not an eliminativist or an illusionist about experience; he is an agnostic who argues that phenomenality is not a precondition for the inquiry he is proposing.
+* Turing does not suggest there is no mystery about consciousness, notes a paradox attending any attempt to localize it, and holds only that these mysteries need not be solved before his question can be answered. He is therefore not an eliminativist or an illusionist about experience; he is an agnostic who argues that phenomenality is not a precondition for the inquiry he is proposing.
 
 * Turing was also not committed to a reductive materialist ontology of consciousness. In answering the theological objection, he rejects the claim that only humans could possess God-given immortal souls, even entertaining—explicitly as speculation—the possibility that God might confer a soul upon a machine. 
 
@@ -101,7 +101,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Consciousness is not a unified stream but a competition among parallel brain processes for temporary dominance.
 
-* Different brain modules draft interpretations; one becomes “famous” by winning attention and shaping the moment
+* Different brain modules draft interpretations; one becomes “famous” by winning attention and shaping the moment.
 
 * There is no “inner observer” or central theater—just distributed processes editing a narrative on the fly.
 
@@ -159,7 +159,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Integrates Douglas Hofstadter’s concept of the “strange loop,” which describes the self-referential nature of consciousness, where the act of modeling others who are, in turn, modeling you back, creates a recursive hierarchy of thought.
 
-* No new fundamental Physics are required to account for consciousness and free will, these concepts are nonetheless real, not illusory. This is because everything we consider “real” in our everyday experience—from thermodynamic concepts like pressure and temperature, to subjective states like “pain” or “hunger,” to object categories like “table” and “chair”—is a coarse-grained model, where many microscopic details are filtered or averaged out to enable generalization and prediction. Hence, “reality,” as commonly understood (i.e., to include such things as tables, chairs, and people), is a computational level of description that is necessarily more coarse-grained than fundamental Physics.
+* No new fundamental Physics is required to account for consciousness and free will, but these concepts are nonetheless real, not illusory. This is because everything we consider “real” in our everyday experience—from thermodynamic concepts like pressure and temperature, to subjective states like “pain” or “hunger,” to object categories like “table” and “chair”—is a coarse-grained model, where many microscopic details are filtered or averaged out to enable generalization and prediction. Hence, “reality,” as commonly understood (i.e., to include such things as tables, chairs, and people), is a computational level of description that is necessarily more coarse-grained than fundamental Physics.
 
 <br>
 
@@ -243,7 +243,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-> * In Jackendoff’s model, low-level processing features light intensity and edge detection; intermediate-level: shapes, object contours, spatial relationships; high-level: object recognition, labeling, memory associations. According to Jackendoff, we are conscious of intermediate-level representations, not the raw sensory input or the high-level symbolic interpretations. He states, “We are not conscious of low-level sensory processing, nor of high-level conceptual structures, but of the representations in between.”*
+> *In Jackendoff’s model, low-level processing features light intensity and edge detection; intermediate-level: shapes, object contours, spatial relationships; high-level: object recognition, labeling, memory associations. According to Jackendoff, we are conscious of intermediate-level representations, not the raw sensory input or the high-level symbolic interpretations. He states, “We are not conscious of low-level sensory processing, nor of high-level conceptual structures, but of the representations in between.”*
 
 <br>
 
@@ -391,7 +391,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-> *Wang’s Layered Reference Model of the Brain treats consciousness as the highest-level, collectively organized state within a formal architecture of natural intelligence. Consciousness integrates information about the organism’s bodily and emotional condition, its external environment, and the relations between them, while depending on lower layers of sensation, memory, perception, action, homeostasis, unconscious processing, and subconscious processing. *
+> *Wang’s Layered Reference Model of the Brain treats consciousness as the highest-level, collectively organized state within a formal architecture of natural intelligence. Consciousness integrates information about the organism’s bodily and emotional condition, its external environment, and the relations between them, while depending on lower layers of sensation, memory, perception, action, homeostasis, unconscious processing, and subconscious processing.*
 
 > *Within this architecture, consciousness is treated not as a substance or an emergent mystery but as a collective state at a particular level of the hierarchy, inductively synthesized from below, from metabolic homeostasis, unconsciousness, and subconsciousness. Wang characterizes it in complementary ways: as the state of being aware of oneself, of perception of internal and external worlds, and of responsiveness to one's surroundings; as a collective state encompassing all cognitive attributes, generated from physiological structures, memory, and the brain's capacity to acquire and manipulate information; and, most compactly, as the sense of self and the sign of life in natural intelligence. Subconsciousness is treated as a distinct and lower collective state rather than a Freudian power source.*
 
@@ -399,7 +399,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-###  Mathematical Theories
+### Mathematical Theories
 
 <br>
 
@@ -422,7 +422,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Consciousness arises from large-scale electromagnetic fields generated by synchronized neural activity and resonant physical processes.
 
-* Proposes a physical, field-based substrate that can unify diverse neural activity into coherent, dynamic conscious experience
+* Proposes a physical, field-based substrate that can unify diverse neural activity into coherent, dynamic conscious experience.
 
 * It's unclear whether EM fields generate consciousness or merely reflect deeper processes; causal evidence remains limited.
 
@@ -512,7 +512,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
->  Conceiving consciousness as an emergent process from a dynamical system, this theory reframes consciousness not as a function of isolated brain areas or fixed representational codes, but as an emergent, temporally structured phenomenon arising from transient synchronization across distributed neural assemblies in different brain areas.*
+> *Conceiving consciousness as an emergent process from a dynamical system, this theory reframes consciousness not as a function of isolated brain areas or fixed representational codes, but as an emergent, temporally structured phenomenon arising from transient synchronization across distributed neural assemblies in different brain areas.*
 
 <br>
 
@@ -572,8 +572,6 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Reality is partly constructed—consciousness is a brain-generated “virtual reality.”
 
-* Reality is partly constructed—consciousness is a brain-generated “virtual reality.”
-
 <br>
 
 ### Ephaptic Coupling
@@ -618,7 +616,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 * Can a new kind of energy—beyond known Physics—explain mind–brain interaction without violating science?
 
-* Brain activity generates mental states; mental states return influence through a novel “dispositional energy.
+* Brain activity generates mental states; mental states return influence through a novel “dispositional energy.”
 
 * Resonator structures, possibly at astroglial–pyramidal interfaces, mediate this bidirectional energy flow.
 
@@ -717,7 +715,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-> *Tsuchiya stresses that researchers are also collecting various types of data to quantify experiential similarities among different qualia. For example, in their paper “Is my ‘red’ your ‘red’?”, introduced a computational method called unsupervised optimal transport alignment, which provides a novel empirical approach to the long-standing philosophical issue of inverted qualia.*
+> *Tsuchiya stresses that researchers are also collecting various types of data to quantify experiential similarities among different qualia. For example, in their paper “Is my ‘red’ your ‘red’?”, they introduced a computational method called unsupervised optimal transport alignment, which provides a novel empirical approach to the long-standing philosophical issue of inverted qualia.*
 
 <br>
 
@@ -795,7 +793,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-> *“A human is not a random collection of physical materials, but an individual composed of physical materials with a structure that accounts for what it is and what it can do—the powers it has. What is true of humans is true of their activities as well.” *
+> *“A human is not a random collection of physical materials, but an individual composed of physical materials with a structure that accounts for what it is and what it can do—the powers it has. What is true of humans is true of their activities as well.”*
 
 <br>
 
@@ -829,7 +827,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-> *Every “thing” we encounter is part of a web of relations, defined not by independent existence but by interdependence. This vision resonates with the Buddhist Madhyamaka school of Indian philosoph, which developed the idea of śūnyatā, or emptiness: what we perceive as separate and self-sufficient entities are, on closer analysis, empty of inherent existence. They arise only in dependence on conditions, never in isolation. Reality, then, is not actually divided; it is fundamentally nondual.*
+> *Every “thing” we encounter is part of a web of relations, defined not by independent existence but by interdependence. This vision resonates with the Buddhist Madhyamaka school of Indian philosophy, which developed the idea of śūnyatā, or emptiness: what we perceive as separate and self-sufficient entities are, on closer analysis, empty of inherent existence. They arise only in dependence on conditions, never in isolation. Reality, then, is not actually divided; it is fundamentally nondual.*
 
 > *Under Nondual Naturalism, experiences of unity in mystical experiences are taken as insight, rather than delusion. In such states, the ordinary constructs of separation, self, and substance dissolve. What remains is awareness itself—an open, formless epistemic space in which the contents of experience arise and pass away. This awareness represents the core explanatory target of any theory of why and how consciousness exists.*
 
@@ -931,7 +929,7 @@ As I go over the material, I wrote down a few highlights — with a moderate att
 
 <br>
 
-* Consciousness as a physical phenomenon that is relative to the measurements of a “cognitive frame of reference.
+* Consciousness as a physical phenomenon that is relative to the measurements of a “cognitive frame of reference.”
 
 * Consciousness is a physical phenomenon, but its appearance depends on the observer’s cognitive frame of reference.
 

@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -370,7 +369,7 @@ distrobox list
 
 ID           | NAME                 | STATUS             | IMAGE                         
 feb37957c1db | ubuntu-research      | Created            | docker.io/library/ubuntu:22.04
-a56c0536acb2 | research-arch        | Created            | docker.io/lopsided/archlinux:latest
+a56c0536acb2 | arch-research        | Created            | docker.io/lopsided/archlinux:latest
 </code></pre>
 <h3 id="running-linux-binaries-as-native-macos-commands">Running Linux Binaries as Native macOS Commands</h3>
 <p>The superpower of Distrobox is its ability to bridge the gap between isolated Linux containers and the host shell through a feature called <code>distrobox-export</code>.</p>
@@ -413,8 +412,8 @@ lazydocker
 alias dbx-ui=&quot;limactl shell podman -- bash -c &#39;export DOCKER_HOST=unix://\$XDG_RUNTIME_DIR/podman/podman.sock &amp;&amp; lazydocker&#39;&quot;
 
 # Direct Container Access
-alias ubuntu=&quot;limactl shell podman -- distrobox enter research-ubuntu&quot;
-alias arch=&quot;limactl shell podman -- distrobox enter research-arch&quot;
+alias ubuntu=&quot;limactl shell podman -- distrobox enter ubuntu-research&quot;
+alias arch=&quot;limactl shell podman -- distrobox enter arch-research&quot;
 
 # Automation: Ensure the VM is active upon terminal launch
 if ! limactl list | grep -q &quot;podman.*Running&quot;; then
@@ -468,8 +467,8 @@ rm -rf ~/.lima/podman
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>By abstracting the Linux kernel through Lima and Podman, researchers can leverage the vast ecosystem of Linux-native tools and AI agents without compromising the integrity of their primary macOS environment. By the way, if you are a UI person, you can also install <a target="_blank" rel="noopener noreferrer" href="https://github.com/containers/podman-tui">podman-tui</a> or <a target="_blank" rel="noopener noreferrer" href="https://podman-desktop.io/">podman desktop</a>.</p>
 <p>Looking ahead, we would like to systematize this setup using <a target="_blank" rel="noopener noreferrer" href="https://github.com/containers/podman-compose">podman-compose</a>, and even <a target="_blank" rel="noopener noreferrer" href="https://github.com/kubernetes/kubernetes">Kubernetes</a> or other <a target="_blank" rel="noopener noreferrer" href="https://github.com/cri-o/cri-o">OpenContainer</a> orchestration tools. Then, transitioning from infrastructure, we would like to explore the application in current <em>moats</em>, such as by deploying and configuring <a target="_blank" rel="noopener noreferrer" href="https://obsidian.md/">Obsidian</a> and <a target="_blank" rel="noopener noreferrer" href="https://github.com/karpathy/autoresearch">AutoResearch</a> with local or enterprise models to create a private research hub, and exploring the full capabilities of <a target="_blank" rel="noopener noreferrer" href="https://github.com/tobi/qmd">qmd</a>.</p>
-<p>Future explorations may include automated data extraction agents for streamlined information gathering, <a target="_blank" rel="noopener noreferrer" href="https://git-lfs.com/">version control</a> strategies, considering the trade-offs between using <a target="_blank" rel="noopener noreferrer" href="https://github.com/cyanheads/obsidian-mcp-server?tab=readme-ov-file">MCP</a> <a target="_blank" rel="noopener noreferrer" href="https://mcpvault.org/">servers</a> (which offer standardized extensibility at the cost of higher setup complexity), the <a target="_blank" rel="noopener noreferrer" href="https://www.obsidiancopilot.com/en">Obsidian Copilot plugin</a> (which provides a &quot;plug-and-play&quot; experience but may lack the deep system integration and granular control of a dedicated MCP-based architecture), and evaluating the leading autonomous agents for these tasks — comparing with all the many (actually RAG-y) strategies, frameworks, and tools (such as <a target="_blank" rel="noopener noreferrer" href="https://github.com/langflow-ai/openrag">OpenRAG</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/HKUDS/RAG-Anything">RAG-Anything</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/HKUDS/LightRAG">LightRAG</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.langchain.com/">LangChain</a>, <a target="_blank" rel="noopener noreferrer" href="https://crewai.com/">CrewAI</a>, <a target="_blank" rel="noopener noreferrer" href="https://agpt.co/">AutoGPT</a>, and <a target="_blank" rel="noopener noreferrer" href="https://github.com/opensearch-project/OpenSearch">OpenSearch</a>, etc.) to determine which provides the most reliable integration for specific research workflows and data processing needs.</p>
-<p>Beyond that, the possibilities are vast: integrating multiple LLMs for private data processing, orchestrate multi-agent workflows, and building automated and advanced research pipelines — all within sandboxed ecosystems.</p>
+<p>Future explorations may include automated data extraction agents for streamlined information gathering, <a target="_blank" rel="noopener noreferrer" href="https://git-lfs.com/">version control</a> strategies, considering the trade-offs between using <a target="_blank" rel="noopener noreferrer" href="https://github.com/cyanheads/obsidian-mcp-server?tab=readme-ov-file">MCP</a> <a target="_blank" rel="noopener noreferrer" href="https://mcpvault.org/">servers</a> (which offer standardized extensibility at the cost of higher setup complexity), the <a target="_blank" rel="noopener noreferrer" href="https://www.obsidiancopilot.com/en">Obsidian Copilot plugin</a> (which provides a &quot;plug-and-play&quot; experience but may lack the deep system integration and granular control of a dedicated MCP-based architecture), and evaluating the leading autonomous agents for these tasks — comparing with all the many (actually RAG-y) strategies, frameworks, and tools (such as <a target="_blank" rel="noopener noreferrer" href="https://github.com/langflow-ai/openrag">OpenRAG</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/HKUDS/RAG-Anything">RAG-Anything</a>, <a target="_blank" rel="noopener noreferrer" href="https://github.com/HKUDS/LightRAG">LightRAG</a>, <a target="_blank" rel="noopener noreferrer" href="https://www.langchain.com/">LangChain</a>, <a target="_blank" rel="noopener noreferrer" href="https://crewai.com/">CrewAI</a>, <a target="_blank" rel="noopener noreferrer" href="https://agpt.co/">AutoGPT</a>, and <a target="_blank" rel="noopener noreferrer" href="https://github.com/opensearch-project/OpenSearch">OpenSearch</a>) to determine which provides the most reliable integration for specific research workflows and data processing needs.</p>
+<p>Beyond that, the possibilities are vast: integrating multiple LLMs for private data processing, orchestrating multi-agent workflows, and building automated and advanced research pipelines — all within sandboxed ecosystems.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p><img src="/blog/assets/rag.webp" alt="" loading="lazy" decoding="async"></p>
 <div class="blog-spacer" aria-hidden="true"></div>

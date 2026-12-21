@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -206,7 +205,7 @@
 <div class="blog-spacer" aria-hidden="true"></div>
 <div class="blog-spacer" aria-hidden="true"></div>
 <aside class="blog-ps" aria-label="P.S.">
-<p><span class="blog-ps-label">P.S.</span> Everything below was checked against Herdr 0.9.5 (<code>herdr --help</code>, <code>herdr api schema --json</code> and <code>herdr config check</code>) in December 2026. Herdr moves fast, so check the field names on your version before trusting my <a target="_blank" rel="noopener noreferrer" href="https://jqlang.org/"><code>jq</code></a> paths.</p>
+<p><span class="blog-ps-label">P.S.</span> Everything below was checked against Herdr 0.9.5 (<code>herdr --help</code>, <code>herdr api schema --json</code>, and <code>herdr config check</code>) in December 2026. Herdr moves fast, so check the field names on your version before trusting my <a target="_blank" rel="noopener noreferrer" href="https://jqlang.org/"><code>jq</code></a> paths.</p>
 </aside>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -236,7 +235,7 @@
 <tr>
 <td><strong>Agent beside me</strong></td>
 <td><code>prefix+alt+c/x/p/o</code></td>
-<td>Claude Code, Codex, Pi or OpenCode in a split, same directory</td>
+<td>Claude Code, Codex, Pi, or OpenCode in a split, same directory</td>
 </tr>
 <tr>
 <td><strong>Review</strong></td>
@@ -319,13 +318,13 @@
 <h2 id="why-herdr">🐑 Why Herdr</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Herdr looks like <a target="_blank" rel="noopener noreferrer" href="https://singularity.nullstar.fun/tmux-shortcuts-cheatsheet.html">tmux</a> at first glance (workspaces, tabs, panes, a prefix key), and Omarchy&#39;s default config even maps tmux&#39;s sessions, windows and panes onto it one to one.</li>
+<li>Herdr looks like <a target="_blank" rel="noopener noreferrer" href="https://singularity.nullstar.fun/tmux-shortcuts-cheatsheet.html">tmux</a> at first glance (workspaces, tabs, panes, a prefix key), and Omarchy&#39;s default config even maps tmux&#39;s sessions, windows, and panes onto it one to one.</li>
 <li>The difference is that it is built around the agents living in the panes:</li>
 </ul>
 <ol class="emoji-list emoji-list--nested">
-<li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text"><strong>It knows the state of every agent.</strong> The sidebar shows each agent as working, blocked (an approval or a question), done or idle, and with the official hooks installed (<code>herdr integration install claude</code>, <code>codex</code>, <code>pi</code>, <code>opencode</code>) those states come straight from the agent instead of being guessed from the screen.</span></li>
+<li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text"><strong>It knows the state of every agent.</strong> The sidebar shows each agent as working, blocked (an approval or a question), done, or idle, and with the official hooks installed (<code>herdr integration install claude</code>, <code>codex</code>, <code>pi</code>, <code>opencode</code>) those states come straight from the agent instead of being guessed from the screen.</span></li>
 <li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text"><strong>Everything is a CLI call that returns JSON.</strong> <code>herdr agent list</code>, <code>herdr pane split --direction right --no-focus</code>, <code>herdr agent read &lt;name&gt; --source recent-unwrapped</code>. Agents get stable names (<code>plan-ab12</code>), so scripts and other agents can target them.</span></li>
-<li><span class="emoji-list-num">3️⃣</span><span class="emoji-list-text"><strong><code>agent prompt --wait</code> is the whole orchestration primitive.</strong> It types the prompt, presses enter, and returns when the agent settles back to idle, done or blocked. If the agent never starts working, it says so (<code>agent_prompt_stalled</code>) instead of hanging.</span></li>
+<li><span class="emoji-list-num">3️⃣</span><span class="emoji-list-text"><strong><code>agent prompt --wait</code> is the whole orchestration primitive.</strong> It types the prompt, presses enter, and returns when the agent settles back to idle, done, or blocked. If the agent never starts working, it says so (<code>agent_prompt_stalled</code>) instead of hanging.</span></li>
 <li><span class="emoji-list-num">4️⃣</span><span class="emoji-list-text"><strong>Worktrees are first-class.</strong> <code>herdr worktree create --branch agent/&lt;task&gt;</code> makes the checkout <em>and</em> a workspace for it, and hands back the pane to start an agent in.</span></li>
 <li><span class="emoji-list-num">5️⃣</span><span class="emoji-list-text"><strong>It ships a skill for agents.</strong> <code>herdr --skill</code> prints the instructions an agent needs to drive Herdr itself, including the safety rules (never close what you didn&#39;t create, never answer a dialog without asking).</span></li>
 </ol>

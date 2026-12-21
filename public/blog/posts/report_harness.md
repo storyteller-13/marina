@@ -175,9 +175,9 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - Rather than loading all potentially relevant information upfront, effective agents maintain lightweight identifiers such as file paths, stored queries, and web links, and use them to load data on demand as the task unfolds.
 
--  Claude Code uses a hybrid strategy in practice. `CLAUDE.md` files are loaded at session start to provide project context, while glob and grep commands let the agent navigate and load specific file contents just in time. This sidesteps both the stale-indexing problem and the cost of large prefills. Environmental metadata also carries implicit signals. File sizes suggest complexity; naming conventions hint at purpose; timestamps proxy for relevance. Agents can assemble understanding layer by layer, keeping only what is currently necessary in the active window.
+- Claude Code uses a hybrid strategy in practice. `CLAUDE.md` files are loaded at session start to provide project context, while glob and grep commands let the agent navigate and load specific file contents just in time. This sidesteps both the stale-indexing problem and the cost of large prefills. Environmental metadata also carries implicit signals. File sizes suggest complexity; naming conventions hint at purpose; timestamps proxy for relevance. Agents can assemble understanding layer by layer, keeping only what is currently necessary in the active window.
 
-- [??🧐??] Prompt caching is the single most cost-effective optimization available to production agent deployments, and its benefit depends entirely on how context is structured. After five architectural iterations of their production agent, the Manus team identified KV-cache hit rate as “the single most important metric for a production-stage AI agent".
+- [??🧐??] Prompt caching is the single most cost-effective optimization available to production agent deployments, and its benefit depends entirely on how context is structured. After five architectural iterations of their production agent, the Manus team identified KV-cache hit rate as “the single most important metric for a production-stage AI agent”.
 
 - Three design rules follow from the caching model. First, keep the prompt prefix stable: a single token difference at the start of the system prompt invalidates the cache for everything that follows. Second, treat context as append-only: modifying past actions or observations breaks cache reuse by creating a different prefix sequence. Third, use deterministic serialization: non-stable key ordering in JSON serialization silently invalidates caches across otherwise identical requests.
 
@@ -274,7 +274,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 <br>
 
-- A single-agent inner loop is the repeated cycle in which one agent observes the current situation, decides on an action, invokes a tool or produces an output, and use the results to continue. Multi-agent orchestration coordinates several such loops, usually by assigning different roles to different agents or by routing work among them. 
+- A single-agent inner loop is the repeated cycle in which one agent observes the current situation, decides on an action, invokes a tool or produces an output, and uses the results to continue. Multi-agent orchestration coordinates several such loops, usually by assigning different roles to different agents or by routing work among them. 
 
 - A full lifecycle pipeline places these agent loops inside a broader software or task workflow, such as moving from an issue to code changes, tests, review, and a pull request. Across these levels, systems also differ in how they maintain state. 
 
@@ -356,7 +356,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - Every harness component encodes an assumption about what the model cannot do on its own (Anthropic, 2026c). As models improve, observability systems must detect not only when agents fail, but also when harness components have become unnecessary overhead. 
 
-- The ideal observability system would include a meta-monitoring layer that tracks which interventions (context resets, evaluator feedback loops, tool restrictions) are still load-bearing, enabling continuous harness simplification alongside model upgrades
+- The ideal observability system would include a meta-monitoring layer that tracks which interventions (context resets, evaluator feedback loops, tool restrictions) are still load-bearing, enabling continuous harness simplification alongside model upgrades.
 
 <br>
 
@@ -404,7 +404,7 @@ As I go over the material, below are my highlights — with a moderate attempt a
 
 - Many harnesses expose hook points at each stage of the agent loop: before planning, before tool invocation, after tool execution, and before response delivery. These hooks allow governance logic to be injected without modifying the agent’s core reasoning.
 
-- Pre-execution hooks: input guardrails. Pre-invocation hooks: output guardrails and action validation. Post-execution hooks: information flow control and taint tracking Human-in-the-loop hooks.
+- Pre-execution hooks: input guardrails. Pre-invocation hooks: output guardrails and action validation. Post-execution hooks: information flow control and taint tracking. Human-in-the-loop hooks.
 
 - The open problem is to make the runtime substrate both measurable and composable. 
 
@@ -902,7 +902,7 @@ memory-assisted input = current task + retrieved relevant memories
 
 <br>
 
-#### ✨ Through my own research and by asking the frontier robots, I've read dozens, if not hundreds, of articles on to this subject throughout the year. Today, we'll explore a few seminal resources that illustrate the major advances, concerns, and directions in the field. This list is far from exhaustive, but it should be sufficiently illustrative and enlightening for the purposes of our technical debt studies. ✨
+#### ✨ Through my own research and by asking the frontier robots, I've read dozens, if not hundreds, of articles on this subject throughout the year. Today, we'll explore a few seminal resources that illustrate the major advances, concerns, and directions in the field. This list is far from exhaustive, but it should be sufficiently illustrative and enlightening for the purposes of our technical debt studies. ✨
 
 <br>
 
@@ -915,7 +915,7 @@ memory-assisted input = current task + retrieved relevant memories
 - The hard part of building reliable agentic systems is making sure the LLM has the appropriate context at each step. This includes both controlling the exact content that goes into the LLM, as well as running the appropriate steps to generate relevant content.
 
 - What causes agents to perform poorly sometimes? The LLM messes up: 1) incomplete or short system messages, 2) vague user input, 3) not having access to the right tools, 4) poor tool descriptions, 5) not passing in the right context, 6) poorly formatted tool responses.
-- Most agentic frameworks are neither declarative or imperative orchestration frameworks, but rather just a set of agent abstractions.
+- Most agentic frameworks are neither declarative nor imperative orchestration frameworks, but rather just a set of agent abstractions.
 
 - LangGraph is best thought of as an orchestration framework (with both declarative and imperative APIs), with a series of agent abstractions built on top. It is an event-driven framework for building agentic systems. The two most common ways of using it are through: a declarative, graph-based syntax, and agent abstractions (built on top of the lower level framework).
 
@@ -931,7 +931,7 @@ memory-assisted input = current task + retrieved relevant memories
 
 - One of the hardest parts of building multi-agent (or even single-agent) applications is effectively communicating to the models the context of what they’re being asked to do.
 
-- When using a framework, you need to have full control what gets passed into the LLM, and full control over what steps are run and in what order (in order to generate the context that gets passed into the LLM). We prioritize this with LangGraph, which is a low-level orchestration framework with no hidden prompts, no enforced “cognitive architectures”.
+- When using a framework, you need to have full control over what gets passed into the LLM, and full control over what steps are run and in what order (in order to generate the context that gets passed into the LLM). We prioritize this with LangGraph, which is a low-level orchestration framework with no hidden prompts, no enforced “cognitive architectures”.
 
 - The key insight is that read actions are inherently more parallelizable than write actions. When you attempt to parallelize writing, you face the dual challenge of effectively communicating context between agents and then merging their outputs coherently. 
 
@@ -978,7 +978,7 @@ memory-assisted input = current task + retrieved relevant memories
 
 - Most discussions of continual learning in AI focus on one thing: updating model weights. But for AI agents, learning can happen at three distinct layers: the model, the harness, and the context.
 
-- Model weights update include techniques such as SFT, RL (e.g. GRPO), etc. A central challenge here is catastrophic forgetting — when a model is updated on new data or tasks, it tends to degrade on things it previously knew. This is an open research problem.
+- Model weight updates include techniques such as SFT, RL (e.g. GRPO), etc. A central challenge here is catastrophic forgetting — when a model is updated on new data or tasks, it tends to degrade on things it previously knew. This is an open research problem.
 
 - When people do train models for a specific agentic system they largely do this for the agentic system as a whole. In theory, you could do this at a more granular level (e.g. you could have a LORA per user) but in practice this is mostly done at the agent level.
 
@@ -1043,7 +1043,7 @@ memory-assisted input = current task + retrieved relevant memories
 
 - A routing step classifies input and directs it to specialized agents, executing queries in parallel and synthesizing results. Routers are typically stateless, handling each request independently.
 
-- Best for Applications with distinct verticals (separate knowledge domains), scenarios requiring queries across multiple sources in parallel, or situations where you need to synthesize results from multiple agents.
+- Best for applications with distinct verticals (separate knowledge domains), scenarios requiring queries across multiple sources in parallel, or situations where you need to synthesize results from multiple agents.
 
 - Stateless design means consistent performance per request, but repeated routing overhead if you need conversation history. Can be mitigated by wrapping the router as a tool within a stateful conversational agent.
 
@@ -1066,7 +1066,7 @@ memory-assisted input = current task + retrieved relevant memories
 ADK provides capabilities across the entire agent development lifecycle:
 
 1. Multi-Agent by Design: Build modular and scalable applications by composing multiple specialized agents in a hierarchy. Enable complex coordination and delegation.
-2. Rich Model Ecosystem: Choose the model that works best for your needs. ADK works with your model of choice – whether it is Gemini or your any model accessible via Vertex AI Model Garden. The framework also offers LiteLLM integration letting you choose from a wide selection of models from providers like Anthropic, Meta, Mistral AI, AI21 Labs.
+2. Rich Model Ecosystem: Choose the model that works best for your needs. ADK works with your model of choice – whether it is Gemini or any model accessible via Vertex AI Model Garden. The framework also offers LiteLLM integration letting you choose from a wide selection of models from providers like Anthropic, Meta, Mistral AI, AI21 Labs.
 3. Rich Tool Ecosystem: Equip agents with diverse capabilities: use pre-built tools (Search, Code Exec), Model Context Protocol (MCP) tools, integrate 3rd-party libraries (LangChain, LlamaIndex), or use other agents as tools (LangGraph, CrewAI, etc).
 4. Built-in streaming: Interact with your agents in human-like conversations with ADK's unique bidirectional audio and video streaming capabilities.
 5. Flexible Orchestration: Define workflows using workflow agents (Sequential, Parallel, Loop) for predictable pipelines, or leverage LLM-driven dynamic routing (LlmAgent transfer) for adaptive behavior.
@@ -1106,19 +1106,19 @@ An illustrative example:
 
 - Today, organizations are deploying sophisticated, autonomous agents to handle long-horizon tasks: automating workflows, conducting deep research, and maintaining complex codebases. That ambition immediately runs into a bottleneck: context.
 
-- A large context window will help context-related problems but won't address all context-related problems. In practice, the naive pattern—append everything into one giant prompt—collapses under a three-way pressure: 1) Cost and latency spirals: Model cost and time-to-first-token grow quickly with context size. "Shoveling" raw history and verbose tool payloads into the window makes agents prohibitively slow and expensive., 2) Signal degradation (“lost in the middle”): A context window flooded with irrelevant logs, stale tool outputs, or deprecated state can distract the model, causing it to fixate on past patterns rather than the immediate instruction. 3) Physical limits: Real-world workloads—involving full RAG results, intermediate artifacts, and long conversation traces—eventually overflow even the largest fixed windows.
+- A large context window will help context-related problems but won't address all context-related problems. In practice, the naive pattern—append everything into one giant prompt—collapses under a three-way pressure: 1) Cost and latency spirals: Model cost and time-to-first-token grow quickly with context size. "Shoveling" raw history and verbose tool payloads into the window makes agents prohibitively slow and expensive; 2) Signal degradation (“lost in the middle”): A context window flooded with irrelevant logs, stale tool outputs, or deprecated state can distract the model, causing it to fixate on past patterns rather than the immediate instruction; 3) Physical limits: Real-world workloads—involving full RAG results, intermediate artifacts, and long conversation traces—eventually overflow even the largest fixed windows.
 
-- With ADK, context is a compiled view over a richer stateful system: 1) Sessions, memory, and artifacts (files) are the sources– the full, structured state of the interaction and its data., 2) Flows and processors are the compiler pipeline – a sequence of passes that transform that state., 3) The working context is the compiled view you ship to the LLM for this one invocation.
+- With ADK, context is a compiled view over a richer stateful system: 1) Sessions, memory, and artifacts (files) are the sources – the full, structured state of the interaction and its data; 2) Flows and processors are the compiler pipeline – a sequence of passes that transform that state; 3) The working context is the compiled view you ship to the LLM for this one invocation.
 
 - What is the intermediate representation? Where do we apply compaction? How do we make transformations observable?
 
-- Three design principles: 1) Separate storage from presentation: We distinguish between durable state (Sessions) and per-call views (working context). This allows you to evolve storage schemas and prompt formats independently., 2) Explicit transformations: Context is built through named, ordered processors, not ad-hoc string concatenation. This makes the "compilation" step observable and testable. 3) Scope by default: Every model call and sub-agent sees the minimum context required. Agents must reach for more information explicitly via tools, rather than being flooded by default.
+- Three design principles: 1) Separate storage from presentation: We distinguish between durable state (Sessions) and per-call views (working context). This allows you to evolve storage schemas and prompt formats independently; 2) Explicit transformations: Context is built through named, ordered processors, not ad-hoc string concatenation. This makes the "compilation" step observable and testable; 3) Scope by default: Every model call and sub-agent sees the minimum context required. Agents must reach for more information explicitly via tools, rather than being flooded by default.
 
-- ADK separates storage from presentation and organizes context into distinct layers, each with a specific job: 1) Working context – the immediate prompt for this model call: system instructions, agent identity, selected history, tool outputs, optional memory results, and references to artifacts., 2) Session – the durable log of the interaction: every user message, agent reply, tool call, tool result, control signal, and error, captured as structured Event objects. 3) Memory – long-lived, searchable knowledge that outlives a single session: user preferences, and past conversations., 4) Artifacts – large binary or textual data associated with the session or user (files, logs, images), addressed by name and version rather than pasted into the prompt.
+- ADK separates storage from presentation and organizes context into distinct layers, each with a specific job: 1) Working context – the immediate prompt for this model call: system instructions, agent identity, selected history, tool outputs, optional memory results, and references to artifacts; 2) Session – the durable log of the interaction: every user message, agent reply, tool call, tool result, control signal, and error, captured as structured Event objects; 3) Memory – long-lived, searchable knowledge that outlives a single session: user preferences and past conversations; 4) Artifacts – large binary or textual data associated with the session or user (files, logs, images), addressed by name and version rather than pasted into the prompt.
 
-- Modern models support context caching (prefix caching), which allows the inference engine to reuse attention computation across calls. ADK’s separation of "Session" (storage) and "Working Context" (view) provides a natural substrate for this optimization. The architecture effectively divides the context window into two zones: 1) Stable prefixes: System instructions, agent identity, and long-lived summaries., 2) Variable suffixes: The latest user turn, new tool outputs, and small incremental updates.
+- Modern models support context caching (prefix caching), which allows the inference engine to reuse attention computation across calls. ADK’s separation of "Session" (storage) and "Working Context" (view) provides a natural substrate for this optimization. The architecture effectively divides the context window into two zones: 1) Stable prefixes: System instructions, agent identity, and long-lived summaries; 2) Variable suffixes: The latest user turn, new tool outputs, and small incremental updates.
 
-- Where Artifacts handle discrete, large objects, ADK's Memory layer manages long-lived, semantic knowledge that extends beyond a single session—user preferences, past decisions, and domain facts. We designed the `MemoryService` around two principles: memory must be searchable (not permanently pinned), and retrieval should be agent-directed. The `MemoryService` ingests data—often from finished Sessions—into a vector or keyword corpus. Agents then access this knowledge via two distinct patterns: 1) Reactive recall: The agent recognizes a knowledge gap ("What is the user's dietary restriction?") and explicitly calls the `load_memory_tool` to search the corpus., 2) Proactive recall: The system uses a pre-processor to run a similarity search based on the latest user input, injecting likely relevant snippets via the `preload_memory_tool` before the model is even invoked.
+- Where Artifacts handle discrete, large objects, ADK's Memory layer manages long-lived, semantic knowledge that extends beyond a single session—user preferences, past decisions, and domain facts. We designed the `MemoryService` around two principles: memory must be searchable (not permanently pinned), and retrieval should be agent-directed. The `MemoryService` ingests data—often from finished Sessions—into a vector or keyword corpus. Agents then access this knowledge via two distinct patterns: 1) Reactive recall: The agent recognizes a knowledge gap ("What is the user's dietary restriction?") and explicitly calls the `load_memory_tool` to search the corpus; 2) Proactive recall: The system uses a pre-processor to run a similarity search based on the latest user input, injecting likely relevant snippets via the `preload_memory_tool` before the model is even invoked.
 
 - At a high level, ADK maps multi-agent interactions into two distinct architectural patterns. The first is Agents as Tools. Here, the root agent treats a specialized agent strictly as a function: call it with a focused prompt, get a result, and move on. The callee sees only the specific instructions and necessary artifacts—no history. The second is Agent Transfer (Hierarchy). Here, control is fully handed off to a sub-agent to continue the conversation. The sub-agent inherits a view over the Session and can drive the workflow, calling its own tools or transferring control further down the chain.
 
@@ -1230,7 +1230,7 @@ The framework supports:
 
 <br>
 
-- Connectors to enterprise systems: Agent Framework inherits a broad set of built-in connectors (Azure AI Foundry, Microsoft Graph, Microsoft Fabric, SharePoint, Oracle, Amazon Bedrock, MongoDB, and a various SaaS system through Azure Logic Apps) so agents can work with enterprise data from day one. 
+- Connectors to enterprise systems: Agent Framework inherits a broad set of built-in connectors (Azure AI Foundry, Microsoft Graph, Microsoft Fabric, SharePoint, Oracle, Amazon Bedrock, MongoDB, and various SaaS systems through Azure Logic Apps) so agents can work with enterprise data from day one. 
 - Pluggable memory modules: Developers can choose Redis, Pinecone, Qdrant, Weaviate, Elasticsearch, Postgres, or their own store for conversational memory.
 - Declarative agents: YAML or JSON definitions allow developers to specify prompts, roles, and tools declaratively. These files can be version-controlled, templatized, and shared across teams.
 
@@ -1258,11 +1258,11 @@ The framework supports:
 Context engineering can get very challenging in a multi-agent setup. In the past, we recommended the following principles:
 
 1. Share as much context as possible between the agents.
-2. Actions carry implicit decisions. When one agent makes certain changes or edits, it might make implicit choices  that might conflict with the implicit choices of other parallel agents. 
+2. Actions carry implicit decisions. When one agent makes certain changes or edits, it might make implicit choices that might conflict with the implicit choices of other parallel agents. 
 
 <br>
 
-- How one can achieve frontier capabilities at a lower cost arises? Multi-agent systems may be a natural answer.
+- How can one achieve frontier capabilities at a lower cost? Multi-agent systems may be a natural answer.
 
 - Putting the same model in two agents, even if the agent harness is exactly the same, does not quite make them self-biased/correlated in the same way you might imagine one human doing both tasks would be. These agents are ultimately systems that perform based on their context. 
 
@@ -1292,7 +1292,7 @@ Context engineering can get very challenging in a multi-agent setup. In the past
 
 - We tried replacing locks with optimistic concurrency control. Agents could read state freely, but writes would fail if the state had changed since they last read it. This was simpler and more robust, but there were still deeper problems.
 
-- Instead of a flat structure where every agent does everything, we created a pipeline with distinct responsibilities: 1) Planners continuously explore the codebase and create tasks. They can spawn sub-planners for specific areas, making planning itself parallel and recursive.; 2) Workers pick up tasks and focus entirely on completing them. They don't coordinate with other workers or worry about the big picture.
+- Instead of a flat structure where every agent does everything, we created a pipeline with distinct responsibilities: 1) Planners continuously explore the codebase and create tasks. They can spawn sub-planners for specific areas, making planning itself parallel and recursive; 2) Workers pick up tasks and focus entirely on completing them. They don't coordinate with other workers or worry about the big picture.
 
 - At the end of each cycle, a judge agent determined whether to continue, then the next iteration would start fresh.
 
@@ -1365,7 +1365,7 @@ export default defineAgent({
 
 - Multi-agent systems have emergent behaviors, which arise without specific programming. For instance, small changes to the lead agent can unpredictably change how subagents behave. Success requires understanding interaction patterns, not just individual agent behavior. Therefore, the best prompts for these agents are not just strict instructions, but frameworks for collaboration that define the division of labor, problem-solving approaches, and effort budgets. 
 
-- Wwe use rainbow deployments to avoid disrupting running agents, by gradually shifting traffic from old to new versions while keeping both running simultaneously.
+- We use rainbow deployments to avoid disrupting running agents, by gradually shifting traffic from old to new versions while keeping both running simultaneously.
 
 - Asynchronous execution would enable additional parallelism: agents working concurrently and creating new subagents when needed. But this asynchronicity adds challenges in result coordination, state consistency, and error propagation across the subagents. As models can handle longer and more complex research tasks, we expect the performance gains will justify the complexity.
 
@@ -1387,13 +1387,13 @@ export default defineAgent({
 
 ![](/blog/assets/report_harn_8.webp)
 
-<br>  ­
+<br>
  
- > **[Managed agents](https://platform.claude.com/docs/en/managed-agents/overview)** is a hosted service in Claude Platform that runs long-horizon agents through a small set of interfaces meant to outlast any particular implementations.  
+ > **[Managed agents](https://platform.claude.com/docs/en/managed-agents/overview)** is a hosted service in Claude Platform that runs long-horizon agents through a small set of interfaces meant to outlast any particular implementation.  
  
  <br> 
 
-- Virtualized the components of an agents: a session (the append-only log of everything that happened), a harness (the loop that calls Claude and routes tool calls), and a sandbox (the execution environment where Claude run code and edit files). 
+- Virtualized the components of an agent: a session (the append-only log of everything that happened), a harness (the loop that calls Claude and routes tool calls), and a sandbox (the execution environment where Claude runs code and edit files). 
 
 - Decoupling the brain from the hands meant the harness no longer lived inside the container. It called the container the way it called any other tool: `execute(name, input) → string`. The container became cattle. If the container died, the harness caught the failure as a tool-call error and passed it back to Claude. If Claude decided to retry, a new container could be reinitialized with a standard recipe: `provision({resources})`. We no longer had to nurse failed containers back to health.
 
@@ -1470,11 +1470,11 @@ export default defineAgent({
 
 <br>
 
-- The ephemeral container (inside a gVisor container on isolated infrastructure; the agent is entirely server-side and the filesystem is epheral/per-session).
+- The ephemeral container (inside a gVisor container on isolated infrastructure; the agent is entirely server-side and the filesystem is ephemeral/per-session).
 
 - The human-in-the-loop sandbox (approval fatigue showed up within weeks; as users move to multi-agent systems, this approach is also much less likely to be an effective oversight strategy).
 
-- The local VM (our first version of Claude Cowork ran inside a full virtual machine using the platform's vendor hypervisor  - Apple's Virtualization framework on macOS, HCS on Windows. The VM has its own Linux kernel, its own filesystem, and its own process table; any failure during VM startup made Cowork unusable).
+- The local VM (our first version of Claude Cowork ran inside a full virtual machine using the platform's vendor hypervisor - Apple's Virtualization framework on macOS, HCS on Windows. The VM has its own Linux kernel, its own filesystem, and its own process table; any failure during VM startup made Cowork unusable).
 <br>
 
 ![](/blog/assets/report_harn_17.webp)
@@ -1491,13 +1491,13 @@ export default defineAgent({
 
 <br>
 
-- An approach that works well is to build your agent prototype with the most capable model for every task to establish a performance baseline: 1) Set up evals to establish a performance baseline., 2) Focus on meeting your accuracy target with the best models available., 3) Optimize for cost and latency by replacing larger models with smaller ones where possible.
+- An approach that works well is to build your agent prototype with the most capable model for every task to establish a performance baseline: 1) Set up evals to establish a performance baseline; 2) Focus on meeting your accuracy target with the best models available; 3) Optimize for cost and latency by replacing larger models with smaller ones where possible.
 
-- In general, orchestration patterns fall into two categories: 1) Single-agent systems, where a single model equipped with appropriate tools and instructions executes workflows in a loop., 2) Multi-agent systems, where workflow execution is distributed across multiple coordinated agents.
+- In general, orchestration patterns fall into two categories: 1) Single-agent systems, where a single model equipped with appropriate tools and instructions executes workflows in a loop; 2) Multi-agent systems, where workflow execution is distributed across multiple coordinated agents.
 
-- While multi-agent systems can be designed in numerous ways for specific workflows and requirements, our experience with customers highlights two broadly applicable categories: 1) Manager (agents as tools) A central “manager” agent coordinates multiple specialized agents via tool calls, each handling a specific task or domain., 2) Decentralized (agents handing off to agents) Multiple agents operate as peers, handing off tasks to one another based on their specializations.
+- While multi-agent systems can be designed in numerous ways for specific workflows and requirements, our experience with customers highlights two broadly applicable categories: 1) Manager (agents as tools): A central “manager” agent coordinates multiple specialized agents via tool calls, each handling a specific task or domain; 2) Decentralized (agents handing off to agents): Multiple agents operate as peers, handing off tasks to one another based on their specializations.
 
--  Multi-agent systems can be modeled as graphs, with agents represented as nodes. In the manager pattern, edges represent tool calls whereas in the decentralized pattern, edges represent handoffs that transfer execution between agents.
+- Multi-agent systems can be modeled as graphs, with agents represented as nodes. In the manager pattern, edges represent tool calls whereas in the decentralized pattern, edges represent handoffs that transfer execution between agents.
 
 - Declarative vs non-declarative graphs: Some frameworks are declarative, requiring developers to explicitly define every branch, loop, and conditional in the workflow upfront through graphs consisting of nodes (agents) and edges (deterministic or dynamic handoffs). In contrast, the Agents SDK adopts a more flexible, code-first approach. Developers can directly express workflow logic using familiar programming constructs without needing to pre-define the entire graph upfront, enabling more dynamic and adaptable agent orchestration.
 
@@ -1562,7 +1562,7 @@ export default defineAgent({
 
 - Context management is one of the biggest challenges in making agents effective at large and complex tasks. One of the earliest lessons we learned was simple: give Codex a map, not a 1,000-page instruction manual.
 
-- We tried the “one big `AGENTS.md`  approach. It failed in predictable ways: 1) Context is a scarce resource., 2) Too much guidance becomes non-guidance, 3) It rots instantly., 4) It’s hard to verify. 
+- We tried the “one big `AGENTS.md`” approach. It failed in predictable ways: 1) Context is a scarce resource, 2) Too much guidance becomes non-guidance, 3) It rots instantly, and 4) It’s hard to verify. 
 
 - So instead of treating `AGENTS.md` as the encyclopedia, we treat it as the table of contents. The repository’s knowledge base lives in a structured docs/ directory treated as the system of record. A short `AGENTS.md` (roughly 100 lines) is injected into context and serves primarily as a map, with pointers to deeper sources of truth elsewhere.
 
@@ -1622,7 +1622,7 @@ export default defineAgent({
 
 - The reference implementation is written in Elixir—because when code is effectively free, you can finally pick languages for their strengths, like Elixir's concurrency.
 
-- Use Codex in app server mode ⁠(opens in a new window), a built-in headless mode for Codex. This mode allowed us to run Codex and talk to it programmatically via a well documented JSON-RPC API for things like starting a thread or reacting to turns. It’s more convenient and scalable than trying to interact with Codex via CLI or live tmux sessions.
+- Use Codex in app server mode, a built-in headless mode for Codex. This mode allowed us to run Codex and talk to it programmatically via a well documented JSON-RPC API for things like starting a thread or reacting to turns. It’s more convenient and scalable than trying to interact with Codex via CLI or live tmux sessions.
 
 <br>
 
@@ -1730,7 +1730,7 @@ Any team building production AI agents can benefit:
 
 ## [OpenShell Secures and Governs AI Agent Workloads at Scale (NVIDIA, 2026)](https://developer.nvidia.com/blog/how-nvidia-openshell-reference-architecture-secures-and-governs-ai-agent-workloads-at-scale/)
 
-<br>­
+<br>
 
 - Autonomous agents can work for hours on complex tasks, accessing files, tools, the internet, and spawning other agents to collaborate with. Executing complex tasks over long time horizons leads to compounding risk: the agents may download code, build new tools, request additional privileges, and touch more of the underlying infrastructure.
 
@@ -1758,7 +1758,7 @@ Any team building production AI agents can benefit:
 
 <br>
 
-- It shares five design lessons you can apply to your own agents: 1) Maintain context across daily work to improve task quality, 2) Separate evidence, knowledge, and actions to help agents make better judgments, 3) Design memory-driven agents can prioritize user intent over short-term urgency , 4) Allow users to correct agent decisions to build trust, 5) Enforce the boundary of security and authorization with **[NVIDIA OpenShell](https://github.com/NVIDIA/openshell)**.
+- It shares five design lessons you can apply to your own agents: 1) Maintain context across daily work to improve task quality, 2) Separate evidence, knowledge, and actions to help agents make better judgments, 3) Design memory-driven agents that prioritize user intent over short-term urgency, 4) Allow users to correct agent decisions to build trust, 5) Enforce the boundary of security and authorization with **[NVIDIA OpenShell](https://github.com/NVIDIA/openshell)**.
 
 - A Markdown agent memory stores knowledge. A SQLite ledger stores obligations, rankings, corrections, and audit events. This design preserves the agent’s judgments without writing them into source messages as read flags, labels, or folders.
 
@@ -1773,7 +1773,7 @@ Any team building production AI agents can benefit:
 ---
 
 
-## [Six Agent Harness Capabilities for Higher Model Perfomance (NVIDIA, 2026)](https://developer.nvidia.com/blog/six-agent-harness-capabilities-for-higher-model-performance)
+## [Six Agent Harness Capabilities for Higher Model Performance (NVIDIA, 2026)](https://developer.nvidia.com/blog/six-agent-harness-capabilities-for-higher-model-performance)
 
 <br>
 
@@ -1783,9 +1783,9 @@ Any team building production AI agents can benefit:
 
 - NOOA takes a simpler approach: an agent is a single Python class. Its methods are its capabilities. Its fields are its state. Its docstrings are its prompts. Its type annotations are enforced contracts. The agent development becomes traditional software development. 
 
-- The NOOA architecture identifies six model-facing interface ideas that drive agent performance: 1) Typed input/output., 2) Pass by reference, 3) Code as action, 4) Programmable loop engineering, 5) Explicit object state, 6) Model-callable harness APIs.
+- The NOOA architecture identifies six model-facing interface ideas that drive agent performance: 1) Typed input/output, 2) Pass by reference, 3) Code as action, 4) Programmable loop engineering, 5) Explicit object state, 6) Model-callable harness APIs.
 
-- NOOA includes a long-term memory subsystem. Rather than an automatic background summarization pipeline, memory is a store the agent curates through model-callable tools— deliberately writing, querying, and correcting records as part of its work—while spontaneous memories relevant to the current turn surface automatically into context.
+- NOOA includes a long-term memory subsystem. Rather than an automatic background summarization pipeline, memory is a store the agent curates through model-callable tools—deliberately writing, querying, and correcting records as part of its work—while spontaneous memories relevant to the current turn surface automatically into context.
 
 <br>
 
@@ -1873,7 +1873,7 @@ Any team building production AI agents can benefit:
 
 - The harness is everything around it that helps the agent operate safely and reliably, including: 1) Tools: APIs, code execution, search, databases and business applications, 2) Memory: Prior context, user preferences and workflow history, 3) Workspace: Files, data, environments and systems the agent can access, 4) Guardrails: Permissions, policies, approvals and monitoring.
 
-- At the core of many AI agents is a repeating cycle. Understanding this loop makes the role of the harness easier to see: 1) Reason. , 2) Act. , 3) Observe., and 4) Repeat. 
+- At the core of many AI agents is a repeating cycle. Understanding this loop makes the role of the harness easier to see: 1) Reason, 2) Act, 3) Observe, and 4) Repeat. 
 
 - A filesystem gives the agent a place to read and write files such as code, notes, plans and intermediate work that persist between sessions. Persistent storage allows agents to accumulate progress across long-running tasks and collaborate with humans or other agents through a shared workspace of files, not just chat messages.
 
@@ -1887,7 +1887,7 @@ Any team building production AI agents can benefit:
 
 - Most operational agent failures come from the harness, not the model itself. These are some of the most common problems teams encounter in real-world systems: 1) context rot, 2) tool overload, 3) latency, 4) irrelevant retrieval, 5) weak verification, 6) missing guardrails.
 
-- Two emerging ideas help illustrate where the field may be heading: 1) Disposable harnesses. Lightweight, task-specific harnesses are created for a single workflow and discarded afterward instead of operating as long-running infrastructure. As execution environments become faster and cheaper to provision, this approach is becoming more practical.; 2) Natural-language agent harnesses (NLAHs). Instead of configuring harnesses through code, engineers describe how an agent should behave using plain-language instructions. A shared runtime interprets and executes those instructions, lowering the barrier for who can build, modify and reuse harnesses across projects.
+- Two emerging ideas help illustrate where the field may be heading: 1) Disposable harnesses. Lightweight, task-specific harnesses are created for a single workflow and discarded afterward instead of operating as long-running infrastructure. As execution environments become faster and cheaper to provision, this approach is becoming more practical; 2) Natural-language agent harnesses (NLAHs). Instead of configuring harnesses through code, engineers describe how an agent should behave using plain-language instructions. A shared runtime interprets and executes those instructions, lowering the barrier for who can build, modify, and reuse harnesses across projects.
 
 <br>
 
@@ -1909,7 +1909,7 @@ Any team building production AI agents can benefit:
 
 - "Memory" can mean an in-process message array or a vector-backed store with retrieval and decay. "Sandbox" can mean a microVM with its own kernel, or a list of permitted shell commands checked before execution on your own machine.
 
--  Conversation state is the message history within a session. Long-term memory is knowledge that persists across sessions and is retrieved when relevant. Execution state is the framework's own record of where a run is, which is what makes resumption possible.
+- Conversation state is the message history within a session. Long-term memory is knowledge that persists across sessions and is retrieved when relevant. Execution state is the framework's own record of where a run is, which is what makes resumption possible.
 
 - In-process interpreter isolation runs model-authored code inside an embedded engine such as QuickJS or a V8 isolate, with no filesystem, no network, and no process access. It is a genuine improvement, and it has one limitation that is easy to miss.
 
@@ -1924,15 +1924,15 @@ Any team building production AI agents can benefit:
 
 - Mastra is a TypeScript agent framework built around a specific position: that once an agent reaches production, the sequence of steps it takes should be something you wrote down, not something it decided. Memory is built in, spanning conversation history, RAG, and an Observational Memory system, with execution state persisted through a pluggable storage layer. Because that state is durable, suspend-and-resume is a real primitive: a workflow can pause indefinitely awaiting human input and resume later in a different process.
 
-- LangGraph is the orchestration layer in LangChain's stack, and the most explicitly systems-oriented framework. It describes itself as a low-level framework for stateful agents, and its lineage is unusual for the category. Rather than borrowing from other agent libraries, LangGraph borrows from distributed data processing: its execution model follows Pregel, Google's system for large-scale graph computation, and Apache Beam. Tthe graph advances in discrete supersteps. Every node eligible to run in a given step runs, each producing state updates; those updates are applied together at the end of the step, and only then does the next step begin. The benefit is that progress has clean checkpoint boundaries. Because the runtime knows exactly which step completed and what the state was when it did, it can persist that point and resume from it later. Subgraphs, streaming, and conditional branching round out the control-flow surface, and above LangGraph the vendor now ships Deep Agents, a higher-level layer adding planning, subagents, and a virtual filesystem.
+- LangGraph is the orchestration layer in LangChain's stack, and the most explicitly systems-oriented framework. It describes itself as a low-level framework for stateful agents, and its lineage is unusual for the category. Rather than borrowing from other agent libraries, LangGraph borrows from distributed data processing: its execution model follows Pregel, Google's system for large-scale graph computation, and Apache Beam. The graph advances in discrete supersteps. Every node eligible to run in a given step runs, each producing state updates; those updates are applied together at the end of the step, and only then does the next step begin. The benefit is that progress has clean checkpoint boundaries. Because the runtime knows exactly which step completed and what the state was when it did, it can persist that point and resume from it later. Subgraphs, streaming, and conditional branching round out the control-flow surface, and above LangGraph the vendor now ships Deep Agents, a higher-level layer adding planning, subagents, and a virtual filesystem.
 
-- CrewAI takes the most distinctive conceptual approach in this guide. Where the other frameworks ask you to describe control flow, CrewAI asks you to describe a team. An Agent is defined by a role, a goal, and a backstory; a Task is defined by a description and an expected_output; a Crew binds them together and a Process, either sequential or hierarchical, decides who works when. For a large class of problems, declaring the outcome you want and letting agents negotiate the path is genuinely faster than drawing a graph, and it is the most approachable on-ramp in the category. It architecture uses a unified Memory class with composite scoring: semantic similarity, recency, and importance are combined at retrieval time. The default backend is LanceDB, stored at `./.crewai/memory`. Deduplication fires at a `0.85` cosine similarity threshold, which prevents exact and near-duplicate memories from accumulating.
+- CrewAI takes the most distinctive conceptual approach in this guide. Where the other frameworks ask you to describe control flow, CrewAI asks you to describe a team. An Agent is defined by a role, a goal, and a backstory; a Task is defined by a description and an expected_output; a Crew binds them together and a Process, either sequential or hierarchical, decides who works when. For a large class of problems, declaring the outcome you want and letting agents negotiate the path is genuinely faster than drawing a graph, and it is the most approachable on-ramp in the category. Its architecture uses a unified Memory class with composite scoring: semantic similarity, recency, and importance are combined at retrieval time. The default backend is LanceDB, stored at `./.crewai/memory`. Deduplication fires at a `0.85` cosine similarity threshold, which prevents exact and near-duplicate memories from accumulating.
 
-- The OpenAI Agents SDK is deliberately minimal, and its primitive list is the clearest statement of scope in this guide: Agents, Sandbox agents, Realtime agents, Voice agents, Handoffs, Agents as tools, Tools, Guardrails, Human in the loop, Sessions, and Tracing. There is no graph DSL and no workflow engine. A Runner drives the loop, handoffs delegate between agents, and control flow is largely the model's business. . Sessions handle conversation history automatically across runs, with SQLAlchemy and Redis backends available as extras.
+- The OpenAI Agents SDK is deliberately minimal, and its primitive list is the clearest statement of scope in this guide: Agents, Sandbox agents, Realtime agents, Voice agents, Handoffs, Agents as tools, Tools, Guardrails, Human in the loop, Sessions, and Tracing. There is no graph DSL and no workflow engine. A Runner drives the loop, handoffs delegate between agents, and control flow is largely the model's business. Sessions handle conversation history automatically across runs, with SQLAlchemy and Redis backends available as extras.
 
 - Google's Agent Development Kit has the widest language coverage. Its Workflow Runtime is a full graph engine covering routing, fan-out and fan-in, loops, retries, state management, dynamic nodes, human-in-the-loop, and nested workflows, with a Task API for structured agent-to-agent delegation. Two features stand out as unusual. Agent Config allows agents to be defined declaratively in YAML with no code, which is a meaningful lever for organizations where non-engineers need to author or review agent behavior. Tool Confirmation provides a human gate specifically on tool execution rather than on the run as a whole.
 
-- The Claude Agent SDK is architecturally is not a framework that calls a model. It is a programmatic wrapper around the Claude Code CLI, which is bundled into the package and invoked as a subprocess. Claude Code is among the strongest coding agents available, with mature context management, compaction, and a well-tuned toolset of Read, Write, Edit, and Bash enabled by default.
+- The Claude Agent SDK is architecturally not a framework that calls a model. It is a programmatic wrapper around the Claude Code CLI, which is bundled into the package and invoked as a subprocess. Claude Code is among the strongest coding agents available, with mature context management, compaction, and a well-tuned toolset of Read, Write, Edit, and Bash enabled by default.
 
 <br>
 
@@ -1946,7 +1946,7 @@ Any team building production AI agents can benefit:
 
 <br>
 
-> A nice resource is [Hugging Face's Harness Lens](https://harness-hub-harness-lens.hf.space/): a project that lets you search and compare across 39 harness. It offers several useful features, including a nice [leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard), a [compaction calculator](https://harness-hub-harness-lens.hf.space/#/compaction), [tool comparions](https://harness-hub-harness-lens.hf.space/#/tools), and [prompt comparisons](https://harness-hub-harness-lens.hf.space/#/prompts).
+> A nice resource is [Hugging Face's Harness Lens](https://harness-hub-harness-lens.hf.space/): a project that lets you search and compare across 39 harnesses. It offers several useful features, including a nice [leaderboard](https://huggingface.co/spaces/joelniklaus/harness-leaderboard), a [compaction calculator](https://harness-hub-harness-lens.hf.space/#/compaction), [tool comparisons](https://harness-hub-harness-lens.hf.space/#/tools), and [prompt comparisons](https://harness-hub-harness-lens.hf.space/#/prompts).
 
 ![](/blog/assets/report_harn_25.webp)
 
@@ -1959,11 +1959,11 @@ Any team building production AI agents can benefit:
 
 <br>
 
-> Rust library for building LLM applications, and a terminal coding agent built on it that you extend with **[Bevy plugin](https://bevy.org/)**.
+> Rust library for building LLM applications, and a terminal coding agent built on it that you extend with **[Bevy plugins](https://bevy.org/)**.
 
 <br>
 
-- Everything is a plugin. The agent is a Bevy app; its tools, commands, sessions, sign-in and terminal view are each a plugin listed in plugins.toml, so any of them can be removed, replaced or added to.
+- Everything is a plugin. The agent is a Bevy app; its tools, commands, sessions, sign-in, and terminal view are each a plugin listed in plugins.toml, so any of them can be removed, replaced, or added to.
 
 - It rebuilds itself. `/reload` rebuilds the agent with your plugin changes and restarts it in the same session, and keeps the old build running if the new one does not compile.
 
@@ -2008,9 +2008,9 @@ async fn main() -> anyhow::Result<()> {
 | Crate | What it is |
 | --- | --- |
 | `rig-core` | Provider-neutral messages, completion and embedding models, tool contracts, the conversation type, vector-store contracts, and the providers |
-| `rig-agent` | The agent builder, prompting and streaming, hooks, the tool registry and the serializable `AgentRun` |
-| `rig-memory` | Windows, compaction, and saving, resuming and forking conversations |
-| `rig-cassette` | Effect logs: recording, replay and checkpoints |
+| `rig-agent` | The agent builder, prompting and streaming, hooks, the tool registry, and the serializable `AgentRun` |
+| `rig-memory` | Windows, compaction, and saving, resuming, and forking conversations |
+| `rig-cassette` | Effect logs: recording, replay, and checkpoints |
 | `rig-tools` | Coding tools any rig agent can use: read, write, edit, search, shell |
 | `rig-ecs`, `rig-harness` | The agent kernel on Bevy's ECS, and the harness the coding agent's plugins build on |
 | `rig-tui`, `rig-basics` | The terminal view, and the coding agent's default plugins |
@@ -2406,7 +2406,7 @@ let agent = AgentBuilder::new(cwd, None, ToolNotificationHandle::noop())
 
 - It works like Claude Code or Codex, with none of their dependencies or model constraints. It can also be the optimized core for building your own harness and high-performing assistants.
 
-- Ante is hand-written Rust: the heavy parts (`Grep`, `git`) are embedded in one binary and one process, and local inference is handled by a managed `llama.cpp` (Amte's inference engine is a pinned, managed version of llama.cpp: point it at a GGUF file and the whole loop runs on your machine: no API key, no account, no internet).
+- Ante is hand-written Rust: the heavy parts (`Grep`, `git`) are embedded in one binary and one process, and local inference is handled by a managed `llama.cpp` (Ante's inference engine is a pinned, managed version of llama.cpp: point it at a GGUF file and the whole loop runs on your machine: no API key, no account, no internet).
 
 - Across the same 20 parallel tasks in Docker, Ante uses ~7× less peak memory, ~9× less average CPU, and ~5× less disk I/O than Claude Code.
 
@@ -2714,9 +2714,9 @@ if __name__ == "__main__":
 
 - LangChain provides `ConversationBufferMemory` (stores the full conversation history) and `ConversationSummaryMemory` (stores an LLM-generated summary of prior turns).
 
-- LangGraph's built-in persistence mechanism given by `MemorySaver`, a checkpointer that saves the full graph state at each step. When a workflow is interrupted and resumed, the entire graph state (all node outputs, channel values, pending tasks) is restored. It does not handle user memory. The full graph state from a run is not the same thing as curated facts about the user. Cross-thread memory, where facts from one conversation are available in future conversations for the same user, requires an additional layer beyond `MemorySaver`.
+- LangGraph's built-in persistence mechanism is `MemorySaver`, a checkpointer that saves the full graph state at each step. When a workflow is interrupted and resumed, the entire graph state (all node outputs, channel values, pending tasks) is restored. It does not handle user memory. The full graph state from a run is not the same thing as curated facts about the user. Cross-thread memory, where facts from one conversation are available in future conversations for the same user, requires an additional layer beyond `MemorySaver`.
 
-- A typical LangGraph agent looks like a state machine. There is a graph definition that specifies: a set of nodes (each representing a function or tool), edges (defining possible transitions between nodes), and a state object (passed through nodes during execution). For a conversational agent, a simple graph may have: 1) router node that decides the next step, 2) llm node that calls the language model, and 3) A tool node that calls external APIs. Memory integration fits into this pattern as: 1) a `memory_retrieval` node that enriches the state before the LLM call, and 2) a `memory_update` node that writes new memories after the LLM output.
+- A typical LangGraph agent looks like a state machine. There is a graph definition that specifies: a set of nodes (each representing a function or tool), edges (defining possible transitions between nodes), and a state object (passed through nodes during execution). For a conversational agent, a simple graph may have: 1) a router node that decides the next step, 2) an llm node that calls the language model, and 3) a tool node that calls external APIs. Memory integration fits into this pattern as: 1) a `memory_retrieval` node that enriches the state before the LLM call, and 2) a `memory_update` node that writes new memories after the LLM output.
 
 <br>
 
@@ -2993,7 +2993,7 @@ async with runtime:
 
 <br>
 
-- Recommended using Doubao-Seed-2.0-Code, DeepSeek v3.2 and Kimi 2.5.
+- Recommended using Doubao-Seed-2.0-Code, DeepSeek v3.2, and Kimi 2.5.
 
 <br>
 
@@ -3023,7 +3023,7 @@ async with runtime:
 
 > Pi is a minimal, extensible agent harness that you can make your own.
 
-> 💡 **[NULLSTAR](https://www.nullstar.games/)**'s first module, **[PleiadesOS:MAIA](https://marina.nullstar.fun/blog/idea_nullstar.html)**, is written in Rust but it was inspired by Pi's beautiful, minimalist design (and heavily based on primitives and customized extensions wrappers).
+> 💡 **[NULLSTAR](https://www.nullstar.games/)**'s first module, **[PleiadesOS:MAIA](https://marina.nullstar.fun/blog/idea_nullstar.html)**, is written in Rust but it was inspired by Pi's beautiful, minimalist design (and heavily based on primitives and customized extension wrappers).
 
 <br>
 
@@ -3282,7 +3282,7 @@ How it fits together
 
 Stores memory in `~/.openclaw/workspace/`:
 
-➡️ `MEMORY.md`: the primary long-term file. Around a 20,000-char soft target; behaviour past that point is not formally specified in the docs
+➡️ `MEMORY.md`: the primary long-term file. Around a 20,000-char soft target; behavior past that point is not formally specified in the docs
 ➡️ `memory/YYYY-MM-DD.md`: daily notes
 ➡️ `DREAMS.md` (optional): consolidation summaries
 ➡️ `~/.openclaw/memory/<agentId>.sqlite`: a per-agent FTS5 + vector index over everything above
@@ -3291,7 +3291,7 @@ Stores memory in `~/.openclaw/workspace/`:
 
 - `MEMORY.md` is re-injected fresh every turn as part of the system prompt’s “Project Context → Workspace Files” block.
 
-- Mid-session writes are visible immediately on the next turn. Maintainers report 20-30% of every turn’s input is bootstrap files re-shipped each time, and the underlying redundancy (large `MEMORY.md files getting fully injected even when `memory_search` and `memory_get` are available) is tracked.
+- Mid-session writes are visible immediately on the next turn. Maintainers report 20-30% of every turn’s input is bootstrap files re-shipped each time, and the underlying redundancy (large `MEMORY.md` files getting fully injected even when `memory_search` and `memory_get` are available) is tracked.
 
 - Natively exposes two read tools: `memory_search` runs hybrid retrieval that combines vector similarity (semantic meaning) with keyword matching (exact terms like IDs and code symbols); `memory_get` reads a specific memory file or line range.
 
@@ -3303,9 +3303,9 @@ Stores memory in `~/.openclaw/workspace/`:
 
 - Before summarization actually runs, OpenClaw can fire a silent memory-flush turn that nudges the agent to write durable notes to disk.
 
-- Dreaming is OpenClaw’s optional consolidation mechanism; three phases run in the background: 1) Light Sleep: ingest and stage short-term memories.; 2) REM Sleep: reflect and extract patterns.; 3) Deep Sleep: promote qualified memories to `MEMORY.md`.
+- Dreaming is OpenClaw’s optional consolidation mechanism; three phases run in the background: 1) Light Sleep: ingest and stage short-term memories; 2) REM Sleep: reflect and extract patterns; 3) Deep Sleep: promote qualified memories to `MEMORY.md`.
 
-- Promotion is gated by three thresholds, all of which must be pass: `minScore`, `minRecallCount` (the memory has been recalled at least `N` times), and `minUniqueQueries` (triggered by at least `N` distinct search queries). A weighted scoring rule combines relevance, frequency, query diversity, recency, consolidation, and conceptual richness; the exact thresholds and weights are configured under `agents.defaults.memory.dreaming` in the OpenClaw memory config.
+- Promotion is gated by three thresholds, all of which must pass: `minScore`, `minRecallCount` (the memory has been recalled at least `N` times), and `minUniqueQueries` (triggered by at least `N` distinct search queries). A weighted scoring rule combines relevance, frequency, query diversity, recency, consolidation, and conceptual richness; the exact thresholds and weights are configured under `agents.defaults.memory.dreaming` in the OpenClaw memory config.
 
 <br>
 
@@ -3334,7 +3334,7 @@ Stores memory in `~/.openclaw/workspace/`:
 
 <br>
 
-> An agent harness associated for supporting agent execution and tool orchestration. Built on an "everything-is-a-plugin" architecture.
+> An agent harness for supporting agent execution and tool orchestration. Built on an "everything-is-a-plugin" architecture.
 
 > EDIT: A few days after this report, DeepSeek published this interesting [wrapper](https://github.com/deepseek-ai/dsh-superagent-prototype) for a multi-agent architecture through a router layer ([X review](https://x.com/DeepSeekHarness/status/2116857257245987236)).
 
@@ -3342,7 +3342,7 @@ Stores memory in `~/.openclaw/workspace/`:
 
 - Every part of the product is a plugin, including the model adapter, the tool registry, the session log, and the agent loop itself, so each is replaceable from configuration. A bundle is a distribution format for **[Cordis config](https://arxiv.org/abs/2608.25512)** rows and the code they mount, so whatever it inserts stays patchable by the layers above it.
 
-- Events are the extension points, and picking the right domain is the first decision in most changes: 1) Session events are durable facts appended to the log and broadcast through session/event. Use one when the fact must survive a reload., 2) Agent events (`agent/`) carry a live Agent: inbox, step, status, request, validation, continuation. Use one to observe or intercept work in flight., 3) Capability events attach policy and adapters to a seam (`fs/`, `tools/`, `telemetry/`) without importing the loop.
+- Events are the extension points, and picking the right domain is the first decision in most changes: 1) Session events are durable facts appended to the log and broadcast through session/event. Use one when the fact must survive a reload; 2) Agent events (`agent/`) carry a live Agent: inbox, step, status, request, validation, continuation. Use one to observe or intercept work in flight; 3) Capability events attach policy and adapters to a seam (`fs/`, `tools/`, `telemetry/`) without importing the loop.
 
 <br>
 
@@ -3391,7 +3391,7 @@ Stores memory in `~/.openclaw/workspace/`:
 
 - 🦀 [thClaws (Rust)](https://github.com/thClaws/thClaws): AI agent harness in native Rust — GUI, CLI, headless, and webapp from one binary. Multi-provider, MCP, skills, plugins, agent teams.
 
-- 🦀 [microclaw (Rust)](https://github.com/microclaw/microclaw):Self-hosted Rust agent platform with two product surfaces and an embeddable SDK. MicroClaw Server runs continuously for chat channels, Web, APIs, scheduling, and automation.
+- 🦀 [microclaw (Rust)](https://github.com/microclaw/microclaw): Self-hosted Rust agent platform with two product surfaces and an embeddable SDK. MicroClaw Server runs continuously for chat channels, Web, APIs, scheduling, and automation.
 
 - 🦀 [Prime Intellect's Prime Agent (Rust)](https://github.com/PrimeIntellect-ai/prime-agent): A self-improving RLM agent for coding workflows and long-running autonomous tasks. The model's only tool is a persistent IPython kernel, sub-agents are `rlm()` calls, and the harness can edit its own prompts, skills, memory, and sub-agents (**[blog post](https://www.primeintellect.ai/blog/prime-agent)**).
 
@@ -3439,7 +3439,7 @@ Stores memory in `~/.openclaw/workspace/`:
 
 - 🦀 [Block's buzz (Rust)](https://github.com/block/buzz): A hive mind communication platform. Self-hostable workspace where humans and agents share channels, built as a Nostr relay in which every message and workflow step is a signed event. Includes an ACP harness for goose, Codex, and Claude Code.
 
-- 🐍 [LangChain / LangGraph (Python, TypeScript)](https://github.com/langchain-ai/langchain): A framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations with simplify AI application development — all while future-proofing decisions as the underlying technology evolves. LangChain provides components, integrations, and abstractions for building LLM applications and agents. LangGraph is its complementary orchestration runtime for stateful, long-running agents, with cycles, persistence, durable execution, and human-in-the-loop workflows.
+- 🐍 [LangChain / LangGraph (Python, TypeScript)](https://github.com/langchain-ai/langchain): A framework for building agents and LLM-powered applications. It helps you chain together interoperable components and third-party integrations to simplify AI application development — all while future-proofing decisions as the underlying technology evolves. LangChain provides components, integrations, and abstractions for building LLM applications and agents. LangGraph is its complementary orchestration runtime for stateful, long-running agents, with cycles, persistence, durable execution, and human-in-the-loop workflows.
 
 - 🐍 [LlamaIndex (Python, TypeScript)](https://github.com/run-llama/llama_index): A framework to build agentic applications; foregrounds data-centric retrieval, memory, and agent composition over user data.
 
@@ -3449,7 +3449,7 @@ Stores memory in `~/.openclaw/workspace/`:
 
 - 🐍 [MetaGPT (Python)](https://github.com/FoundationAgents/MetaGPT): The Multi-Agent Framework: First AI Software Company, Towards Natural Language Programming. Proposes structured coordination through generated artifacts.
 
-- 🐍 [AgentScope (Python)](https://github.com/agentscope-ai/agentscope): Production-ready, easy-to-use agent framework with essential abstractions that keep up with rising model capability. Approach leverages the models' reasoning and tool use abilities rather than constraining them with strict prompts and opinionated orchestrations. Emphasize agent-oriented programming for multi-agent applications.
+- 🐍 [AgentScope (Python)](https://github.com/agentscope-ai/agentscope): Production-ready, easy-to-use agent framework with essential abstractions that keep up with rising model capability. Approach leverages the models' reasoning and tool use abilities rather than constraining them with strict prompts and opinionated orchestrations. Emphasizes agent-oriented programming for multi-agent applications.
 
 - 🐍 [Hive (Python)](https://github.com/aden-hive/hive): One execution primitive: the agent loop. The queen is one, and every worker is a clone of it with its own task, a narrower set of tools and a strict budget. Orchestration is a tool call, not a compiled graph: `run_worker`, tracker, and `run_playbook`.
 
@@ -3467,7 +3467,7 @@ Stores memory in `~/.openclaw/workspace/`:
 
 - 🐍 [Microsoft AutoGen (Python, .NET)](https://github.com/microsoft/autogen): Framework for creating multi-agent AI applications that can act autonomously or work alongside humans. It defines a Memory protocol with `add`, `query`, `update_context`, and `clear` methods. Built-in implementations include `ListMemory` (in-process only), `ChromaDBVectorMemory`, and `RedisMemory`. The `update_context` method injects retrieved memories into the model context automatically. The limitation is deduplication. There is no conflict resolution, no merging of near-duplicate facts. Stores degrade over time as redundant records accumulate.
 
-- 🐍 [DSPy (Python)](https://github.com/stanfordnlp/dspy): The framework for programming—rather than prompting—language models. It allows you to iterate fast on building modular AI systems and offers algorithms for optimizing their prompts and weights, whether you're building simple classifiers, sophisticated RAG pipelines, or Agent loops. The core DSPy differentiator are optimizers. They are algorithms that improves a program based on its observed performance.They do not necessarily mean training or fine-tuning an LLM, but most work entirely at the prompt and demonstration level. [Here's a great lecture from Stanford on it](https://www.youtube.com/watch?v=q0Q-Hy8TTps).
+- 🐍 [DSPy (Python)](https://github.com/stanfordnlp/dspy): The framework for programming—rather than prompting—language models. It allows you to iterate fast on building modular AI systems and offers algorithms for optimizing their prompts and weights, whether you're building simple classifiers, sophisticated RAG pipelines, or Agent loops. The core DSPy differentiators are optimizers. They are algorithms that improve a program based on its observed performance. They do not necessarily mean training or fine-tuning an LLM, but most work entirely at the prompt and demonstration level. [Here's a great lecture from Stanford on it](https://www.youtube.com/watch?v=q0Q-Hy8TTps).
 
 - 🐍 [Pydantic AI (Python)](https://github.com/pydantic/pydantic-ai): Typed, extensible agent loop with every model a string swap away. The same agent runs everywhere you need it: behind a web frontend, in the terminal, on a voice call, on a durable background queue, in GitHub Actions, or as a plain object you call `run()` on.
 

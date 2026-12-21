@@ -28,15 +28,14 @@
 	<link rel="stylesheet" href="/css/github-style.css">
 	<link rel="stylesheet" href="/css/light.css">
 	<link rel="stylesheet" href="/css/dark.css">
-	<link rel="stylesheet" href="/css/syntax.css">
 	<link rel="stylesheet" href="/css/custom.css">
 	<link rel="preconnect" href="https://fonts.googleapis.com">
 	<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 	<link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
-	<script type="application/javascript" src="/js/theme-mode.js"></script>
-	<script type="application/javascript" src="/js/blog-common.js"></script>
-	<script type="application/javascript" src="/js/code-highlight.js"></script>
-	<script type="application/javascript" src="/js/blog-post.js"></script>
+	<script src="/js/theme-mode.js"></script>
+	<script src="/js/blog-common.js"></script>
+	<script src="/js/code-highlight.js"></script>
+	<script src="/js/blog-post.js"></script>
 </head>
 
 <body>
@@ -136,11 +135,11 @@
 											</g>
 										</g>
 									</svg>
-									<span
+									<button type="button"
 										class="profile-color-modes-toggle js-promo-color-modes-toggle no-select neon-toggle"
-										tabindex="0" role="button" aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
-										<div class="profile-color-modes-toggle-track no-select neon-toggle-track"></div>
-										<div
+										aria-label="Switch between light and dark theme" aria-pressed="false" data-theme-toggle>
+										<span class="profile-color-modes-toggle-track no-select neon-toggle-track"></span>
+										<span
 											class="profile-color-modes-toggle-thumb js-promo-color-modes-thumb neon-toggle-thumb">
 											<svg class="theme-toggle-moon" width="14" height="13" viewBox="0 0 14 13"
 												xmlns="http://www.w3.org/2000/svg">
@@ -148,8 +147,8 @@
 													d="M4.52208 7.71754C7.5782 7.71754 10.0557 5.24006 10.0557 2.18394C10.0557 1.93498 10.0392 1.68986 10.0074 1.44961C9.95801 1.07727 10.3495 0.771159 10.6474 0.99992C12.1153 2.12716 13.0615 3.89999 13.0615 5.89383C13.0615 9.29958 10.3006 12.0605 6.89485 12.0605C3.95334 12.0605 1.49286 10.001 0.876728 7.24527C0.794841 6.87902 1.23668 6.65289 1.55321 6.85451C2.41106 7.40095 3.4296 7.71754 4.52208 7.71754Z">
 												</path>
 											</svg>
-										</div>
-									</span>
+										</span>
+									</button>
 								</div>
 							</div>
 						</div>
@@ -222,15 +221,15 @@
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>An accelerator or a processing unit is what does most of the work.</li>
-<li>ML does a lot of parallel processing (SIMD) GPUs were used at the beginning, but now you additionally have TPUs, FPGAs, HPUs, QPUs, RDUs, etc. Recent CPUs are becoming used as accelerators as well, especially for inference.</li>
+<li>ML does a lot of parallel processing (SIMD). GPUs were used at the beginning, but now you additionally have TPUs, FPGAs, HPUs, QPUs, RDUs, etc. Recent CPUs are becoming used as accelerators as well, especially for inference.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<h4 id="accelerators-that-can-be-used-for-training-finetuning-and-inferencing">Accelerators that can be used for training, finetuning and inferencing</h4>
+<h4 id="accelerators-that-can-be-used-for-training-finetuning-and-inferencing">Accelerators that can be used for training, finetuning, and inferencing</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <p>Widely available:</p>
 <ul>
 <li>NVIDIA H200, B200, B300 - B300 systems are shipping.</li>
-<li>AMD MI325X, MI350X and MI355X - neoclouds primarily, but large CSPs have started offering AMD too.</li>
+<li>AMD MI325X, MI350X, and MI355X - neoclouds primarily, but large CSPs have started offering AMD too.</li>
 <li>Intel Gaudi3 - on Intel’s cloud and via OEM servers.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -256,12 +255,12 @@
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="accelerator-interoperability">Accelerator Interoperability</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p>In general most accelerators are supported by major frameworks like PyTorch or TensorFlow and the same code should run everywhere with small modifications as long as it doesn’t use any accelerator-specific functionality. For example, if your PyTorch application calls <code>torch.mm</code> - it should work everywhere, but if it includes custom CUDA kernels it’ll only work on NVIDIA GPUs and may be on the recent AMD MI-series.</p>
+<p>In general most accelerators are supported by major frameworks like PyTorch or TensorFlow and the same code should run everywhere with small modifications as long as it doesn’t use any accelerator-specific functionality. For example, if your PyTorch application calls <code>torch.mm</code> - it should work everywhere, but if it includes custom CUDA kernels it’ll only work on NVIDIA GPUs and maybe on the recent AMD MI-series.</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>NVIDIA GPUs: all based on CUDA, which most training frameworks support. You can easily move between different NVIDIA GPUs and most things would work the same.</li>
 <li>AMD MI250/MI3xx: with PyTorch using ROCm you can run most CUDA-based software as is. This is really the only inter-operable accelerator with the NVIDIA stack.</li>
-<li>Intel Gaudi2/Gaudi3: if you use HF Transformers/Diffusers you can use optimum-habana. Trainer with NVIDIA GPUs it should be relatively easy to switch to train/infer on Gaudi2.</li>
+<li>Intel Gaudi2/Gaudi3: if you use HF Transformers/Diffusers you can use optimum-habana. If you used the HF Trainer with NVIDIA GPUs, it should be relatively easy to switch to train/infer on Gaudi2.</li>
 <li>Google TPU and AWS Trainium: both via XLA - PyTorch works, custom CUDA kernels don’t.</li>
 <li>Huawei Ascend: via CANN, with MindSpore first-party and PyTorch adaptation alongside it.</li>
 <li>Cerebras: is also working on PyTorch support via Cerebras Software Platform (CSoft) via XLA.</li>
@@ -278,10 +277,10 @@
 <li>There exist two main ML workloads - training and inference. There is also the finetuning workload which is usually the same as training, unless a much lighter LORA-style finetuning is performed. The latter requires significantly fewer resources and time than normal finetuning.</li>
 </ul>
 <ul>
-<li>In language models during inference the generation is performed in a sequence - one token at a time. So it has to repeat the same forward call thousands of times one smallish <code>matmul</code> (matrix multiplication or GEMM) at a time. And this can be done on  either an accelerator, like GPU, or some of the most recent CPUs, that can handle inference quite efficiently. During training the whole sequence length is processed in one huge <code>matmul</code> operation. So if the sequence length is 4k long, the training of the same model will require a compute unit that can handle 4k times more operations than inference and do it fast. Accelerators excel at this task. In fact the larger the matrices they have to multiply, the more efficient the compute.</li>
+<li>In language models during inference the generation is performed in a sequence - one token at a time. So it has to repeat the same forward call thousands of times one smallish <code>matmul</code> (matrix multiplication or GEMM) at a time. And this can be done on either an accelerator, like GPU, or some of the most recent CPUs, that can handle inference quite efficiently. During training the whole sequence length is processed in one huge <code>matmul</code> operation. So if the sequence length is 4k long, the training of the same model will require a compute unit that can handle 4k times more operations than inference and do it fast. Accelerators excel at this task. In fact the larger the matrices they have to multiply, the more efficient the compute.</li>
 </ul>
 <ul>
-<li>The other computational difference is that while both training and inference have to perform the same total amount of <code>matmuls</code> in the forward pass, in the backward pass, which is only done for training, an additional 2x times of <code>matmuls</code> is done to calculate the gradients with regards to inputs and weights. And an additional forward is performed if activations recomputation is used. Therefore the training process requires at 3-4x more <code>matmuls</code> than inference.</li>
+<li>The other computational difference is that while both training and inference have to perform the same total amount of <code>matmuls</code> in the forward pass, in the backward pass, which is only done for training, an additional 2x times of <code>matmuls</code> is done to calculate the gradients with regards to inputs and weights. And an additional forward is performed if activations recomputation is used. Therefore the training process requires at least 3-4x more <code>matmuls</code> than inference.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="gpus">GPUs</h4>
@@ -318,7 +317,7 @@
 <div class="blog-spacer" aria-hidden="true"></div>
 <h2 id="glossary">Glossary</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p>➡️ BLAS: Basic Linear Algebra Subprograms<br>➡️ CPU: Central Processing Unit<br>➡️ CTS: Custom Thermal Solution - a vendor-supported cooling option that allows a higher power limit than the default<br>➡️ CU: Compute Unit - AMD’s counterpart to NVIDIA’s SM<br>➡️ CUDA: Compute Unified Device Architecture - NVIDIA’s GPU programming platform<br>➡️ DCORE: the die core Intel reports Gaudi3 cache against; a Gaudi3 has 4 of them<br>➡️ DGX: NVIDIA’s turn-key accelerator server line<br>➡️ ECC: Error Correcting Code<br>➡️ FMA: Fused Multiply Add<br>➡️ FPGA: Field Programmable Gate Arrays<br>➡️ GA: Generally Available - the product can actually be bought or rented, as opposed to announced, sampling, or spec’d only<br>➡️ GCD: Graphics Compute Die<br>➡️ GEMM: General Matrix Multiply<br>➡️ GPU: Graphics Processing Unit<br>➡️ HBM: High Bandwidth Memory<br>➡️ HFU: Hardware FLOPS Utilization<br>➡️ HGX: NVIDIA’s accelerator baseboard that OEMs build their own servers around<br>➡️ HPC: High-performance Computing<br>➡️ HPU: Habana Gaudi AI Processor Unit<br>➡️ LLC: Last Level Cache<br>➡️ MAMF: Maximum Achievable Matmul FLOPS<br>➡️ MFU: Model FLOPS Utilization<br>➡️ MIG: Multi-Instance GPU - NVIDIA’s partitioning of one GPU into isolated instances<br>➡️ MME: Matrix Multiplication Engine<br>➡️ MSMF: Maximum Sustainable Matmul FLOPS<br>➡️ NVL72: an NVLink domain of 72 accelerators; likewise NVL8 and NVL36<br>➡️ OAM: OCP Accelerator Module - the Open Compute Project’s accelerator form factor<br>➡️ PSU: Power Supply Unit<br>➡️ PTX: Parallel Thread Execution - NVIDIA’s intermediate GPU instruction set<br>➡️ QPU: Quantum Processing Unit<br>➡️ RDU: Reconfigurable Dataflow Unit<br>➡️ SM: Streaming Multiprocessor - NVIDIA’s counterpart to AMD’s CU<br>➡️ SRAM: Static Random Access Memory\<br>➡️ TBP: Typical Board Power or Total Board Power, depending on vendor<br>➡️ TDP: Thermal Design Power or Thermal Design Parameter<br>➡️ TGP: Total Graphics Power<br>➡️ TPC: Tensor Processing Core<br>➡️ TPU: Tensor Processing Unit<br>➡️ WSE: Wafer Scale Engine - Cerebras’ whole-wafer accelerator<br>➡️ XCD: Accelerator Complex Die - AMD’s per-die cache reporting scope<br>➡️ XLA: Accelerated Linear Algebra - the compiler behind PyTorch/JAX on TPUs and Trainium</p>
+<p>➡️ BLAS: Basic Linear Algebra Subprograms<br>➡️ CPU: Central Processing Unit<br>➡️ CTS: Custom Thermal Solution - a vendor-supported cooling option that allows a higher power limit than the default<br>➡️ CU: Compute Unit - AMD’s counterpart to NVIDIA’s SM<br>➡️ CUDA: Compute Unified Device Architecture - NVIDIA’s GPU programming platform<br>➡️ DCORE: the die core Intel reports Gaudi3 cache against; a Gaudi3 has 4 of them<br>➡️ DGX: NVIDIA’s turn-key accelerator server line<br>➡️ ECC: Error Correcting Code<br>➡️ FMA: Fused Multiply Add<br>➡️ FPGA: Field Programmable Gate Arrays<br>➡️ GA: Generally Available - the product can actually be bought or rented, as opposed to announced, sampling, or spec’d only<br>➡️ GCD: Graphics Compute Die<br>➡️ GEMM: General Matrix Multiply<br>➡️ GPU: Graphics Processing Unit<br>➡️ HBM: High Bandwidth Memory<br>➡️ HFU: Hardware FLOPS Utilization<br>➡️ HGX: NVIDIA’s accelerator baseboard that OEMs build their own servers around<br>➡️ HPC: High-performance Computing<br>➡️ HPU: Habana Gaudi AI Processor Unit<br>➡️ LLC: Last Level Cache<br>➡️ MAMF: Maximum Achievable Matmul FLOPS<br>➡️ MFU: Model FLOPS Utilization<br>➡️ MIG: Multi-Instance GPU - NVIDIA’s partitioning of one GPU into isolated instances<br>➡️ MME: Matrix Multiplication Engine<br>➡️ MSMF: Maximum Sustainable Matmul FLOPS<br>➡️ NVL72: an NVLink domain of 72 accelerators; likewise NVL8 and NVL36<br>➡️ OAM: OCP Accelerator Module - the Open Compute Project’s accelerator form factor<br>➡️ PSU: Power Supply Unit<br>➡️ PTX: Parallel Thread Execution - NVIDIA’s intermediate GPU instruction set<br>➡️ QPU: Quantum Processing Unit<br>➡️ RDU: Reconfigurable Dataflow Unit<br>➡️ SM: Streaming Multiprocessor - NVIDIA’s counterpart to AMD’s CU<br>➡️ SRAM: Static Random Access Memory<br>➡️ TBP: Typical Board Power or Total Board Power, depending on vendor<br>➡️ TDP: Thermal Design Power or Thermal Design Parameter<br>➡️ TGP: Total Graphics Power<br>➡️ TPC: Tensor Processing Core<br>➡️ TPU: Tensor Processing Unit<br>➡️ WSE: Wafer Scale Engine - Cerebras’ whole-wafer accelerator<br>➡️ XCD: Accelerator Complex Die - AMD’s per-die cache reporting scope<br>➡️ XLA: Accelerated Linear Algebra - the compiler behind PyTorch/JAX on TPUs and Trainium</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h2 id="metrics">Metrics</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -335,7 +334,7 @@
 <li>The term TFLOPS defines how many trillions of <code>FloatingPointOperations</code> the chip can perform in a second. The more the better. There is a different definition for different data types.</li>
 </ul>
 <ul>
-<li>The term FLOPS could mean either the total number of <code>FloatingPointOperations</code>, e.g. when counting how many FLOPS a single Transformer iteration takes, and it could also mean <code>FloatingPointOperations</code> per second - so watch out for the context. When you read an accelerator spec it’s almost always a per second definition. When model architectures are discussed it’s usually just the total number of <code>FloatingPointOperations</code>.</li>
+<li>The term FLOPS could mean either the total number of <code>FloatingPointOperations</code>, e.g. when counting how many FLOPS a single Transformer iteration takes, or it could also mean <code>FloatingPointOperations</code> per second - so watch out for the context. When you read an accelerator spec it’s almost always a per second definition. When model architectures are discussed it’s usually just the total number of <code>FloatingPointOperations</code>.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <pre><code>
@@ -355,7 +354,7 @@ num_compute_units - how many units there are in the device FLOPs per clock cycle
 <li>MAMF stands for Maximum Achievable Matmul FLOPS, which is a term coined by yours truly, and MSMF for Maximum Sustainable Matmul FLOPS - what the accelerator holds once it is saturated at its power limit. Both are very practical for those who do performance optimization work.</li>
 </ul>
 <ul>
-<li>The accelerators use High Bandwidth Memory (HBM) which is a 3D version of SDRAM memory. For example, the 80GiB A100-SXM comes with HBM2e at 2.0TBps, and the 80GiB H100-SXM comes with HBM3 at 3.35TB.</li>
+<li>The accelerators use High Bandwidth Memory (HBM) which is a 3D version of SDRAM memory. For example, the 80GiB A100-SXM comes with HBM2e at 2.0TBps, and the 80GiB H100-SXM comes with HBM3 at 3.35TBps.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="peak-bandwidth">Peak Bandwidth</h4>
@@ -389,7 +388,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>High performance cache is used for storing frequently used instructions and data. L1 is usually the smallest and fastest, then L2 is a bit larger and a bit slower and there can be an L3 cache which is even bigger and slower. All these caches massively reduce trips to HBM.</li>
 </ul>
 <ul>
-<li>Clock speed, also known as clock rate this spec tells us at which frequency the card runs. As hardware becomes faster newer generations will typically increase the clock speed.</li>
+<li>Clock speed, also known as clock rate, this spec tells us at which frequency the card runs. As hardware becomes faster newer generations will typically increase the clock speed.</li>
 </ul>
 <ul>
 <li>Clock frequency is useful for calculating theoretical TFLOPS within an architecture, but raw MHz alone does not rank performance across different architectures.</li>
@@ -407,7 +406,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>Dynamic power is roughly proportional to clock frequency times the number of transistors that flip. High-entropy or &quot;unpredictable&quot; bit patterns flip more transistors per cycle than sparse, sorted, or all-zero patterns, so the same-shape matmul draws more power.</li>
 </ul>
 <ul>
-<li>Model FLOPS Utilization (MFU) metric measures TFLOPS achieved against theoretical TFLOPS. Usually when one scores around 50% MFU it’s considered a win. But this gives us no indication how far are we from the real achievable throughput.</li>
+<li>Model FLOPS Utilization (MFU) metric measures TFLOPS achieved against theoretical TFLOPS. Usually when one scores around 50% MFU it’s considered a win. But this gives us no indication how far we are from the real achievable throughput.</li>
 </ul>
 <ul>
 <li>MAMF (Maximum Achievable Matmul FLOPS) is the rate a short burst reaches at the boost clock. Each shape gets 10 bursts of 20 back-to-back iterations, and each burst starts after 0.25s of idle so the SM clock climbs back to boost.</li>
@@ -428,13 +427,13 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>Possible parameter and optimizer state offloading when using frameworks like DeepSpeed. In which case quite a lot of CPU memory might be needed.</li>
 </ul>
 <ul>
-<li>Activations calculated in the forward pass, and which need to be available for the backward path can also be offloaded to CPU, rather than discarded and then recomputed during the backward pass to save the unnecessary overhead.</li>
+<li>Activations calculated in the forward pass, and which need to be available for the backward pass can also be offloaded to CPU, rather than discarded and then recomputed during the backward pass to save the unnecessary overhead.</li>
 </ul>
 <ul>
 <li><code>DataLoader</code> is usually one of the main users of CPU memory and at times it may consume very large amounts of memory. Typically there are at least 2x 8 DL workers running on each node, so you need enough memory to support at least 16 processes each holding some data.</li>
 </ul>
 <ul>
-<li>The software itself and its dependent libraries uses a bit of CPU memory, but this amount is usually negligible.</li>
+<li>The software itself and its dependent libraries use a bit of CPU memory, but this amount is usually negligible.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h2 id="io">IO</h2>
@@ -442,7 +441,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <h4 id="synchronous-vs-asynchronous-io">Synchronous vs asynchronous IO</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>In synchronous IO the client submits an IO request and wait for it to be finished before start the next request.</li>
+<li>In synchronous IO the client submits an IO request and waits for it to be finished before starting the next request.</li>
 </ul>
 <ul>
 <li>In asynchronous IO the client may submit multiple IO requests one after another without waiting for any to finish first. This requires that the target device can queue up multiple IO requests.</li>
@@ -555,10 +554,10 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>This is also known as scale-out networking.</li>
 </ul>
 <ul>
-<li>As inter-node hardware used to be about of an order of magnitude slower than intra-node hardware in this universe Gbps are used instead of GBps. (1GBps = 8Gbps) (The links themselves are still about an order of magnitude apart, but the practical gap for collectives is much smaller, because an inter-node collective also does most of its work over the intra-node).</li>
+<li>As inter-node hardware used to be about an order of magnitude slower than intra-node hardware in this universe Gbps are used instead of GBps. (1GBps = 8Gbps) (The links themselves are still about an order of magnitude apart, but the practical gap for collectives is much smaller, because an inter-node collective also does most of its work over the intra-node).</li>
 </ul>
 <ul>
-<li>When it comes to inter-node networking hardware, there are the well established InfiniBand from NVIDIA and a few other players, various NVLink-based NVIDIA products and there are many new comers that mainly are coming from compute cloud providers who can’t compete on the slim margin renting out someone else’s hardware so they build their own (AWS EFA, GCP GPUDirect-TCPX), and there are also HPE and Cornelis Networks with recently updated products.</li>
+<li>When it comes to inter-node networking hardware, there are the well established InfiniBand from NVIDIA and a few other players, various NVLink-based NVIDIA products and there are many newcomers that mainly are coming from compute cloud providers who can’t compete on the slim margin renting out someone else’s hardware so they build their own (AWS EFA, GCP GPUDirect-TCPX), and there are also HPE and Cornelis Networks with recently updated products.</li>
 </ul>
 <ul>
 <li>Typically the more &quot;hops&quot; the message has to travel, the bigger the latency. 2 accelerators residing on the same node and connected directly to each other (e.g., NVLink) will have the least amount of latency. If their communication path traverses a PCIe switch the latency will be bigger. 2 accelerators residing on 2 different nodes sharing a single switch will have a bigger latency because there is a switch to traverse. The further they get away from each other, the more switches the message has to travel through, the bigger the latency.</li>
@@ -601,7 +600,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>Open source system for automating deployment, scaling, and management of containerized applications.</li>
 </ul>
 <ul>
-<li>In general IMHO kubernetes is the wrong environment for doing training work, with SLURM being a much more user-friendly orchestration.</li>
+<li>In general IMHO Kubernetes is the wrong environment for doing training work, with SLURM being a much more user-friendly orchestration.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="others">Others</h4>
@@ -619,7 +618,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <h1 id="training">🎃 TRAINING</h1>
 <h2 id="glossary-2">Glossary</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
-<p>➡️ BS: Batch Size - here we mean batch size per GPU; often, it is also referred to as MBS (micro-batch size)<br>➡️ GAS: Gradient Accumulation Steps - how many forward/backward cycles to perform before one full iteration is complete<br>➡️ GBS: Global Batch Size - total batch size per iteration; may include gradient accumulation<br>➡️ PP: Pipeline Parallelism<br>➡️ TFLOPS: Trillion FLOPs per second – FLOP</p>
+<p>➡️ BS: Batch Size - here we mean batch size per GPU; often, it is also referred to as MBS (micro-batch size)<br>➡️ GAS: Gradient Accumulation Steps - how many forward/backward cycles to perform before one full iteration is complete<br>➡️ GBS: Global Batch Size - total batch size per iteration; may include gradient accumulation<br>➡️ PP: Pipeline Parallelism<br>➡️ TFLOPS: Trillion FLOPs per second (FLOP: Floating Point Operation)</p>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h2 id="model-parallelism">Model Parallelism</h2>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -643,10 +642,10 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>Data Parallelism (DP) - the same setup is replicated multiple times, and each being fed a slice of the data. The processing is done in parallel and all setups are synchronized at the end of each training step.</li>
 </ul>
 <ul>
-<li>TensorParallelism (TP) - each tensor is split up into multiple chunks, so instead of having the whole tensor reside on a single GPU, each shard of the tensor resides on its designated GPU. During forward and backward processing the shards execute concurrently and exchange partial activations or gradients at layer-specific boundaries, often using all-reduce, all-gather, or reduce-scatter rather than synchronizing only at the end of the step. This is what one may call horizontal parallelism, as the splitting happens on horizontal level.</li>
+<li>TensorParallelism (TP) - each tensor is split up into multiple chunks, so instead of having the whole tensor reside on a single GPU, each shard of the tensor resides on its designated GPU. During forward and backward processing the shards execute concurrently and exchange partial activations or gradients at layer-specific boundaries, often using all-reduce, all-gather, or reduce-scatter rather than synchronizing only at the end of the step. This is what one may call horizontal parallelism, as the splitting happens on a horizontal level.</li>
 </ul>
 <ul>
-<li>PipelineParallelism (PP) - the model is split up vertically (layer-level) across multiple GPUs, so that only one or several layers of the model are places on a single GPU. Each GPU processes in parallel different stages of the pipeline and working on a small chunk of the batch.</li>
+<li>PipelineParallelism (PP) - the model is split up vertically (layer-level) across multiple GPUs, so that only one or several layers of the model are placed on a single GPU. Each GPU processes in parallel different stages of the pipeline and works on a small chunk of the batch.</li>
 </ul>
 <ul>
 <li>Zero Redundancy Optimizer (ZeRO) - Also performs sharding of the tensors somewhat similar to TP, except the whole tensor gets reconstructed in time for a forward or backward computation, therefore the model doesn’t need to be modified. It also supports various offloading techniques to compensate for limited GPU memory. Sharded DDP is another name for the foundational ZeRO concept as used by various other implementations of ZeRO.</li>
@@ -700,7 +699,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>This adds another dimension for parallelization and can significantly speed things up for large batches that are likely to hit all of the experts.</li>
 </ul>
 <ul>
-<li>Instead of communicating model weights, in EP tokens are being communicated instead. EP leads to a more efficient compute as matrix multiplication then deal with bigger inputs.</li>
+<li>Instead of communicating model weights, in EP tokens are being communicated instead. EP leads to a more efficient compute as matrix multiplication then deals with bigger inputs.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h2 id="anatomy-of-model-s-operations">Anatomy of Model’s Operations</h2>
@@ -749,7 +748,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <h4 id="gradients">Gradients</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>4 bytes * number of parameters for either <code>fp32</code> precision and in some frameworks with mixed half-precision training.</li>
+<li>4 bytes * number of parameters for either <code>fp32</code> precision or in some frameworks with mixed half-precision training.</li>
 <li>2 bytes * number of parameters for non-mixed half-precision and in some frameworks with mixed half-precision training.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -817,7 +816,7 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <li>This, of course, can vary from model to model, but typically one pays with about 20-25% decrease in throughput, but since a huge amount of GPU memory is liberated, one can now increase the batch size per GPU and thus overall improve the effective throughput of the system. In some cases this allows you to double or quadruple the batch size if you were already able to do a small batch size w/o OOM. (Recent papers report as high as 30-40% additional overhead.)</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
-<h4 id="memory-efficient-optimizers">­Memory-efficient optimizers</h4>
+<h4 id="memory-efficient-optimizers">Memory-efficient optimizers</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>The most common optimizer is Adam. It and its derivatives all use 8 bytes per param (2x fp32 tensors - one for each momentum), which account for almost half the memory allocation for the model, optimizer and gradients. So at times using other optimizers may save the day, if they successfully train that is. Not all optimizers are suitable for all training tasks.</li>
@@ -837,10 +836,10 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <h4 id="fault-tolerance">Fault Tolerance</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Regardless of whether you own the ML training hardware or renting it by the hour, in this ever speeding up domain of ML, finishing the training in a timely matter is important. As such if while you were asleep one of the GPUs failed or the checkpoint storage run out of space which led to your training crashing, you’d have discovered upon waking that many training hours were lost.</li>
+<li>Regardless of whether you own the ML training hardware or rent it by the hour, in this ever speeding up domain of ML, finishing the training in a timely manner is important. As such if while you were asleep one of the GPUs failed or the checkpoint storage ran out of space which led to your training crashing, you’d have discovered upon waking that many training hours were lost.</li>
 </ul>
 <ul>
-<li>Due the prohibitively high cost of ML hardware, it’d be very difficult to provide redundancy fail-over solutions as it’s done in Web-services. Nevertheless making your training fault-tolerant is achievable with just a few simple recipes.</li>
+<li>Due to the prohibitively high cost of ML hardware, it’d be very difficult to provide redundancy fail-over solutions as it’s done in Web-services. Nevertheless making your training fault-tolerant is achievable with just a few simple recipes.</li>
 </ul>
 <ul>
 <li>Always plan to have more nodes than needed.</li>
@@ -905,8 +904,8 @@ print(f&quot;{p.name}: {p.memory_clock_rate/1e6:.3f}GHz x {p.memory_bus_width}-b
 <ul>
 <li>With NVIDIA A100 you can use MIG to emulate up to 7 instances of GPUs on just one real GPU, but for years you couldn’t use those instances for anything but standalone use - e.g. you couldn’t do DDP or any NCCL comms over those GPUs.</li>
 <li>NCCL 2.31 (2026) added experimental support for communicators that span MIG instances, so a single physical GPU can now stand in for a small multi-GPU node and you can run DDP, FSDP, ZeRO and any NCCL collective across its instances.</li>
-<li>Traffic between MIG instances never leaves the GPU - NCCL logs every channel as P2P/CUMEM with no socket or PCIe fallback anywhere in the run - so the limit is the memory bandwidth the instance owns, which is set by its memory slices and barely at all by its Sms.</li>
-<li>Until NVIDIA overcomes the odd 7-instance per GPU limit, if you want to do a 3D parallelism, you need at least 8 GPUs or instances. So for a time being we have to use 2 GPUs to get to 8.</li>
+<li>Traffic between MIG instances never leaves the GPU - NCCL logs every channel as P2P/CUMEM with no socket or PCIe fallback anywhere in the run - so the limit is the memory bandwidth the instance owns, which is set by its memory slices and barely at all by its SMs.</li>
+<li>Until NVIDIA overcomes the odd 7-instance per GPU limit, if you want to do a 3D parallelism, you need at least 8 GPUs or instances. So for the time being we have to use 2 GPUs to get to 8.</li>
 <li>Keep an emulated multi-GPU job inside a single physical GPU. Crossing to a second GPU costs a factor of 10 against 4 instances on one GPU (26.8 against 273.8GBps at 512MiB), and leaves you at 5% of what 8 real GPUs do. Though if you’re working with a tiny model and payload it probably doesn’t matter much for dev purposes.</li>
 <li>Do keep in mind that this emulates the topology of a multi-GPU job and not its performance - each rank also gets only a fraction of the SMs and a fraction of the memory, so it’s a development and testing tool, not a way to measure throughput.</li>
 </ul>
@@ -1009,7 +1008,7 @@ where:
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>Processing the decoding stage one token at a time is extremely accelerator-inefficient.</li>
-<li>Batching multiple queries together improved the accelerator utilization and enables processing multiple requests at once.</li>
+<li>Batching multiple queries together improves the accelerator utilization and enables processing multiple requests at once.</li>
 <li>The maximum possible batch size depends on how much memory is left after loading the model weights and filling the KV-cache with intermediate states.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -1023,7 +1022,7 @@ where:
 <h4 id="continuous-batching-or-in-flight-batching">Continuous Batching or In-flight batching</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Process where the generation engine removes completed results as soon as they are done and replacing them with new queries, without waiting for the whole batch to complete.</li>
+<li>Process where the generation engine removes completed results as soon as they are done and replaces them with new queries, without waiting for the whole batch to complete.</li>
 <li>So that a sequence in position 0 in the batch could be generating its 10th token, while a sequence in position 1 in the batch could be just starting its first token generation, and position 3 is producing its last token.</li>
 <li>This improves the response time, since a sequence that already finished can be returned immediately and there is no need for a new prompt to wait for the next batch to become available. Of course, if all of the compute is fully busy, and there are no new openings in the batch, then some requests will have to wait before the compute will start processing those.</li>
 </ul>
@@ -1031,7 +1030,7 @@ where:
 <h4 id="paged-attention">Paged Attention</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>Paged Attention is very popular with inference servers as it allows for a very efficient accelerator memory utilization, by the virtue of approaching the accelerator memory like the OS memory using paging, which allowed dynamic memory allocation and prevents memory fragmentation.</li>
+<li>Paged Attention is very popular with inference servers as it allows for a very efficient accelerator memory utilization, by the virtue of approaching the accelerator memory like the OS memory using paging, which allows dynamic memory allocation and prevents memory fragmentation.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="decoding-methods">Decoding methods</h4>
@@ -1040,10 +1039,10 @@ where:
 <li>The main decoding methods are:</li>
 </ul>
 <ol class="emoji-list emoji-list--nested">
-<li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text">Greedy decoding: when the model always chooses the token with the highest probability. This is the fastest decoding method but it doesn’t always generate the best outcome, since it may choose a less ideal token path and miss out on a great<br>future sequence of tokens. One of the main issues with this method is creation of loops, where the same sentence is repeated again and again.</span></li>
+<li><span class="emoji-list-num">1️⃣</span><span class="emoji-list-text">Greedy decoding: when the model always chooses the token with the highest probability. This is the fastest decoding method but it doesn’t always generate the best outcome, since it may choose a less ideal token path and miss out on a great future sequence of tokens. One of the main issues with this method is creation of loops, where the same sentence is repeated again and again.</span></li>
 </ol>
 <ol class="emoji-list">
-<li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text">Beam search: overcomes the limitation of greedy decoding by generating multiple outputs at the same time, so instead of following the highest probability - with beam size of 3 it follows top 3 probabilities at each new token, then discards all but<br>the 3 sub-paths out of 9 (3*3), that lead to the highest total probability of all tokens in the chain. Then at the end the path with the highest probability of all tokens is chosen. This method is slower than greedy decoding because it has to generate n times more tokens and it requires n times more memory.</span></li>
+<li><span class="emoji-list-num">2️⃣</span><span class="emoji-list-text">Beam search: overcomes the limitation of greedy decoding by generating multiple outputs at the same time, so instead of following the highest probability - with beam size of 3 it follows top 3 probabilities at each new token, then discards all but the 3 sub-paths out of 9 (3*3), that lead to the highest total probability of all tokens in the chain. Then at the end the path with the highest probability of all tokens is chosen. This method is slower than greedy decoding because it has to generate n times more tokens and it requires n times more memory.</span></li>
 </ol>
 <div class="blog-spacer" aria-hidden="true"></div>
 <h4 id="sampling">Sampling</h4>
@@ -1115,7 +1114,7 @@ probs = softmax(scaled_logits)
 <h4 id="time-to-first-token">Time To First Token</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>The time that passed since the user hit the Submit button (or Enter) and then (TTFT) and the moment they receive the first word.</li>
+<li>The time that passed since the user hit the Submit button (or Enter) and the moment they receive the first word.</li>
 <li>The length of TTFT is impacted by many elements, the key ones being the computation of the prefill stage (pre-processing the prompt) and whether the request got its processing immediately upon user request received or whether it had to wait in the queue.</li>
 <li>It’s important to observe that TTFT w/o a load on a server can be very different from when a server is under a heavy load.</li>
 <li>If normally the server sends the first token in 1 sec, if the server is already busy processing all the requests it can handle at once and there is a queue, the effective TTFT, other than for the first few requests, could easily be much, much longer.</li>
@@ -1125,7 +1124,7 @@ probs = softmax(scaled_logits)
 <h4 id="time-per-output-token">Time Per Output Token</h4>
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
-<li>It measures how long does it take for a new token to be generated for a given user.</li>
+<li>It measures how long it takes for a new token to be generated for a given user.</li>
 <li>A relatively low Time Per Output Token (TPOT) is desired, but it doesn’t have to be too low.</li>
 <li>This time ideally should be close to the reading speed of the human who sent the request. So for example if you serve first graders the TPOT can be relatively high, but the more educated the person is the lower the TPOT should be to achieve a smooth reading experience.</li>
 <li>The average tokens per word varies with the language, somewhat with the tokenizer, and most of all with the kind of text being generated. Here let’s consider an English tokenizer with about 1.5 tokens per word. Now we can convert words per minute (WPM) to tokens per minute (TPM).</li>
@@ -1137,7 +1136,7 @@ probs = softmax(scaled_logits)
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>This is how fast the system can pre-process the prompt - in tokens per second.</li>
-<li>Assuming there is a negligible overhead of receiving and sending the request, in the absence of a queue where the incoming request gets immediately worked on TTFT is really the number of tokens in the prompt divided by the prefill tokens per seconds plus the time to generate the first token (which we can ignore as it’d be very fast).</li>
+<li>Assuming there is a negligible overhead of receiving and sending the request, in the absence of a queue where the incoming request gets immediately worked on TTFT is really the number of tokens in the prompt divided by the prefill tokens per second plus the time to generate the first token (which we can ignore as it’d be very fast).</li>
 <li>If there is a queue then prefill throughput isn’t enough, because then TTFT can be much longer as one has to add the time the request spent in the queue.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -1145,7 +1144,7 @@ probs = softmax(scaled_logits)
 <div class="blog-spacer" aria-hidden="true"></div>
 <ul>
 <li>This is how fast the system generates response tokens - in tokens per second.</li>
-<li>This addresses, both the throughput and Time Per Output Token metrics.</li>
+<li>This addresses both the throughput and Time Per Output Token metrics.</li>
 <li>The response latency then is the number of tokens in the prompt divided by the prefill throughput plus the number of generated tokens divided by the decode throughput.</li>
 </ul>
 <div class="blog-spacer" aria-hidden="true"></div>
@@ -1166,7 +1165,7 @@ probs = softmax(scaled_logits)
 <li>Are the framework maintainers responsive to Issues and PRs?</li>
 <li>Will you be able to get your hands dirty and modify the framework to do what you need?</li>
 <li>Run some sort of load benchmarks for the desired workloads to know if the performance is adequate.</li>
-<li>Will you want to choose the best cost-effective accelerator down the road or are you OK being locked in into a specific vendor?</li>
+<li>Will you want to choose the best cost-effective accelerator down the road or are you OK being locked into a specific vendor?</li>
 </ol>
 <div class="blog-spacer" aria-hidden="true"></div>
 <hr>
@@ -1209,7 +1208,7 @@ probs = softmax(scaled_logits)
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/vllm-project/vllm">vLLM</a></strong> (A high-throughput, memory-efficient inference and serving engine for LLMs)</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/sgl-project/sglang">SGLang</a></strong> (A high-performance serving framework for large language models and multimodal models)</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/ggml-org/llama.cpp">llama.cpp</a></strong> (LLM inference in C/C++)</li>
-<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/NVIDIA/Model-Optimizer">NVDIA&#39;s Model Optimizer</a></strong> (Unified library of SOTA model optimization techniques like quantization, distillation, pruning, neural architecture search, speculative decoding, etc.)</li>
+<li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/NVIDIA/Model-Optimizer">NVIDIA&#39;s Model Optimizer</a></strong> (Unified library of SOTA model optimization techniques like quantization, distillation, pruning, neural architecture search, speculative decoding, etc.)</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/deepseek-ai/DeepInfer">DeepInfer</a></strong> (A high-performance, large-scale inference framework for DeepSeek models)</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/huggingface/transformers">Transformers</a></strong> (A framework for state-of-the-art machine learning models in text, vision, audio, and multimodal applications, supporting both inference and training)</li>
 <li><strong><a target="_blank" rel="noopener noreferrer" href="https://github.com/jundot/omlx">oMLX</a></strong> (An LLM inference server with continuous batching and SSD caching for Apple Silicon)</li>

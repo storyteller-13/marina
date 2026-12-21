@@ -36,7 +36,7 @@ From **[ecs-faq](https://github.com/SanderMertens/ecs-faq)**, *ECS describes a d
 More specifically, ECS separates three things that **[object-oriented programming](https://en.wikipedia.org/wiki/Object-oriented_programming)** often bundles together:
 
 1️⃣ Entity: identity (a unique identifier for something in the world; the behavior of an entity can be changed at runtime; it can contain zero or more components)
-2️⃣ Component: data without logic (a small piece of state attached to an entity; such as position, velocity, inventory, etc.; implementations typically use structs, classes, or associative arrays)
+2️⃣ Component: data without logic (a small piece of state attached to an entity, such as position, velocity, inventory, etc.; implementations typically use structs, classes, or associative arrays)
 3️⃣ System: logic for behavior (code that processes entities with the relevant components)
 
 <br>
@@ -111,7 +111,7 @@ fn entropy_system(query: Query<(Entity, &Entropy)>) {
 
 <br>
 
-Entities, components, and resources are stored in a `World`, which are like `std::collections`’s `HashSet` and `Vec`, and they expose operations to insert, read, write, and remove the data they store:
+Entities, components, and resources are stored in a `World`, which is like `std::collections`’s `HashSet` and `Vec`, and they expose operations to insert, read, write, and remove the data they store:
 
 ```
 fn main() {
@@ -147,7 +147,7 @@ let npc = world
 
 <br>
 
-Schedules run a set of systems according to some execution strategy (built in "parallel executor", running as many of them in parallel as possible):
+Schedules run a set of systems according to some execution strategy (built-in "parallel executor", running as many of them in parallel as possible):
 
 ```
 // A Schedule executes systems against the World.
