@@ -2114,3 +2114,27 @@ html:has(.neon-slider-container) .application-main {
         box-shadow: 0 14px 48px rgba(0, 0, 0, 0.38);
     }
 }
+
+/* NULLSTAR, wherever it appears: bold, in the rainbow of nullstar.games.
+   Its pastels need a dark page; light mode uses deeper shades of the same hues to stay readable. */
+.brand {
+    --brand-l: 40%;
+    font-weight: 700;
+    background-image: linear-gradient(
+        90deg,
+        hsl(0 62% var(--brand-l)) 0%,
+        hsl(48 62% var(--brand-l)) 20%,
+        hsl(100 62% var(--brand-l)) 40%,
+        hsl(160 62% var(--brand-l)) 58%,
+        hsl(210 62% var(--brand-l)) 74%,
+        hsl(265 62% var(--brand-l)) 88%,
+        hsl(320 62% var(--brand-l)) 100%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+[data-color-mode=dark] .brand {
+    --brand-l: 82%;
+}
