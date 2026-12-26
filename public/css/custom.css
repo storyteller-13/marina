@@ -44,6 +44,16 @@ img {
     font-size: 2.5rem;
 }
 
+/* Section title that links to itself, so the section can be shared as /#id */
+.section-title[id] {
+    scroll-margin-top: 1rem;
+}
+
+.markdown-body .section-title-link,
+.markdown-body .section-title-link:hover {
+    color: inherit;
+}
+
 /* Typography – Orbitron + sizes (replaces inline styles) */
 .font-orbitron {
     font-family: 'Orbitron', monospace;

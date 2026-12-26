@@ -168,6 +168,7 @@ I can't wait to show you what I've been creating!
 
 * **[The Future is about Friendship](https://matrix.nullstar.fun/?note=friendship)**
 * **[mymatrix.fun, An Entry Point to Our Worlds](https://nullstar.games/news/mymatrix/)**
+* **[nullstar.games's Monday's Newsboard](https://nullstar.games/news/)**
 
 <br>
 
