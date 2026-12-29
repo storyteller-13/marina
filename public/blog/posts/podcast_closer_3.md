@@ -14,7 +14,7 @@ date: 2026; 09; 24
 
 <br>
     
-Early this month, I started **[Part 1️⃣](https://marina.nullstar.fun/blog/podcast_closer.html)** and **[Part 2️⃣](https://marina.nullstar.fun/blog/podcast_closer_2.html)** of one of my side quests: studying the various theories of consciousness from **[Closer To Truth’s Landscape of Consciousness](https://loc.closertotruth.com/)**, with the goal of better understanding how we might *quantify the unquantifiable* through bytes && (qu)bits.
+Early this month, I started **[Part 1️⃣](https://marina.nullstar.fun/blog/podcast_closer.html)** and **[Part 2️⃣](https://marina.nullstar.fun/blog/podcast_closer_2.html)** of one of my side quests: studying the various theories of consciousness from **[Closer To Truth’s Landscape of Consciousness](https://loc.closertotruth.com/)**, with the goal of better understanding how we might *quantify the unquantifiable* through bytes & (qu)bits.
 
 Today, we review the last (qu)bit: **[Quantum & Dimensions](https://loc.closertotruth.com/theory?category=quantum-dimensions)** and **[Information](https://loc.closertotruth.com/theory?category=information)**.
 

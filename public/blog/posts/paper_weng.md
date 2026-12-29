@@ -388,7 +388,7 @@ Weng then starts the review of the steps to video generation modeling from scrat
 
 <br>
 
-#### Parametrization && Samplings
+#### Parametrization & Samplings
 
 - Let `x` be a data point sampled from the real data distribution, now add a Gaussian noise in small amount in time, creating a sequence of noisy variations of x, with increasing amount of noise as t increases. 
 - The noise-adding forward process is a Gaussian process. From here, we define a differentiable noise schedule of the Gaussian process and the log signal-to-noise ratio, and use v-prediction parametrization (to avoid color shift).

@@ -4,7 +4,7 @@ subtitle: Rating: 10/10 | Beginner to Advanced Physicists
 date: 2026; 07; 11
 ---
 
-#### ✨ Now, these are two fun sessions for a slow && happy Saturday morning! ✨
+#### ✨ Now, these are two fun sessions for a slow & happy Saturday morning! ✨
 
 <br>
 

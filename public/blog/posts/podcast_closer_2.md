@@ -14,7 +14,7 @@ date: 2026; 09; 16
 
 <br>
 
-A few days ago, I started **[Part 1️⃣](https://marina.nullstar.fun/blog/podcast_closer.html)** of another parallel side quest of mine: studying the various theories of consciousness from **[Closer To Truth’s Landscape of Consciousness](https://loc.closertotruth.com/)**, with the goal of better understanding how we might *quantify the unquantifiable* through bytes && bits.
+A few days ago, I started **[Part 1️⃣](https://marina.nullstar.fun/blog/podcast_closer.html)** of another parallel side quest of mine: studying the various theories of consciousness from **[Closer To Truth’s Landscape of Consciousness](https://loc.closertotruth.com/)**, with the goal of better understanding how we might *quantify the unquantifiable* through bytes & bits.
 
 Today, we look at the remaining relevant subclasses of materialism: **[Computational & Functionalism](https://loc.closertotruth.com/theories/computational-and-functionalism)**, **[Electromagnetic Field](https://loc.closertotruth.com/theories/electromagnetic-field)**, and **[Relational](https://loc.closertotruth.com/theories/relational)**.
 
